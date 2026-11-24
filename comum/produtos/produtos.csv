@@ -1,0 +1,22 @@
+produto,grupo,termos_en,termos_pt,fonte_ibge,padrao_nome_ibge
+soja,lavoura temporaria,soybean|soybeans|glycine max|soy,soja,PAM 5457,^Soja
+milho,lavoura temporaria,maize|corn|zea mays,milho,PAM 5457,^Milho
+cana-de-acucar,lavoura temporaria,sugarcane|sugar cane|saccharum,cana-de-açúcar|cana de açúcar,PAM 5457,^Cana-de-açúcar
+cafe,lavoura permanente,coffee|coffea|arabica|robusta,café,PAM 5457,^Café
+laranja,lavoura permanente,orange|citrus sinensis|citrus,laranja|citros,PAM 5457,^Laranja
+algodao,lavoura temporaria,cotton|gossypium,algodão,PAM 5457,^Algodão
+arroz,lavoura temporaria,rice|oryza sativa,arroz,PAM 5457,^Arroz
+feijao,lavoura temporaria,common bean|phaseolus vulgaris|cowpea|vigna unguiculata,feijão|caupi,PAM 5457,^Feijão
+mandioca,lavoura temporaria,cassava|manihot esculenta|manioc,mandioca|aipim|macaxeira,PAM 5457,^Mandioca
+trigo,lavoura temporaria,wheat|triticum,trigo,PAM 5457,^Trigo
+cacau,lavoura permanente,cocoa|cacao|theobroma cacao,cacau,PAM 5457,^Cacau
+banana,lavoura permanente,banana|musa,banana,PAM 5457,^Banana
+uva,lavoura permanente,grape|grapevine|vitis,uva|videira,PAM 5457,^Uva
+tabaco,lavoura temporaria,tobacco|nicotiana,fumo|tabaco,PAM 5457,^Fumo
+bovinos,pecuaria,cattle|beef|bovine|bos taurus|bos indicus|nellore,bovino|gado|nelore,PPM 3939,^Bovino
+leite,pecuaria,milk|dairy,leite,PPM 74,^Leite
+suinos,pecuaria,swine|pig|pigs|pork|sus scrofa,suíno|porco,PPM 3939,^Suíno
+frango,pecuaria,broiler|chicken|poultry|gallus,frango|galinha|aves,PPM 3939,^Galináceos
+ovos,pecuaria,egg|eggs|laying hens,ovos|poedeiras,PPM 74,^Ovos de galinha
+eucalipto,silvicultura,eucalyptus,eucalipto,PEVS 291,Eucalipto
+acai,extrativismo,acai|açaí|euterpe oleracea,açaí,PEVS 289,^Açaí

@@ -1,0 +1,2 @@
+nome,filtro,anos,destino,observacao
+agro_br,"primary_topic.field.id:11,authorships.institutions.country_code:BR",2025,dados/raw/openalex/agro_br,mesmo recorte do apc_agro; 2014-2024 vêm de la (so leitura) se a sondagem mostrar pouca diferenca
