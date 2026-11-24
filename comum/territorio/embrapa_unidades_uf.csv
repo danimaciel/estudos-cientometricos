@@ -1,0 +1,44 @@
+unidade,cidade_sede,uf,regex_texto
+Agroindústria de Alimentos,Rio de Janeiro,RJ,agroindustria de alimentos|food technology
+Agroindústria Tropical,Fortaleza,CE,agroindustria tropical|tropical agroindustry
+Agropecuária Oeste,Dourados,MS,agropecuaria oeste|western region agriculture
+Agrossilvipastoril,Sinop,MT,agrossilvipastoril
+Agrobiologia,Seropedica,RJ,agrobiologia
+Agroenergia,Brasilia,DF,agroenergia
+Algodão,Campina Grande,PB,algodao|cotton
+Amapá,Macapa,AP,amapa
+Amazônia Ocidental,Manaus,AM,amazonia ocidental|western amazon
+Amazônia Oriental,Belem,PA,amazonia oriental|eastern amazon
+Arroz e Feijão,Santo Antonio de Goias,GO,arroz e feijao|rice and beans
+Caprinos e Ovinos,Sobral,CE,caprinos e ovinos|goats and sheep
+Cerrados,Planaltina,DF,cerrados
+Clima Temperado,Pelotas,RS,clima temperado|temperate climate
+Cocais,Sao Luis,MA,cocais
+Recursos Genéticos e Biotecnologia,Brasilia,DF,cenargen|recursos geneticos|genetic resources
+Florestas,Colombo,PR,florestas|forestry|forests
+Gado de Corte,Campo Grande,MS,gado de corte|beef cattle
+Gado de Leite,Juiz de Fora,MG,gado de leite|dairy cattle
+Hortaliças,Brasilia,DF,hortalicas|vegetables
+Informática Agropecuária,Campinas,SP,informatica agropecuaria|agricultura digital|agricultural informatics
+Instrumentação,Sao Carlos,SP,instrumentacao|agricultural instrumentation
+Mandioca e Fruticultura,Cruz das Almas,BA,mandioca e fruticultura|cassava and fruits
+Meio Ambiente,Jaguariuna,SP,meio ambiente|environment
+Meio-Norte,Teresina,PI,meio.norte|mid.north
+Milho e Sorgo,Sete Lagoas,MG,milho e sorgo|maize and sorghum|corn and sorghum
+Pantanal,Corumba,MS,pantanal
+Pecuária Sudeste,Sao Carlos,SP,pecuaria sudeste|southeast livestock
+Pecuária Sul,Bage,RS,pecuaria sul|south livestock
+Pesca e Aquicultura,Palmas,TO,pesca e aquicultura|fisheries and aquaculture
+Rondônia,Porto Velho,RO,rondonia
+Roraima,Boa Vista,RR,roraima
+Semiárido,Petrolina,PE,semiarido|semi.arid
+Soja,Londrina,PR,soja|soybean
+Solos,Rio de Janeiro,RJ,solos|soils
+Suínos e Aves,Concordia,SC,suinos e aves|swine and poultry
+Tabuleiros Costeiros,Aracaju,SE,tabuleiros costeiros|coastal lowlands
+Trigo,Passo Fundo,RS,trigo|wheat
+Uva e Vinho,Bento Goncalves,RS,uva e vinho|grape and wine
+Territorial,Campinas,SP,territorial|monitoramento por satelite|satellite monitoring
+Café,Brasilia,DF,cafe\b|coffee
+Acre,Rio Branco,AC,\bacre\b
+Sede/Serviços (Brasília),Brasilia,DF,transferencia de tecnologia|informacao tecnologica|produtos e mercado|sede
