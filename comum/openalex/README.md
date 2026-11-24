@@ -28,3 +28,11 @@ Para ler em R: `jsonlite::stream_in(gzfile("agro_br_2025.jsonl.gz"), verbose = F
 Em Python: `gzip.open(caminho, "rt", encoding="utf-8")`.
 
 Cuidados: o campo do artigo vem do tópico primário; deduplicar por `id`; não imprimir URLs com `api_key`.
+
+## Base de trabalho
+
+`base_trabalho.py --bruto <pasta> --saida <pasta>` gera, por ano, `artigos_<ano>.csv.gz` (uma linha por artigo:
+título, resumo reconstruído, tópicos, palavras-chave, periódico, acesso aberto, citações, países) e
+`artigo_instituicao_<ano>.csv.gz` (artigo x instituição, com ROR, país, tipo e o texto bruto da afiliação, que
+serve para achar UF e município). Confere o total lido contra o manifesto do bruto. Essa base vai para o git
+(`dados/base/`), para trabalhar sem depender da máquina onde está o bruto.
