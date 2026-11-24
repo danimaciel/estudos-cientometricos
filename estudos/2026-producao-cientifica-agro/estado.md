@@ -28,12 +28,22 @@
 
 - Brutos em `dados/raw/openalex/agro_br/` (fora do git), comprimidos de 5,7 GB para 899 MB, com
   `manifesto.json`, `compressao.json` e `_coleta_log.txt`. Linhas conferidas antes de apagar os `.jsonl`.
-- Pendente: rodar `openalex.py comprimir` no destino para o manifesto apontar para os `.gz`; gerar a base de
-  trabalho enxuta (versionada); backup dos `.gz` numa Release privada.
+- Base de trabalho gerada e versionada em `dados/base/` (commit 2c84923): 274.600 artigos únicos (6 duplicatas
+  por id removidas: 2 em 2015, 3 em 2017, 1 em 2021) e 600.906 linhas artigo x instituição; 205 MB em 25
+  arquivos `.csv.gz` (maior: artigos_2020, 18 MB). Total lido confere com o manifesto nos 12 anos.
+- Brutos completos guardados na Release privada `dados-brutos-2026-11-24` (12 `.jsonl.gz`, manifesto.json,
+  compressao.json; sha1 conferidos).
 
 ## Onde ficam os dados
 
-- **Brutos completos**: PC da Daniela (`C:/Users/danie/Projetos R/estudos-cientometricos/.../dados/raw`) e,
-  como backup, numa Release privada do repositório.
-- **Base de trabalho**: arquivo enxuto com os campos do estudo, versionado no repositório, para trabalhar de
-  qualquer lugar.
+- **Base de trabalho**: `dados/base/` no repositório. Qualquer clone já tem.
+- **Brutos completos**: PC da Daniela (`dados/raw/openalex/agro_br/`) e Release `dados-brutos-2026-11-24`.
+  Numa sessão de nuvem do Claude, `gh release download` não funciona; baixe cada arquivo pela API REST:
+  `gh api repos/danimaciel/estudos-cientometricos/releases/tags/dados-brutos-2026-11-24 --jq '.assets[] | [.id,.name] | @tsv'`
+  e depois `gh api -H "Accept: application/octet-stream" repos/danimaciel/estudos-cientometricos/releases/assets/<id> > <nome>`.
+
+## Próximos passos
+
+1. Identificar o produto agrícola de cada artigo (`comum/produtos/produtos.csv`), validar numa amostra.
+2. Localizar a origem (UF das instituições BR) e a aplicação (local estudado no título/resumo).
+3. Coletar a produção no IBGE (PAM, PPM, PEVS) para 2014-2025 e decidir se entra exportação (Comex Stat).
