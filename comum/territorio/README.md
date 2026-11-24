@@ -47,3 +47,21 @@ Colunas: `instituicao_id` (OpenAlex), `ror`, `instituicao`, `tipo_instituicao`, 
 texto normalizado da afiliação, depois do prefixo
 `embrapa|empresa brasileira de pesquisa agropecuaria|brazilian agricultural research corporation`).
 Ordem de decisão no `R/52`: nome da unidade > cidade-sede no texto > sigla de UF explícita.
+
+## localizar.py
+
+`python -I comum/territorio/localizar.py --base <base de trabalho> --saida <derivados>` gera:
+
+- `artigo_uf_origem.csv.gz`: artigo x UF das instituições brasileiras (`n_pares` = pares artigo x instituição
+  naquela UF; `fracao` = 1/número de UFs do artigo, para contagem fracionada). Regra: UF da tabela para as
+  instituições de uma só UF; para a Embrapa genérica e as `multi_uf = 1`, UF pelo texto da afiliação (unidade
+  da Embrapa, sigla, nome da UF, município de nome único), e sem UF se nada for achado.
+- `artigo_uf_aplicacao.csv.gz`: UF citada no título ou resumo, pelo nome da UF (sensível a maiúsculas, para
+  não confundir "Pará" com "para") ou por "município/municipality/cidade de X", aceito só quando X é nome
+  único de município ou vem com a sigla da UF logo depois.
+- `artigo_bioma.csv.gz`: Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa, Pantanal, Matopiba e Semiárido
+  citados no título ou resumo.
+
+Limites conhecidos: a aplicação só existe quando o texto nomeia o lugar (cerca de 1 em 5 artigos); nomes de
+UF que também são rio ou região ("Amazonas", "Paraná") podem gerar falso positivo; artigos sem resumo (17%)
+só contam pelo título.
