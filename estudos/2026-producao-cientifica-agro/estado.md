@@ -42,8 +42,25 @@
   `gh api repos/danimaciel/estudos-cientometricos/releases/tags/dados-brutos-2026-11-24 --jq '.assets[] | [.id,.name] | @tsv'`
   e depois `gh api -H "Accept: application/octet-stream" repos/danimaciel/estudos-cientometricos/releases/assets/<id> > <nome>`.
 
+- Tabelas territoriais de referência em `comum/territorio/` (commit c6a61d2): 1.211 de 1.212 instituições BR
+  com UF (99,9996% dos pares artigo x instituição), 156 multicampi, 42 em várias UFs; municípios e UFs do IBGE;
+  43 unidades da Embrapa.
+- Produto e território de cada artigo (`scripts/03_produtos_territorio.sh`, derivados em `dados/derivados/`,
+  resumo em `resultados/`, `scripts/04_resumo_produtos_territorio.py`):
+  - **Produto** (52 produtos, `comum/produtos/produtos.csv`): 129.572 artigos citam algum produto (47,2%) e
+    93.488 têm o produto no título (foco). Leitura minha de 60 títulos sorteados: 58 corretos; os erros (maca
+    peruana lida como maçã, caju em nome de comunidade) foram corrigidos no dicionário. Palavras-chave da
+    OpenAlex não contam como foco, porque são automáticas e trazem termos de passagem.
+  - **Origem**: 268.269 artigos (97,7%) com ao menos uma UF. 10.850 pares de instituições em várias UFs ficaram
+    sem UF por falta de pista no texto da afiliação.
+  - **Aplicação**: 61.561 artigos (22,4%) citam UF no título ou resumo; 35.290 citam bioma. Conferi 20
+    municípios sorteados: 20 corretos.
+  - Primeira leitura (sem teste): a origem se concentra em SP e MG para quase todos os produtos, enquanto a
+    aplicação acompanha mais onde o produto é produzido (soja: PR, RS, MT, GO; algodão: MT, PB, BA).
+
 ## Próximos passos
 
-1. Identificar o produto agrícola de cada artigo (`comum/produtos/produtos.csv`), validar numa amostra.
-2. Localizar a origem (UF das instituições BR) e a aplicação (local estudado no título/resumo).
-3. Coletar a produção no IBGE (PAM, PPM, PEVS) para 2014-2025 e decidir se entra exportação (Comex Stat).
+1. Coletar a produção no IBGE (PAM, PPM, PEVS) por UF e ano, 2014-2024 (2025 ainda não publicado), e
+   decidir se entra exportação (Comex Stat).
+2. Decidir o recorte de tipo de documento (hoje entram 38.929 dissertações e 7.474 datasets, além de artigos).
+3. Cruzar produção x artigos por produto e UF, visualizações, e o modelo.

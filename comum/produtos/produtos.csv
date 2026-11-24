@@ -1,22 +1,53 @@
-produto,grupo,termos_en,termos_pt,fonte_ibge,padrao_nome_ibge
-soja,lavoura temporaria,soybean|soybeans|glycine max|soy,soja,PAM 5457,^Soja
-milho,lavoura temporaria,maize|corn|zea mays,milho,PAM 5457,^Milho
-cana-de-acucar,lavoura temporaria,sugarcane|sugar cane|saccharum,cana-de-açúcar|cana de açúcar,PAM 5457,^Cana-de-açúcar
-cafe,lavoura permanente,coffee|coffea|arabica|robusta,café,PAM 5457,^Café
-laranja,lavoura permanente,orange|citrus sinensis|citrus,laranja|citros,PAM 5457,^Laranja
-algodao,lavoura temporaria,cotton|gossypium,algodão,PAM 5457,^Algodão
-arroz,lavoura temporaria,rice|oryza sativa,arroz,PAM 5457,^Arroz
-feijao,lavoura temporaria,common bean|phaseolus vulgaris|cowpea|vigna unguiculata,feijão|caupi,PAM 5457,^Feijão
-mandioca,lavoura temporaria,cassava|manihot esculenta|manioc,mandioca|aipim|macaxeira,PAM 5457,^Mandioca
-trigo,lavoura temporaria,wheat|triticum,trigo,PAM 5457,^Trigo
-cacau,lavoura permanente,cocoa|cacao|theobroma cacao,cacau,PAM 5457,^Cacau
-banana,lavoura permanente,banana|musa,banana,PAM 5457,^Banana
-uva,lavoura permanente,grape|grapevine|vitis,uva|videira,PAM 5457,^Uva
-tabaco,lavoura temporaria,tobacco|nicotiana,fumo|tabaco,PAM 5457,^Fumo
-bovinos,pecuaria,cattle|beef|bovine|bos taurus|bos indicus|nellore,bovino|gado|nelore,PPM 3939,^Bovino
-leite,pecuaria,milk|dairy,leite,PPM 74,^Leite
-suinos,pecuaria,swine|pig|pigs|pork|sus scrofa,suíno|porco,PPM 3939,^Suíno
-frango,pecuaria,broiler|chicken|poultry|gallus,frango|galinha|aves,PPM 3939,^Galináceos
-ovos,pecuaria,egg|eggs|laying hens,ovos|poedeiras,PPM 74,^Ovos de galinha
-eucalipto,silvicultura,eucalyptus,eucalipto,PEVS 291,Eucalipto
-acai,extrativismo,acai|açaí|euterpe oleracea,açaí,PEVS 289,^Açaí
+produto,grupo,fonte_ibge,padrao_nome_ibge,regex
+soja,lavoura temporaria,PAM 5457,^Soja,soybeans?|soya|glycine max|\bsoja\b
+milho,lavoura temporaria,PAM 5457,^Milho,\bmaize\b|\bcorn\b|zea mays|\bmilho
+cana-de-acucar,lavoura temporaria,PAM 5457,^Cana-de-a,sugar ?cane|saccharum|cana-de-a[çc][úu]car|cana de a[çc][úu]car|canavia|vinasse|vinha[çc]a|sugarcane bagasse|baga[çc]o de cana
+algodao,lavoura temporaria,PAM 5457,^Algod,\bcotton|gossypium|\balgod
+arroz,lavoura temporaria,PAM 5457,^Arroz,\brice\b|\boryza\b|\barroz
+feijao,lavoura temporaria,PAM 5457,^Feij,common beans?|dry beans?|phaseolus vulgaris|\bfeij[ãa]o|cowpea|vigna unguiculata|\bcaupi\b|\bfrijol
+mandioca,lavoura temporaria,PAM 5457,^Mandioca,cassava|manioc|manihot esculenta|mandioca|\baipim|macaxeira
+trigo,lavoura temporaria,PAM 5457,^Trigo,\bwheat|triticum aestivum|\btrigo\b
+fumo,lavoura temporaria,PAM 5457,^Fumo,tobacco|nicotiana tabacum|\btabaco\b
+sorgo,lavoura temporaria,PAM 5457,^Sorgo,sorghum|\bsorgo\b
+aveia,lavoura temporaria,PAM 5457,^Aveia,\boats?\b|avena sativa|avena strigosa|\baveia
+cevada,lavoura temporaria,PAM 5457,^Cevada,\bbarley|hordeum vulgare|\bcevada
+amendoim,lavoura temporaria,PAM 5457,^Amendoim,peanuts?|groundnuts?|arachis hypogaea|amendoim
+girassol,lavoura temporaria,PAM 5457,^Girassol,sunflower|helianthus annuus|girassol
+tomate,lavoura temporaria,PAM 5457,^Tomate,\btomato(es)?\b|solanum lycopersicum|lycopersicon|\btomate
+batata,lavoura temporaria,PAM 5457,^Batata-inglesa,(?<!sweet )\bpotato(es)?\b|solanum tuberosum|\bbatata\b(?!-doce| doce)
+batata-doce,lavoura temporaria,PAM 5457,^Batata-doce,sweet potato(es)?|ipomoea batatas|batata[- ]doce
+cebola,lavoura temporaria,PAM 5457,^Cebola,\bonions?\b|allium cepa|\bcebola
+alho,lavoura temporaria,PAM 5457,^Alho,\bgarlic|allium sativum|\balho\b
+melancia,lavoura temporaria,PAM 5457,^Melancia,watermelon|citrullus lanatus|melancia
+melao,lavoura temporaria,PAM 5457,^Mel[ãa]o,(?<!water)\bmelons?\b|cucumis melo|\bmel[ãa]o\b|meloeiro
+abacaxi,lavoura temporaria,PAM 5457,^Abacaxi,pineapple|ananas comosus|abacaxi
+cafe,lavoura permanente,PAM 5457,^Caf[ée],coffee|coffea|cafeeir|\bcaf[ée]\b|cafeicultur
+citros,lavoura permanente,PAM 5457,^(Laranja|Lim[ãa]o|Tangerina),citrus|\bcitros|\bcitric[ao]s? (fruit|plant)|orange juice|sweet oranges?|\blaranj|\blemons?\b|\blim[ãa]o\b|tahiti lime|tangerines?|mandarin orange|tangerina|huanglongbing|citrus greening
+banana,lavoura permanente,PAM 5457,^Banana,\bbananas?\b|musa acuminata|musa spp|bananeira
+uva,lavoura permanente,PAM 5457,^Uva,\bgrapes?\b|grapevines?|\bvitis\b|vineyards?|viticultur|\buvas?\b|videira|\bwines?\b|\bvinhos?\b|vinicultur|vitivinic
+cacau,lavoura permanente,PAM 5457,^Cacau,\bcocoa|\bcacao|theobroma cacao|\bcacau
+maca,lavoura permanente,PAM 5457,^Ma[çc][ãa],\bapples?\b|malus domestica|\bma(ç[ãa]|c[ã])s?\b|macieira
+mamao,lavoura permanente,PAM 5457,^Mam[ãa]o,papaya|carica papaya|mam[ãa]o|mamoeiro
+manga,lavoura permanente,PAM 5457,^Manga,\bmangos?\b|\bmangoes\b|mangifera indica|\bmanga\b
+maracuja,lavoura permanente,PAM 5457,^Maracuj,passion ?fruit|passiflora edulis|maracuj
+coco,lavoura permanente,PAM 5457,^Coco,coconut|cocos nucifera|coqueiro|\bcoco\b|coco-da-ba
+pimenta-do-reino,lavoura permanente,PAM 5457,^Pimenta-do-reino,black pepper|piper nigrum|pimenta-do-reino|pimenta do reino
+borracha,lavoura permanente,PAM 5457,^Borracha,\bhevea\b|rubber trees?|seringueira|natural rubber|heveicultur
+dende,lavoura permanente,PAM 5457,^Dend,oil palms?|elaeis guineensis|\bdend[êe]\b|palm oil|[óo]leo de palma
+erva-mate,lavoura permanente,PAM 5457 / PEVS 289,^Erva-mate,ilex paraguariensis|yerba mate|erva-mate|erva mate
+guarana,lavoura permanente,PAM 5457,^Guaran,guaran[áa]|paullinia cupana
+caju,lavoura permanente,PAM 5457,^Castanha de caju,cashew|anacardium occidentale|\bcaju(eiro|eiros|s)?\b
+acai,lavoura permanente / extrativismo,PAM 5457 / PEVS 289,^A[çc]a[íi],\ba[çc]a[íi]\b|euterpe oleracea|euterpe precatoria
+bovinos,pecuaria,PPM 3939,^Bovino,\bcattle\b|\bbeef\b|\bbovines?\b|nell?ore|bos indicus|bos taurus|\bsteers?\b|\bheifers?\b|\bzebu|\bbovinos?\b|gado de corte|\bnovilh|bovinocultur
+leite,pecuaria,PPM 74,^Leite,\bmilk|\bdairy|lactating cows|\bleite\b|\bleiteir|\blact[ea]os?\b|\bqueijos?\b|\bcheeses?\b
+suinos,pecuaria,PPM 3939,^Su[íi]no,\bswine|(?<!guinea )\bpigs?\b|piglets?|\bsows?\b|\bpork\b|\bsu[íi]n|\bleit[õo]es\b|\bporcos?\b
+frango,pecuaria,PPM 3939,^Gal,broilers?|\bchickens?\b|\bpoultry|gallus gallus|\bfrangos?\b|\bgalinhas?\b|avicultur|aves de corte
+ovos,pecuaria,PPM 74,^Ovos de galinha,laying hens|layer hens|commercial layers|table eggs|egg production|egg quality|eggshell|\bpoedeiras?\b|produ[çc][ãa]o de ovos|qualidade (dos|de) ovos
+ovinos,pecuaria,PPM 3939,^Ovino,\bsheep\b|\bovines?\b|ovis aries|\blambs?\b|\bewes?\b|\bovinos?\b|\bcordeir|\bovelhas?\b|ovinocultur
+caprinos,pecuaria,PPM 3939,^Caprino,\bgoats?\b|\bcaprines?\b|capra hircus|\bcaprinos?\b|\bcabras?\b|caprinocultur
+mel,pecuaria,PPM 74,^Mel,\bhoney\b|apis mellifera|beekeeping|apicultur|\bmel\b
+aquicultura,aquicultura,PPM 3940,,tilapia|til[áa]pia|oreochromis|tambaqui|colossoma macropomum|aquaculture|aq[üu]icultura|piscicultura|fish farming|shrimp farming|litopenaeus|carcinicultura
+eucalipto,silvicultura,PEVS 291,Eucalipto,eucalyptus|eucalipto|corymbia
+pinus,silvicultura,PEVS 291,Pinus,\bpinus\b|pine plantations?
+castanha-do-para,extrativismo,PEVS 289,^Castanha-do-par,brazil ?nuts?|bertholletia excelsa|castanha-do-par[áa]|castanha-do-brasil|castanha do brasil
+babacu,extrativismo,PEVS 289,^Baba[çc]u,baba[çc]u|attalea speciosa|orbignya
