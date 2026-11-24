@@ -19,6 +19,12 @@ usuário). O valor nunca é impresso. Códigos de saída: 0 ok, 2 partição inc
 (retome depois), 4 volume acima do limite sem `--aceito-volume`.
 
 Saídas: `<nome>_<ano>.jsonl` (registro como a API devolve), `manifesto.json`, `_coleta_log.txt`.
-Para ler em R: `jsonlite::stream_in(file("agro_br_2025.jsonl"), verbose = FALSE)`.
+Com `--comprimir` (ou depois, com `comprimir --destino <pasta>`), cada partição completa vira `.jsonl.gz`,
+conferida linha a linha antes de apagar o `.jsonl`; o manifesto passa a apontar para o `.gz` (o registro completo
+fica cerca de 6 vezes menor). Rodar `comprimir` de novo só reconfere. Uma nova `coletar` no mesmo destino reconhece
+o `.gz` e pula a partição.
+
+Para ler em R: `jsonlite::stream_in(gzfile("agro_br_2025.jsonl.gz"), verbose = FALSE)`.
+Em Python: `gzip.open(caminho, "rt", encoding="utf-8")`.
 
 Cuidados: o campo do artigo vem do tópico primário; deduplicar por `id`; não imprimir URLs com `api_key`.
