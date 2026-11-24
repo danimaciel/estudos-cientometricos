@@ -11,7 +11,7 @@ Subcomandos:
 Chave da API: variavel OPENALEX_API_KEY, ou .Renviron da pasta atual/do usuario (nunca e impressa nem gravada).
 E-mail opcional: variavel OPENALEX_MAILTO. Codigos de saida: 0 ok, 2 coleta incompleta, 3 orcamento da API esgotado, 4 uso incorreto.
 """
-import argparse, datetime, hashlib, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, datetime, gzip, hashlib, json, shutil, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 BASE = "https://api.openalex.org"
 SEGURO = ":,|*!<>-_.~"
@@ -179,7 +179,7 @@ def cmd_coletar(a):
         arq = os.path.join(a.destino, f"{a.nome}_{rot}.jsonl")
         parc, cur = arq + ".part", arq + ".cursor"
         ja = man["particoes"].get(rot)
-        if ja and ja.get("completo") and os.path.exists(arq) and not a.forcar:
+        if ja and ja.get("completo") and (os.path.exists(arq) or os.path.exists(arq + ".gz")) and not a.forcar:
             log(a.destino, f"{rot}: ja coletado ({ja['coletado']} registros), pulando"); continue
         cursor, coletado, modo = "*", 0, "w"
         if os.path.exists(parc) and os.path.exists(cur) and not a.forcar:
@@ -219,10 +219,45 @@ def cmd_coletar(a):
                                  "sha1": sha1_arquivo(arq) if completo else None}
         gravar_manifesto(a.destino, man)
         log(a.destino, f"{rot}: {'COMPLETO' if completo else 'INCOMPLETO'} ({coletado} de {esperado[rot]})")
+        if completo and a.comprimir:
+            comprimir_particao(a.destino, man, rot)
     print()
     if incompleto:
         print("Ha particoes incompletas (veja manifesto.json). Nao use esses dados como se estivessem completos."); sys.exit(2)
     print(f"Coleta concluida em {a.destino}")
+
+
+def contar_linhas_gz(caminho):
+    with gzip.open(caminho, "rt", encoding="utf-8") as f: return sum(1 for _ in f)
+
+
+def comprimir_particao(destino, man, rot):
+    """Comprime <arquivo>.jsonl para .jsonl.gz, confere o numero de linhas e so entao apaga o .jsonl.
+    Se o .jsonl ja nao existe e o .gz existe (comprimido fora do script), so confere e atualiza o manifesto."""
+    p = man["particoes"][rot]
+    if not p.get("completo"): return
+    base = p["arquivo"][:-3] if p["arquivo"].endswith(".gz") else p["arquivo"]
+    arq, gz = os.path.join(destino, base), os.path.join(destino, base + ".gz")
+    if os.path.exists(arq):
+        p["sha1_jsonl"] = sha1_arquivo(arq)
+        with open(arq, "rb") as ent, gzip.open(gz + ".tmp", "wb", compresslevel=6) as sai: shutil.copyfileobj(ent, sai, 1 << 20)
+        os.replace(gz + ".tmp", gz)
+    if not os.path.exists(gz):
+        log(destino, f"{rot}: nem {base} nem {base}.gz encontrados; manifesto nao alterado"); return
+    linhas = contar_linhas_gz(gz)
+    if linhas != p["coletado"]:
+        log(destino, f"{rot}: ERRO na compressao ({linhas} linhas no .gz, {p['coletado']} no manifesto); .jsonl mantido")
+        return
+    if os.path.exists(arq): os.remove(arq)
+    p.update({"arquivo": base + ".gz", "sha1": sha1_arquivo(gz), "comprimido": True})
+    gravar_manifesto(destino, man)
+    log(destino, f"{rot}: comprimido ({linhas} linhas conferidas) -> {base}.gz")
+
+
+def cmd_comprimir(a):
+    man = ler_manifesto(a.destino)
+    if not man["particoes"]: print("Nada coletado neste destino."); return
+    for rot in sorted(man["particoes"]): comprimir_particao(a.destino, man, rot)
 
 
 def cmd_status(a):
@@ -242,7 +277,9 @@ def main():
     s = sub.add_parser("coletar"); s.add_argument("--entidade", default="works"); s.add_argument("--filtro", default=""); s.add_argument("--pesquisa", default="")
     s.add_argument("--anos", default="", help="ex.: 2014-2024 ou 2019,2021 (so para works)"); s.add_argument("--nome", required=True, help="rotulo dos arquivos")
     s.add_argument("--destino", required=True); s.add_argument("--select", default=""); s.add_argument("--max-registros", type=int, default=0, help="limite por particao (so para testes)")
-    s.add_argument("--limite-volume", type=int, default=LIMITE_VOLUME_PADRAO); s.add_argument("--aceito-volume", action="store_true"); s.add_argument("--so-contar", action="store_true"); s.add_argument("--forcar", action="store_true"); s.set_defaults(f=cmd_coletar)
+    s.add_argument("--limite-volume", type=int, default=LIMITE_VOLUME_PADRAO); s.add_argument("--aceito-volume", action="store_true"); s.add_argument("--so-contar", action="store_true"); s.add_argument("--forcar", action="store_true")
+    s.add_argument("--comprimir", action="store_true", help="grava cada particao completa como .jsonl.gz (conferida) e apaga o .jsonl"); s.set_defaults(f=cmd_coletar)
+    s = sub.add_parser("comprimir", help="comprime as particoes completas de um destino (ou reconcilia o manifesto com .gz ja existentes)"); s.add_argument("--destino", required=True); s.set_defaults(f=cmd_comprimir)
     s = sub.add_parser("status"); s.add_argument("--destino", required=True); s.set_defaults(f=cmd_status)
     a = ap.parse_args()
     if a.cmd != "status":
