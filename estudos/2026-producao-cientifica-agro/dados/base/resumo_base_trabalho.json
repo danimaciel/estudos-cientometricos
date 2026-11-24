@@ -1,0 +1,89 @@
+{
+ "filtro": "primary_topic.field.id:11,authorships.institutions.country_code:BR",
+ "anos": {
+  "2014": {
+   "lidos": 18077,
+   "artigos": 18077,
+   "artigo_instituicao": 36371,
+   "coletado_no_manifesto": 18077,
+   "confere": true
+  },
+  "2015": {
+   "lidos": 19290,
+   "artigos": 19288,
+   "artigo_instituicao": 38740,
+   "coletado_no_manifesto": 19290,
+   "confere": true
+  },
+  "2016": {
+   "lidos": 20412,
+   "artigos": 20412,
+   "artigo_instituicao": 41483,
+   "coletado_no_manifesto": 20412,
+   "confere": true
+  },
+  "2017": {
+   "lidos": 21322,
+   "artigos": 21319,
+   "artigo_instituicao": 44258,
+   "coletado_no_manifesto": 21322,
+   "confere": true
+  },
+  "2018": {
+   "lidos": 23740,
+   "artigos": 23740,
+   "artigo_instituicao": 49639,
+   "coletado_no_manifesto": 23740,
+   "confere": true
+  },
+  "2019": {
+   "lidos": 24499,
+   "artigos": 24499,
+   "artigo_instituicao": 51718,
+   "coletado_no_manifesto": 24499,
+   "confere": true
+  },
+  "2020": {
+   "lidos": 27522,
+   "artigos": 27522,
+   "artigo_instituicao": 60871,
+   "coletado_no_manifesto": 27522,
+   "confere": true
+  },
+  "2021": {
+   "lidos": 23955,
+   "artigos": 23954,
+   "artigo_instituicao": 56220,
+   "coletado_no_manifesto": 23955,
+   "confere": true
+  },
+  "2022": {
+   "lidos": 21352,
+   "artigos": 21352,
+   "artigo_instituicao": 51180,
+   "coletado_no_manifesto": 21352,
+   "confere": true
+  },
+  "2023": {
+   "lidos": 25105,
+   "artigos": 25105,
+   "artigo_instituicao": 54161,
+   "coletado_no_manifesto": 25105,
+   "confere": true
+  },
+  "2024": {
+   "lidos": 23787,
+   "artigos": 23787,
+   "artigo_instituicao": 54990,
+   "coletado_no_manifesto": 23787,
+   "confere": true
+  },
+  "2025": {
+   "lidos": 25545,
+   "artigos": 25545,
+   "artigo_instituicao": 61275,
+   "coletado_no_manifesto": 25545,
+   "confere": true
+  }
+ }
+}
