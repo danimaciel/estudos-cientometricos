@@ -1,0 +1,1213 @@
+instituicao_id,ror,instituicao,tipo_instituicao,cidade,uf,fonte,multicampi,multi_uf,n_pares
+I17974374,036rp1748,Universidade de São Paulo,education,São Paulo,SP,apc_agro,0,0,30878
+I879563668,00987cb86,Universidade Estadual Paulista (Unesp),education,São Paulo,SP,apc_agro,1,0,23930
+I146165071,0409dgb37,Universidade Federal de Viçosa,education,Viçosa,MG,apc_agro,0,0,15900
+I1315085146,0122bmm03,Universidade Federal de Lavras,education,Lavras,MG,apc_agro,0,0,11129
+I199691007,0482b5b22,Embrapa,government,Brasília,DF,apc_agro,1,1,10672
+I33501960,01b78mz79,Universidade Federal de Santa Maria,education,Santa Maria,RS,apc_agro,0,0,9790
+I52418104,05syd6y78,Universidade Federal do Paraná,education,Curitiba,PR,apc_agro,0,0,9199
+I181391015,04wffgt70,Universidade Estadual de Campinas (UNICAMP),education,Campinas,SP,apc_agro,0,0,8973
+I130442723,041yk2d64,Universidade Federal do Rio Grande do Sul,education,Porto Alegre,RS,apc_agro,0,0,8069
+I62921916,02ksmb993,Universidade Federal Rural de Pernambuco,education,Recife,PE,apc_agro,0,0,7789
+I25112270,047908t24,Universidade Federal de Pernambuco,education,Recife,PE,apc_agro,0,0,7391
+I169045520,00p9vpz11,Universidade Federal da Paraíba,education,João Pessoa,PB,apc_agro,0,0,7329
+I110200422,0176yjw32,Universidade Federal de Minas Gerais,education,Belo Horizonte,MG,apc_agro,0,0,6921
+I169248161,05msy9z54,Universidade Federal de Pelotas,education,Pelotas,RS,apc_agro,0,0,6263
+I41455075,00eftnx64,Universidade Federal de Campina Grande,education,Campina Grande,PB,apc_agro,1,0,6188
+I68106152,0039d5757,Universidade Federal de Goiás,education,Goiânia,GO,apc_agro,0,0,5993
+I122140584,03490as77,Universidade Federal do Rio de Janeiro,education,Rio de Janeiro,RJ,apc_agro,0,0,5767
+I243754102,03srtnf24,Universidade Federal do Ceará,education,Fortaleza,CE,apc_agro,0,0,5586
+I4104125,041akq887,Universidade Federal de Santa Catarina,education,Florianópolis,SC,apc_agro,0,0,5526
+I150729083,02xfp8v59,Universidade de Brasília,education,Brasília,DF,apc_agro,0,0,5391
+I123443094,04bqqa360,Universidade Estadual de Maringá,education,Maringá,PR,apc_agro,0,0,5345
+I1283613182,002v2kq79,Universidade Tecnológica Federal do Paraná,education,Curitiba,PR,apc_agro,1,0,5237
+I80850581,04x3wvr31,Universidade Federal de Uberlândia,education,Uberlândia,MG,apc_agro,0,0,5114
+I4210139426,04s5p1a35,Instituto Chico Mendes de Conservação da Biodiversidade,government,Brasília,DF,apc_agro,1,1,4822
+I51235708,05sxf4h28,Universidade Federal do Espírito Santo,education,Vitória,ES,apc_agro,0,0,4748
+I161460629,00xwgyp12,Universidade Federal Rural do Rio de Janeiro,education,Seropédica,RJ,apc_agro,0,0,4584
+I32725510,01mqvjv41,Universidade Federal de Mato Grosso,education,Cuiabá,MT,apc_agro,0,0,4490
+I177909021,00qdc6m37,Universidade Federal de São Carlos,education,São Carlos,SP,apc_agro,0,0,4425
+I122558511,0366d2847,Universidade Federal de Mato Grosso do Sul,education,Campo Grande,MS,apc_agro,0,0,4159
+I4210128604,033xtdz52,Instituto de Pesquisas Jardim Botânico do Rio de Janeiro,archive,Rio de Janeiro,RJ,apc_agro,0,0,4125
+I187079419,01xe86309,Instituto Nacional de Pesquisas da Amazônia,facility,Manaus,AM,apc_agro,0,0,3951
+I59606676,03q9sr818,Universidade Federal do Pará,education,Belém,PA,apc_agro,0,0,3809
+I127110123,01585b035,Universidade Estadual de Londrina,education,Londrina,PR,apc_agro,0,0,3786
+I187420256,0310smc09,Universidade Federal da Grande Dourados,education,Dourados,MS,apc_agro,0,0,3602
+I193876067,05ne20t07,Universidade Estadual do Oeste do Paraná,education,Cascavel,PR,apc_agro,1,0,3544
+I3121799822,00kwnx126,Universidade Federal do Piauí,education,Teresina,PI,apc_agro,0,0,3511
+I3020668385,0036c6m19,Instituto Federal Goiano,education,Goiás,GO,apc_agro,1,0,3464
+I62885914,02263ky35,Universidade Federal do Amazonas,education,Manaus,AM,apc_agro,0,0,3461
+I84554738,05x2svh05,Universidade Federal Rural do Semi-Árido,education,Mossoró,RN,apc_agro,1,0,3459
+I164790352,03ztsbk67,Universidade do Estado de Santa Catarina,education,Florianópolis,SC,apc_agro,1,0,3409
+I126158947,03k3p7647,Universidade Federal da Bahia,education,Salvador,BA,apc_agro,0,0,3133
+I3130823459,02j71c790,Universidade Federal Rural da Amazônia,education,Belém,PA,apc_agro,1,0,3121
+I35046152,04wn09761,Universidade Federal do Rio Grande do Norte,education,Natal,RN,apc_agro,0,0,3019
+I190085865,028ka0n85,Universidade Federal de Sergipe,education,Aracaju,SE,apc_agro,0,0,2965
+I21606457,04ygk5j35,Universidade Estadual de Feira de Santana,education,Feira de Santana,BA,apc_agro,0,0,2902
+I79889768,00dna7t83,Universidade Federal de Alagoas,education,Maceió,AL,apc_agro,0,0,2781
+I3130004620,03z9wm572,Universidade Federal da Fronteira Sul,education,Chapecó,SC,apc_agro,1,1,2776
+I41458283,053xy8k29,Universidade Federal do Tocantins,education,Palmas,TO,apc_agro,1,0,2640
+I2802295813,02ggt9460,Universidade Estadual de Mato Grosso do Sul,education,Dourados,MS,apc_agro,1,0,2604
+I4210118133,02gen2282,Universidade Federal dos Vales do Jequitinhonha e Mucuri,education,Diamantina,MG,apc_agro,1,0,2307
+I47327664,043fhe951,Universidade Federal do Maranhão,education,São Luís,MA,apc_agro,0,0,2271
+I3130050927,00xb6aw94,State University of Norte Fluminense,education,Rio de Janeiro,RJ,apc_agro,0,0,2246
+I3017928408,02cbymn47,Universidade do Estado de Mato Grosso,education,Cáceres,MT,apc_agro,1,0,2204
+I129192303,057mvv518,Universidade Federal do Recôncavo da Bahia,education,Cruz das Almas,BA,apc_agro,1,0,2193
+I161127581,02rjhbb08,Universidade Federal Fluminense,education,Niterói,RJ,apc_agro,0,0,2165
+I3122449915,01zwq4y59,Universidade Estadual de Santa Cruz,education,Ilhéus,BA,apc_agro,1,0,2144
+I52325,04jhswv08,Fundação Oswaldo Cruz,facility,Rio de Janeiro,RJ,apc_agro,1,1,2056
+I1321642675,010gvqg61,Museu Paraense Emílio Goeldi,archive,Belém,PA,apc_agro,0,0,1949
+I101100930,04yqw9c44,Universidade Federal de Juiz de Fora,education,Juiz de Fora,MG,apc_agro,0,0,1930
+I4210148707,04ja5n907,Universidade Estadual do Maranhão,education,São Luís,MA,apc_agro,1,0,1854
+I59530521,00devjr72,Universidade Federal do Vale do São Francisco,education,Petrolina,PE,apc_agro,1,1,1831
+I72872986,003qt4p19,Universidade Federal do Pampa,education,Bagé,RS,apc_agro,1,0,1785
+I126460647,05hpfkn88,Universidade Federal do Rio Grande,education,Rio Grande,RS,apc_agro,0,0,1721
+I136754270,02cm65z11,Universidade Estadual da Paraíba,education,Campina Grande,PB,apc_agro,1,0,1674
+I4210088730,004f1yx35,Empresa de Pesquisa Agropecuária e Extensão Rural de Santa Catarina,government,Florianópolis,SC,apc_agro,1,0,1647
+I4210133832,03cxsty68,Universidade Estadual do Centro-Oeste,education,Guarapuava,PR,apc_agro,1,0,1605
+I3129565396,03ta25k06,Universidade Estadual de Goiás,education,Anápolis,GO,apc_agro,1,0,1579
+I345918524,02rg6ka44,Southwest Bahia State University,education,Vitória da Conquista,BA,apc_agro,0,0,1570
+I4210131097,03a6a0a65,Universidade do Oeste de Santa Catarina,education,Joaçaba,SC,apc_agro,0,0,1544
+I68207295,027s08w94,Universidade Estadual de Ponta Grossa,education,Ponta Grossa,PR,apc_agro,0,0,1470
+I4210132153,03gq9pd80,Instituto Federal de Goiás,education,Goiânia,GO,apc_agro,1,0,1451
+I88273585,02k5swt12,Universidade Federal de São Paulo,education,São Paulo,SP,apc_agro,0,0,1437
+I166595947,03vrj4p82,Federal University of São João del-Rei,education,São João del Rei,MG,apc_agro,0,0,1420
+I1314665148,04603xj85,Universidade Federal do Oeste do Pará,education,Santarém,PA,apc_agro,1,0,1393
+I4210125957,02ms7ap07,Agronomical Institute of Campinas,government,Campinas,SP,apc_agro,0,0,1362
+I43526919,01hewbk46,Universidade Estadual de Montes Claros,education,Montes Claros,MG,apc_agro,0,0,1333
+I1317776637,05hag2y10,Universidade Federal do Acre,education,Rio Branco,AC,apc_agro,0,0,1293
+I40034438,0198v2949,Universidade do Estado do Rio de Janeiro,education,Rio de Janeiro,RJ,apc_agro,1,0,1280
+I4405284811,047y8rp84,Embrapa Recursos Genéticos e Biotecnologia,government,Brasília,DF,ror,0,0,1255
+I11385950,03swz6y49,Conselho Nacional de Desenvolvimento Científico e Tecnológico,government,Brasília,DF,apc_agro,0,0,1239
+I4210160371,05rshs160,Instituto Federal do Espírito Santo,government,Vitória,ES,apc_agro,1,0,1182
+I4210118451,02f8h1m78,Instituto Federal Catarinense,facility,Blumenau,SC,apc_agro,1,0,1169
+I102939073,00sec1m50,Universidade Estadual do Ceará,education,Fortaleza,CE,apc_agro,0,0,1160
+I4405284813,0483r1909,Embrapa Clima Temperado,government,Pelotas,RS,ror,0,0,1146
+I4210129758,034bdyc78,Empresa de Pesquisa Agropecuária de Minas Gerais,facility,Belo Horizonte,MG,apc_agro,1,0,1141
+I1316675753,015n1m812,Universidade do Estado da Bahia,education,Salvador,BA,apc_agro,1,0,1119
+I4210096253,00s8p6c75,Agência Paulista de Tecnologia dos Agronegócios,government,São Paulo,SP,apc_agro,1,0,1102
+I4210104851,01fptm710,Instituto de Botânica,facility,São Paulo,SP,apc_agro,0,0,1068
+I123001628,02842cb31,Universidade Federal de Rondônia,education,Porto Velho,RO,apc_agro,1,0,1052
+I16371252,01cwd8p12,Universidade de Passo Fundo,education,Passo Fundo,RS,apc_agro,0,0,1038
+I4210137933,03pxqyk55,Universidade Regional do Noroeste do Estado do Rio Grande do Sul,education,Ijuí,RS,apc_agro,0,0,1038
+I3018325552,02225fd27,"Instituto Federal de Educação, Ciência e Tecnologia do Ceará",government,Fortaleza,CE,apc_agro,1,0,1008
+I4405284954,04gwy3h27,Embrapa Soja,government,Londrina,PR,ror,0,0,1000
+I134493880,05p4qy423,Instituto Biológico,facility,São Paulo,SP,apc_agro,0,0,996
+I4210162876,05y26ar20,Universidade Regional do Cariri,education,Crato,CE,apc_agro,0,0,976
+I4210089278,00ccec020,Universidade do Oeste Paulista,education,Presidente Prudente,SP,apc_agro,0,0,956
+I2800423888,01whwkf30,Instituto Butantan,facility,São Paulo,SP,apc_agro,0,0,952
+I4210102163,01drtms03,Instituto Federal do Sul de Minas,education,Pouso Alegre,MG,apc_agro,1,0,941
+I4210144834,03ehp1h78,Universidade Federal de Roraima,education,Boa Vista,RR,apc_agro,0,0,923
+I3018305852,02t6f2351,"Instituto Federal de Educação, Ciência e Tecnologia de Mato Grosso",education,Cuiabá,MT,apc_agro,1,0,894
+I4405283913,02h0x6s81,Embrapa Semiárido,government,Petrolina,PE,ror,0,0,884
+I4405269537,04fc54m22,Embrapa Mandioca e Fruticultura,government,Cruz das Almas,BA,ror,0,0,880
+I4405266321,024pt9r55,Embrapa Arroz e Feijão,government,Santo Antônio de Goiás,GO,ror,0,0,876
+I23925101,034vpja60,Universidade Federal de Alfenas,education,Alfenas,MG,apc_agro,0,0,875
+I4405286966,03pww0c55,Instituto Oswaldo Cruz,facility,Rio de Janeiro,RJ,ror,0,0,864
+I4405283400,01km6g468,Embrapa Cerrados,government,Planaltina,DF,ror,0,0,851
+I240808814,01dv63r93,"Instituto Federal de Educação, Ciência e Tecnologia Baiano",education,Salvador,BA,apc_agro,1,0,849
+I4405283861,02dtfrf90,Embrapa Amazônia Oriental,government,Belém,PA,ror,0,0,842
+I4405281009,03r4ak045,Embrapa Florestas,government,Colombo,PR,ror,0,0,832
+I45643870,025vmq686,Pontifícia Universidade Católica do Rio Grande do Sul,education,Porto Alegre,RS,apc_agro,0,0,822
+I176838256,02x1vjk79,Pontifícia Universidade Católica do Paraná,education,Curitiba,PR,apc_agro,0,0,819
+I4210166948,05hvcqy45,Instituto Agronômico do Paraná,facility,Londrina,PR,apc_agro,1,0,809
+I2801049591,008p1v134,"Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Sul",education,Bento Gonçalves,RS,apc_agro,1,0,801
+I4210112416,02239nd21,"Instituto Federal de Educação, Ciência e Tecnologia do Pará",education,Belém,PA,apc_agro,1,0,796
+I47403697,00fcpmw49,"Instituto Federal de Educação, Ciência e Tecnologia de Santa Catarina",education,Florianópolis,SC,apc_agro,1,0,794
+I71715416,028kg9j04,Universidade Federal do ABC,education,Santo André,SP,apc_agro,0,0,771
+I4210092444,00ge23k91,"Instituto Federal de Educação, Ciência e Tecnologia do Triângulo Mineiro",education,Uberaba,MG,apc_agro,1,0,765
+I4210088940,00aj4th23,Instituto Federal do Sertão Pernambucano,education,Petrolina,PE,apc_agro,1,0,756
+I71437568,00gtcbp88,Universidade de Pernambuco,education,Recife,PE,apc_agro,0,0,738
+I10824318,056s65p46,Universidade Federal de Ouro Preto,education,Ouro Preto,MG,apc_agro,0,0,722
+I4405283952,02kvpbs23,Embrapa Agrobiologia,government,Seropédica,RJ,ror,0,0,706
+I4405281895,051ecfr29,Embrapa Agroindústria Tropical,government,Fortaleza,CE,ror,0,0,702
+I4405284323,03bk4ej62,Embrapa Milho e Sorgo,government,Sete Lagoas,MG,ror,0,0,700
+I219826191,05c84j393,Universidade do Estado de Minas Gerais,education,Belo Horizonte,MG,apc_agro,1,0,679
+I224309722,02znfhp50,Instituto Federal do Paraná,education,Curitiba,PR,apc_agro,1,0,678
+I4210135412,031va9m79,Universidade Federal do Amapá,education,Macapá,AP,apc_agro,0,0,674
+I211891151,042r36z33,Universidade do Estado do Pará,education,Belém,PA,apc_agro,1,0,673
+I140062455,0553w5c95,"Instituto Federal de Educação, Ciência e Tecnologia de Minas Gerais",education,Belo Horizonte,MG,apc_agro,1,0,671
+I4405284733,0446waw32,Embrapa Gado de Leite,government,Juiz de Fora,MG,ror,0,0,670
+I1279799976,025fy2n80,Univates,education,Lajeado,RS,apc_agro,0,0,664
+I4210147797,04eq71r04,Instituto Federal Farroupilha,education,Santa Maria,RS,apc_agro,1,0,657
+I4210147816,05rm1p636,Instituto Federal do Maranhão,education,São Luís,MA,apc_agro,1,0,653
+I4210116017,02c13m258,Institute of Animal Science and Pastures,archive,Nova Odessa,SP,apc_agro,0,0,652
+I30338065,05rpzs058,Universidade de Caxias do Sul,education,Caxias do Sul,RS,apc_agro,0,0,639
+I4210112140,01vxwy461,Universidade Estadual do Rio Grande do Sul,education,Porto Alegre,RS,apc_agro,1,0,638
+I3123346794,02na6tz09,Universidade Estadual do Piauí,education,Teresina,PI,apc_agro,1,0,630
+I4405282965,00r8ysm53,Embrapa Hortaliças,government,Samambaia,DF,ror,0,0,625
+I187576290,0084z7g54,Universidade Paranaense,education,Umuarama,PR,apc_agro,0,0,604
+I4210123045,02ns6se93,Universidade de Rio Verde,education,Rio Verde,GO,apc_agro,0,0,600
+I170935008,03j1rr444,Pontifícia Universidade Católica de Minas Gerais,education,Belo Horizonte,MG,apc_agro,0,0,599
+I130913789,01tzdej37,Instituto Federal da Bahia,education,Salvador,BA,apc_agro,1,0,596
+I4210097716,00x0ma614,Coordenação de Aperfeicoamento de Pessoal de Nível Superior,government,Brasília,DF,apc_agro,0,0,583
+I4405283886,02fjvyj03,Embrapa Meio Ambiente,government,Jaguariúna,SP,ror,0,0,568
+I83648350,04tec8z30,Universidade Federal do Estado do Rio de Janeiro,education,Rio de Janeiro,RJ,apc_agro,0,0,565
+I61722147,05ctmmy43,Universidade do Vale do Rio dos Sinos,education,São Leopoldo,RS,apc_agro,0,0,565
+I4210161302,05wnasr61,Vale Technological Institute,education,Belém,PA,apc_agro,0,0,562
+I4210127128,033qmpy33,Instituto Federal do Piauí,education,Teresina,PI,apc_agro,1,0,549
+I4405285045,04pj19j06,Embrapa Trigo,government,Passo Fundo,RS,ror,0,0,541
+I4210148508,045nsn047,Instituto Federal do Amazonas,education,Manaus,AM,apc_agro,1,0,541
+I4210096578,00ajzsc28,Universidade Federal do Sul da Bahia,education,Itabuna,BA,apc_agro,1,0,534
+I4210096682,00axehm46,"Instituto Federal de Educação, Ciência e Tecnologia de Rondônia",education,Porto Velho,RO,apc_agro,1,0,534
+I4210155484,040ys9e84,"Instituto Federal de Educação, Ciência e Tecnologia de Alagoas",education,Maceió,AL,apc_agro,1,0,528
+I4405283300,01d74vf67,Embrapa Meio-Norte,government,Teresina,PI,ror,0,0,523
+I4210106570,01av3m334,Universidade Federal do Triângulo Mineiro,education,Uberaba,MG,apc_agro,0,0,522
+I4210163545,05hs77045,"Instituto Capixaba de Pesquisa, Assistência Técnica e Extensão Rural",facility,Vitória,ES,apc_agro,1,0,505
+I4210105683,01nsn0t21,Universidade Regional de Blumenau,education,Blumenau,SC,apc_agro,0,0,505
+I3130695932,02p928v94,University for International Integration of the Afro-Brazilian Lusophony,education,Redenção,CE,apc_agro,0,0,499
+I4387153859,03s3m1w94,Universidade Federal do Agreste de Pernambuco,education,Garanhuns,PE,ror,0,0,492
+I270441400,007qd1t98,Instituto Federal do Rio de Janeiro,government,Rio de Janeiro,RJ,apc_agro,1,0,490
+I4210139493,03p5hcj07,Instituto Federal do Tocantins,education,Palmas,TO,apc_agro,1,0,478
+I4210154832,04dercs88,Instituto Nacional do Semiárido,facility,Campina Grande,PB,apc_agro,0,0,476
+I4405282979,00sdy1r75,Embrapa Uva e Vinho,government,Bento Gonçalves,RS,ror,0,0,471
+I3020002803,04je48v27,Instituto Federal do Rio Grande do Norte,education,Natal,RN,apc_agro,1,0,470
+I4210147594,04j5z3x06,Universidade do Estado do Amazonas,education,Manaus,AM,apc_agro,1,0,467
+I4210090750,00a4xxf76,Universidade Federal do Cariri,education,Juazeiro do Norte,CE,apc_agro,1,0,467
+I4210090181,0099s0h07,Instituto de Tecnologia de Alimentos,education,Campinas,SP,apc_agro,0,0,464
+I3018006580,01xc5jm57,Instituto Federal de Educação Ciência e Tecnologia da Paraíba,education,João Pessoa,PB,apc_agro,1,0,463
+I4210086488,002gr9f09,Instituto Agronômico de Pernambuco,facility,Recife,PE,apc_agro,1,0,457
+I4210149719,05bnh4739,Universidade Regional Integrada do Alto Uruguai e das Missões,education,Erechim,RS,apc_agro,0,0,451
+I330528248,038ddjp72,State University of Vale do Acaraú,education,Sobral,CE,apc_agro,0,0,449
+I4210109382,02kvg7a66,Instituto Federal do Sudeste de Minas Gerais,education,Juiz de Fora,MG,apc_agro,1,0,445
+I4405284042,02tcyjz11,Embrapa Pecuária Sudeste,government,São Carlos,SP,ror,0,0,444
+I3129508524,01737f379,Universidade Federal do Sul e Sudeste do Pará,education,Marabá,PA,apc_agro,1,0,440
+I3131263933,04z64b609,São Paulo State Technological College,education,São Paulo,SP,apc_agro,0,0,437
+I4405285241,052116s12,Embrapa Agroindústria de Alimentos,government,Rio de Janeiro,RJ,ror,0,0,434
+I4405285694,05y73qn22,Embrapa Tabuleiros Costeiros,government,Aracaju,SE,ror,0,0,433
+I4405272171,03p7bap06,"Instituto de Biociências, Letras e Ciências Exatas, câmpus de São José do Rio Preto",education,São José do Rio Preto,SP,ror,0,0,425
+I4210111188,020v13m88,Universidade Paulista,education,São Paulo,SP,apc_agro,1,1,420
+I2802951768,03raeyn57,Universidade Federal do Oeste da Bahia,education,Barreiras,BA,apc_agro,0,0,414
+I4210090392,00cs91c30,Universidade Federal de Jataí,education,Jatai,GO,apc_agro,0,0,405
+I4405284439,03je87132,Embrapa Algodão,government,Campina Grande,PB,ror,0,0,404
+I901767563,04mj0y667,"Ministry of Agriculture, Livestock, and Food Supply",government,Rio de Janeiro,RJ,apc_agro,1,1,403
+I4210144729,041pjwa23,Universidade do Vale do Itajaí,education,Itajaí,SC,apc_agro,0,0,402
+I4405283754,0273d8861,Embrapa Solos,government,Rio de Janeiro,RJ,ror,0,0,396
+I4405282712,00btxq994,Embrapa Caprinos e Ovinos,government,Sobral,CE,ror,0,0,386
+I2800363144,02y7zaj23,"Instituto Federal de Educação, Ciência e Tecnologia de Pernambuco",education,Recife,PE,apc_agro,1,0,384
+I3019843814,00crnyv53,Community University of Chapecó Region - Unochapecó,education,Chapecó,SC,apc_agro,0,0,383
+I44839336,02q070r42,Universidade Católica Dom Bosco,education,Campo Grande,MS,apc_agro,0,0,383
+I4405282978,00s9y8q63,Embrapa Instrumentação,government,São Carlos,SP,ror,0,0,380
+I4210110660,01sz1js42,Universidade Estadual da Região Tocantina do Maranhão,education,Imperatriz,MA,apc_agro,0,0,374
+I4405283075,00yxdqk51,Embrapa Suínos e Aves,government,Concórdia,SC,ror,0,0,370
+I4210143202,04abxn418,Universidade José do Rosário Vellano,education,Alfenas,MG,apc_agro,0,0,370
+I51882195,00kde4z41,Universidade Luterana do Brasil,education,Canoas,RS,apc_agro,0,0,368
+I4396570546,01cfras43,Instituto Federal de Educação Ciência e Tecnologia do Mato Grosso do Sul,education,Mato Grosso do Sul,MS,ror,1,0,368
+I4210114476,0261qja04,Universidade Estadual do Norte do Paraná,education,Jacarezinho,PR,apc_agro,1,0,362
+I4210100888,015xjsg96,Universidade Tiradentes,education,Aracaju,SE,apc_agro,0,0,359
+I4210144357,04r8gaf17,Universidade Vila Velha,education,Vila Velha,ES,apc_agro,0,0,359
+I4210143109,03w6rv149,Instituto Federal de Educação Ciência e Tecnologia do Norte de Minas Gerais,education,Januária,MG,apc_agro,1,0,353
+I4405282691,00acpwh83,Embrapa Agropecuária Oeste,government,Dourados,MS,ror,0,0,352
+I4405283908,02gmyb224,Embrapa Gado de Corte,government,Campo Grande,MS,ror,0,0,348
+I4405285003,04ktny528,Embrapa Roraima,government,Boa Vista,RR,ror,0,0,347
+I3017598443,04zyja509,Universidade de Franca,education,Franca,SP,apc_agro,0,0,346
+I80849659,04xbn6x09,Instituto Nacional de Pesquisas Espaciais,facility,São José dos Campos,SP,apc_agro,1,1,341
+I4396570648,044wn2t24,Universidade Federal de Rondonópolis,education,Rondonópolis,MT,ror,0,0,338
+I3019322962,04031z735,Universidade Brasil,education,São Paulo,SP,apc_agro,0,0,337
+I3018588415,03byjr489,Centro Universitário Cesumar,education,Maringá,PR,apc_agro,0,0,328
+I4387153844,03d0s8302,Universidade Estadual de Alagoas,education,Arapiraca,AL,ror,0,0,328
+I43727914,02a7yfb86,Pontifícia Universidade Católica de Goiás,education,Goiânia,GO,apc_agro,0,0,321
+I4210155940,05dbe0v79,Comissão Executiva do Plano da Lavoura Cacaueira - Ceplac,government,Santa Isabel,SP,apc_agro,1,1,311
+I107371206,005pn5z34,Federal Institute of São Paulo,education,São Paulo,SP,apc_agro,0,0,308
+I4210141362,051a88j84,Centro Universitário Maurício de Nassau,education,Recife,PE,apc_agro,0,0,307
+I4210152696,05m235j20,Brazilian Center for Research in Energy and Materials,other,Campinas,SP,apc_agro,0,0,303
+I165972669,02gp35s66,Universidade Federal da Integração Latino-Americana,education,Foz do Iguaçu,PR,apc_agro,0,0,296
+I262037059,00vvm7f23,Universidade Norte do Paraná,education,Londrina,PR,apc_agro,0,0,294
+I4405285297,055gn3r50,Embrapa Amazônia Ocidental,government,Manaus,AM,ror,0,0,294
+I1329807341,035c3nf67,Serviço Nacional de Aprendizagem Industrial,nonprofit,Brasília,DF,apc_agro,1,1,287
+I122523194,02gt27w49,Universidade do Vale do Paraíba,education,São José dos Campos,SP,apc_agro,0,0,286
+I4210155777,05dr32318,Instituto Federal Sul-rio-grandense,education,Pelotas,RS,apc_agro,1,0,285
+I4405263350,05phx6q60,Centro Universitário de Mineiros,education,Mineiros,GO,ror,0,0,284
+I2699952,01dg47b60,Pontifícia Universidade Católica do Rio de Janeiro,education,Rio de Janeiro,RJ,apc_agro,0,0,282
+I114282444,043vxnh96,University of Cruz Alta,education,Cruz Alta,RS,apc_agro,0,0,282
+I4210086201,00rs0x560,Fundação de Estudos Agrários Luiz de Queiroz,nonprofit,Piracicaba,SP,apc_agro,0,0,279
+I4210147543,04m21mw32,Universidade Estadual do Amapá,education,Macapá,AP,apc_agro,0,0,279
+I4387154822,0395f2d85,Instituto Nacional da Mata Atlântica,facility,Santa Teresa,ES,ror,0,0,279
+I4405282871,00k7msc84,Embrapa Agrossilvipastoril,government,Sinop,MT,ror,0,0,275
+I4210151761,04rdxre41,"Instituto Federal de Educação, Ciência e Tecnologia de Roraima",facility,Boa Vista,RR,apc_agro,1,0,273
+I4405282837,00hq8d042,Embrapa Acre,government,Rio Branco,AC,ror,0,0,270
+I3131871626,00hbwk525,Anhanguera-Uniderp University,education,Campo Grande,MS,apc_agro,1,1,270
+I4210086896,0010qfz59,Fundo de Defesa da Citricultura,nonprofit,Araraquara,SP,apc_agro,0,0,261
+I8165072,00235nr42,Universidade Federal de Itajubá,education,Itajubá,MG,apc_agro,0,0,251
+I98496276,04hnrs676,Universidade de Mogi das Cruzes,education,Mogi das Cruzes,SP,apc_agro,0,0,246
+I24871856,0058wy590,Universidade Católica de Brasília,education,Brasília,DF,apc_agro,0,0,239
+I226123470,00wbge811,Universidade Franciscana,education,Santa Maria,RS,apc_agro,0,0,230
+I4210119805,02gcdp811,Instituto de Pesca,facility,São Paulo,SP,apc_agro,0,0,228
+I4210153385,043nq9007,Instituto Federal do Acre,education,Rio Branco,AC,apc_agro,1,0,228
+I4405285357,0592yx093,Embrapa Rondônia,government,Porto Velho,RO,ror,0,0,223
+I2799912023,02wna9e57,Instituto Adolfo Lutz,government,São Paulo,SP,apc_agro,0,0,223
+I4210110712,01yztcr70,Universidade de Cuiabá,education,Cuiabá,MT,apc_agro,0,0,222
+I4405284356,03d8jng87,Embrapa Agricultura Digital,government,Campinas,SP,ror,0,0,219
+I1292114621,013pajk64,Universidade Fundação Mineira de Educação e Cultura,education,Belo Horizonte,MG,apc_agro,0,0,215
+I4405282956,00qs9c946,Embrapa Café,government,Brasília,DF,ror,0,0,212
+I3020652664,049rrx986,Universidade Estadual do Paraná,education,Paranavaí,PR,apc_agro,1,0,212
+I4210138232,03cwacq26,Museu de Ciências Naturais da Fundação Zoobotânica do Rio Grande do Sul,archive,Porto Alegre,RS,apc_agro,0,0,209
+I3018035901,02zpkjt27,Universidade Evangelica de Goiás,education,Anápolis,GO,apc_agro,0,0,209
+I3129743071,03bk74w21,"Instituto Federal de Educação, Ciência e Tecnologia de Brasília",education,Brasília,DF,apc_agro,1,0,208
+I4405263178,03kh8rv18,Instituto de Química de São Carlos,education,São Carlos,SP,ror,0,0,207
+I4210103065,01ee0g236,Universidade do Estado do Rio Grande do Norte,education,Mossoró,RN,apc_agro,1,0,205
+I207417044,04zayvt43,Universidade de Santa Cruz do Sul,education,Santa Cruz do Sul,RS,apc_agro,0,0,205
+I4405256628,04cc84y45,Instituto de Pesquisas Científicas e Tecnológicas do Estado do Amapá,government,Macapá,AP,ror,0,0,202
+I77063049,052z2q786,Universidade do Extremo Sul Catarinense,education,Criciúma,SC,apc_agro,0,0,200
+I3125581668,02ynbzc81,Universidade de Fortaleza,education,Fortaleza,CE,apc_agro,0,0,195
+I4210131693,02vej5573,Estácio (Brazil),company,Rio de Janeiro,RJ,apc_agro,1,1,192
+I4405264173,0160d1x35,Centro Universitário Evangélico de Goianésia,education,Goianésia,GO,ror,0,0,191
+I4405282834,00hegjn45,Embrapa Amapá,government,Macapá,AP,ror,0,0,187
+I4405285473,05gpwkk43,Embrapa Agroenergia,government,Brasília,DF,ror,0,0,182
+I4405286130,016szx330,Fiocruz Minas,government,Belo Horizonte,MG,ror,0,0,182
+I4405287365,04zshw128,Instituto de Tecnologia em Fármacos,facility,Rio de Janeiro,RJ,ror,0,0,181
+I4210129882,03agmyp46,Instituto Federal do Amapá,education,Macapá,AP,apc_agro,1,0,178
+I4210116822,02ddkpn78,Fundação de Amparo à Pesquisa do Estado de São Paulo,other,São Paulo,SP,apc_agro,0,0,178
+I4210130739,03s7bv520,Universidade Estadual de Roraima,education,Boa Vista,RR,apc_agro,1,0,175
+I4210124093,033y39138,Fundação Estadual de Pesquisa Agropecuária,facility,Porto Alegre,RS,apc_agro,1,0,174
+I4210147616,042664e79,Secretaria de Agricultura e Abastecimento,government,São Paulo,SP,apc_agro,1,0,174
+I4210126848,044g0p936,Universidade Ceuma,education,São Luís,MA,apc_agro,0,0,172
+I4210143895,04wj0w424,Universidade Nilton Lins,education,Manaus,AM,apc_agro,0,0,171
+I145689991,05gefd119,Universidade Feevale,education,Novo Hamburgo,RS,apc_agro,0,0,171
+I4405283990,02pt0rz79,Embrapa Pesca e Aquicultura,government,Palmas,TO,ror,0,0,166
+I4210123613,02rrha849,Universidade Santa Cecília,education,Santos,SP,apc_agro,0,0,165
+I4210127138,034jg6t98,Centro Universitário Fundação Assis Gurgacz,education,Cascavel,PR,apc_agro,0,0,165
+I1293487690,04d0xx942,Ministry of Education,government,Brasília,DF,apc_agro,1,1,163
+I4210147329,04encyw73,Instituto de Desenvolvimento Sustentável Mamirauá,facility,Tefé,AM,apc_agro,0,0,161
+I4210136482,04ch49185,Federal Center for Technological Education of Minas Gerais,education,Belo Horizonte,MG,apc_agro,0,0,159
+I4405283895,02g38tv88,Embrapa Pantanal,government,Corumbá,MS,ror,0,0,158
+I4210089052,007t9h129,University of Vassouras,education,Vassouras,RJ,apc_agro,0,0,158
+I4210158152,05hzgxd58,Universidade de Uberaba,education,Uberaba,MG,apc_agro,0,0,157
+I4210156447,05shbkc58,Unifunec - Centro Universitário de Santa Fé do Sul,education,Santa Fé do Sul,SP,apc_agro,0,0,156
+I4210100389,00je1p681,Universidade da Região de Joinville,education,Joinville,SC,apc_agro,0,0,155
+I142340749,01gt7sg63,Universidade de Taubaté,education,Taubaté,SP,apc_agro,0,0,154
+I4210099365,00jdxsj17,Governo do Estado do Rio Grande do Sul,government,Porto Alegre,RS,apc_agro,1,0,153
+I4210135767,03m4ve365,Instituto Florestal,education,São Paulo,SP,apc_agro,0,0,150
+I4387152431,04stx0g16,Universidade Federal do Norte do Tocantins,education,Araguaína,TO,ror,0,0,150
+I4210111762,01senny43,Instituto de Pesquisas Energéticas e Nucleares,facility,São Paulo,SP,apc_agro,0,0,149
+I4405285346,058j9ky09,Embrapa Pecuária Sul,government,Bagé,RS,ror,0,0,148
+I4210129511,03dnx8x22,Universidade da Região da Campanha,education,Bagé,RS,apc_agro,0,0,148
+I162185876,003vxvw45,Universidade da Amazônia,education,Belém,PA,apc_agro,0,0,148
+I4391767700,029ez4v67,"Instituto Federal de Educação, Ciência e Tecnologia de Sergipe",education,Aracaju,SE,ror,1,0,144
+I1331278255,00ey54k21,Universidade de Ribeirão Preto,education,Ribeirão Preto,SP,apc_agro,0,0,143
+I4210088981,006zzfd13,Centro Universitário da Fundação Educacional de Barretos,education,Barretos,SP,apc_agro,0,0,138
+I158509141,03j8tnm47,Federal Center for Technological Education Celso Suckow da Fonseca,education,Rio de Janeiro,RJ,apc_agro,0,0,137
+I3018965473,0009eqg37,Instituto Federal Fluminense,education,Rio de Janeiro,RJ,apc_agro,1,0,136
+I18167132,006nc8n95,Universidade Presbiteriana Mackenzie,education,São Paulo,SP,apc_agro,0,0,136
+I4387153031,014n7xm98,Universidade Federal do Delta do Parnaíba,education,Parnaíba,PI,ror,0,0,135
+I1298354342,0101zye71,Brazilian Institute of Geography and Statistics,government,Rio de Janeiro,RJ,apc_agro,1,1,132
+I4210117389,02cnnsp10,Forest Science and Research Institute,nonprofit,Piracicaba,SP,apc_agro,0,0,131
+I4210137548,03rzfjh59,Centro Universitário Cesmac,education,Maceió,AL,apc_agro,0,0,128
+I4405287623,05pq9gb81,Instituto Aggeu Magalhães,government,Recife,PE,ror,0,0,127
+I4210147333,04f558b63,Centro Universitário Filadélfia,education,Londrina,PR,apc_agro,0,0,127
+I4210119971,02hnvfm11,Universidade de Sorocaba,education,Sorocaba,SP,apc_agro,0,0,126
+I4405259816,02s544062,Centro Universitário Dr. Leão Sampaio - Unileão,education,Juazeiro do Norte,CE,ror,0,0,125
+I4210166250,05nvmzs58,Universidade de Santo Amaro,education,São Paulo,SP,apc_agro,0,0,124
+I4210127091,0349bdx32,Fundação Instituto de Pesca do Estado do Rio de Janeiro,government,Niterói,RJ,apc_agro,0,0,124
+I4210157527,05net6471,Centro Universitário da Grande Dourados,education,Dourados,MS,apc_agro,0,0,121
+I116268893,057g0br29,Brazilian Institute of Environment and Renewable Natural Resources,government,Brasília,DF,apc_agro,1,1,121
+I4210096016,00s7qjp35,Universidade Vale do Rio Verde,education,Três Corações,MG,apc_agro,0,0,121
+I134363262,00x0nkm13,Universidade Federal de Ciências da Saúde de Porto Alegre,education,Porto Alegre,RS,apc_agro,0,0,120
+I4403928227,00kmde975,"Instituto de Ciências Ambientais, Químicas e Farmacêuticas",education,Diadema,SP,ror,0,0,119
+I4210144600,04xk4hz96,Instituto Evandro Chagas,facility,Ananindeua,PA,apc_agro,0,0,119
+I4210099050,0152e2z91,Universidade Iguaçu,education,Nova Iguaçu,RJ,apc_agro,0,0,116
+I4210088382,006qssd78,Universidade do Sul de Santa Catarina,education,Tubarão,SC,apc_agro,0,0,116
+I4400009030,05pmky480,Uningá - Centro Universitário Ingá,education,Maringá,PR,ror,0,0,116
+I4210112693,01w96sp43,Universidade de Marília,education,Marília,SP,apc_agro,0,0,115
+I4210122720,02s5x7p23,Instituto de Tecnologia e Pesquisa,nonprofit,Aracaju,SE,apc_agro,0,0,114
+I75619284,02d09a271,Universidade Positivo,education,Curitiba,PR,apc_agro,0,0,113
+I4210157083,0568kxy29,UniBrasil Centro Universitário,education,Curitiba,PR,apc_agro,0,0,113
+I4210163697,053kjm920,Centro Universitário Católica de Quixadá,education,Quixadá,CE,apc_agro,0,0,113
+I4210098174,01qgvp179,Ezequiel Dias Foundation,facility,Gameleira,PE,apc_agro,0,0,112
+I4405267372,02f1crb75,Instituto de Física de São Carlos,education,São Carlos,SP,ror,0,0,112
+I4210089573,00akhqc20,Universidade do Tocantins,education,Palmas,TO,apc_agro,0,0,112
+I4210156236,04e0ysh28,Trouw Nutrition (Brazil),company,São José do Rio Preto,SP,apc_agro,1,1,111
+I4210159009,05b5kg436,University Alto Vale do Rio do Peixe,education,Caçador,SC,apc_agro,0,0,109
+I79767729,01wjxn842,Pontifícia Universidade Católica de Campinas,education,Campinas,SP,apc_agro,0,0,108
+I4210110541,01rt6qg79,Suzano (Brazil),company,Salvador,BA,apc_agro,1,1,106
+I44202434,01evzkn27,Fundação Getulio Vargas,education,Rio de Janeiro,RJ,apc_agro,0,0,103
+I4210106335,01gah9v52,Centro Universitário de Patos de Minas,education,Patos de Minas,MG,apc_agro,0,0,103
+I4210129088,03rrfz230,Empresa de Pesquisa Agropecuária do Estado do Rio de Janeiro,government,Niterói,RJ,apc_agro,1,0,102
+I4210111468,01vn2rt83,Centro Universitário de Volta Redonda,education,Rio de Janeiro,RJ,apc_agro,0,0,101
+I165476936,05a99n355,Vale (Brazil),company,Itabira,MG,apc_agro,1,1,101
+I4210133215,03a3xs663,Secretaria do Meio Ambiente,government,São Paulo,SP,apc_agro,1,0,95
+I4210156200,056nq5k92,Universidade Presidente Antônio Carlos,education,Barbacena,MG,apc_agro,0,0,95
+I4210096247,00rpjcd45,Centro Universitário de Várzea Grande,education,Várzea Grande,MT,apc_agro,0,0,92
+I3017888287,005mpbw70,Universidade Nove de Julho,education,São Paulo,SP,apc_agro,0,0,91
+I4405286541,02ew1yw87,Instituto Nacional de Controle de Qualidade em Saúde,facility,Rio de Janeiro,RJ,ror,0,0,91
+I4210086656,002a3ss66,Centro de Tecnologias Estratégicas do Nordeste,other,Recife,PE,apc_agro,0,0,90
+I4405253594,00vvaxp92,Centro Paula Souza,education,São Paulo,SP,ror,0,0,90
+I4405256755,04gkha250,Universidade SENAI CIMATEC,education,Salvador,BA,ror,1,0,90
+I4210102413,01dzqrq04,Universidade La Salle,education,Canoas,RS,apc_agro,0,0,89
+I4210136792,03qbgfe05,Universidade do Contestado,education,Caçador,SC,apc_agro,0,0,89
+I41870,03veakt65,Military Institute of Engineering,education,Rio de Janeiro,RJ,apc_agro,0,0,88
+I4210135669,04dcx0979,Centro Universitário Una,education,Betim,MG,apc_agro,0,0,88
+I76248293,03ycms792,National Nuclear Energy Commission,government,Rio de Janeiro,RJ,apc_agro,1,1,87
+I4405286606,02kqr5716,Instituto Gonçalo Moniz,government,Salvador,BA,ror,0,0,87
+I4210139559,033kk6r78,Instituto Rio Grandense do Arroz,facility,Porto Alegre,RS,apc_agro,0,0,86
+I3019930557,001fypf81,Universidade Unigranrio,education,Rio de Janeiro,RJ,apc_agro,0,0,85
+I4210131460,02xm1d907,Escola Nacional de Saúde Pública Sergio Arouca,education,Rio de Janeiro,RJ,apc_agro,0,0,84
+I4210106491,01rx63s97,Guarulhos University,education,Guarulhos,SP,apc_agro,0,0,83
+I4405260216,03dvbtn06,Centro Universitário Maria Milza,education,Governador Mangabeira,BA,ror,0,0,83
+I4403386576,006703856,Faculdade Metropolitana de Manaus,education,Manaus,AM,ror,0,0,83
+I4210161480,059538728,Centro Universitário Academia,education,Juiz de Fora,MG,apc_agro,0,0,81
+I4210124275,024b4v884,Faculdades Integradas Aparício Carvalho,education,Porto Velho,RO,apc_agro,0,0,81
+I193619003,03q6jrh90,Centro Universitário das Faculdades Metropolitanas Unidas,education,São Paulo,SP,apc_agro,0,0,81
+I184779318,00ay50243,Anhembi Morumbi University,education,São Paulo,SP,apc_agro,0,0,80
+I4210135384,03z41xz33,Centro Universitário São Lucas,education,Porto Velho,RO,apc_agro,0,0,79
+I98466806,00sfmx060,Pontifícia Universidade Católica de São Paulo,education,São Paulo,SP,apc_agro,0,0,79
+I4210105065,01jfptw72,Centro Universitário do Triângulo,education,Uberlândia,MG,apc_agro,0,0,78
+I4210141274,04z7f4v54,Centro Universitário Herminio Ometto de Araras,education,Araras,SP,apc_agro,0,0,77
+I4387153105,051xsx468,Instituto de Biofísica Carlos Chagas Filho,facility,Rio de Janeiro,RJ,ror,0,0,77
+I4210139486,043eemy38,Centro Universitário de Formiga,education,Formiga,MG,apc_agro,0,0,76
+I3130788380,015g1jn89,Universidade Estadual da Zona Oeste,education,Rio de Janeiro,RJ,apc_agro,0,0,76
+I4405257498,05b367g49,Faculdades Nova Esperança,education,João Pessoa,PB,ror,0,0,73
+I4210096501,00nc55f03,Fundação de Amparo à Pesquisa do Estado de Minas Gerais,government,Belo Horizonte,MG,apc_agro,0,0,73
+I4210138878,03rdgye13,Centro Universitário do Sul de Minas,education,Varginha,MG,apc_agro,0,0,73
+I4210099370,00jtd6242,"Empresa Mato-grossense de Pesquisa, Assistência e Extensão Rural",government,Cuiabá,MT,apc_agro,1,0,71
+I4210138102,045mkqe52,University Center of Brasília,education,Brasília,DF,apc_agro,0,0,71
+I81009624,045ae7j03,Universidade São Francisco,education,Bragança Paulista,SP,apc_agro,0,0,70
+I4210127296,02xta6736,Governo do Estado de São Paulo,government,São Paulo,SP,apc_agro,1,0,68
+I4210147677,04a6gpn58,Centro Universitário São Camilo,education,São Paulo,SP,apc_agro,0,0,68
+I4405255970,03me10b26,Unesp de Marília,education,Marília,SP,ror,1,0,67
+I4210109090,01thzqc78,Universidade Sagrado Coração,education,Bauru,SP,apc_agro,0,0,67
+I181200535,003xjza53,Sugarcane Research Center (Brazil),company,Piracicaba,SP,apc_agro,0,0,66
+I4405291533,040xpna55,Faculdade de Ciências e Tecnologia - Câmpus de Presidente Prudente,education,Presidente Prudente,SP,ror,0,0,65
+I221977067,02ktfmz27,Universidade Católica de Pernambuco,education,Recife,PE,apc_agro,0,0,63
+I4210099967,00w1v8g84,Laboratório Nacional de Ciência e Tecnologia do Bioetanol,other,Campinas,SP,apc_agro,0,0,62
+I4210088480,00315pw02,Universidade Potiguar,education,Natal,RN,apc_agro,0,0,62
+I4405271689,02vhxmj78,Agência Nacional de Vigilância Sanitária,government,Brasília,DF,ror,1,1,61
+I4210145356,03bpesm64,Instituto Nacional de Ciência e Tecnologia em Entomologia Molecular,facility,Rio de Janeiro,RJ,apc_agro,0,0,60
+I4210116433,021y4b202,Fundação de Apoio à Pesquisa do Estado da Paraíba,government,Campina Grande,PB,apc_agro,0,0,60
+I4405285118,04tgq4e52,Embrapa Maranhão,government,São Luís,MA,ror,0,0,59
+I4210122360,020f9s554,Instituto de Pesquisa Ambiental da Amazônia,nonprofit,Belém,PA,apc_agro,0,0,58
+I4210106111,00xwpb736,Apis Flora (Brazil),company,São Paulo,SP,apc_agro,0,0,58
+I4210094372,00te64c61,Universidade Tuiuti do Paraná,education,Curitiba,PR,apc_agro,0,0,58
+I4210121739,02y7p0749,Ministério da Saúde,government,Brasília,DF,apc_agro,1,1,57
+I40891861,01f8vhd41,"Instituto Nacional de Metrologia, Qualidade e Tecnologia",government,Rio de Janeiro,RJ,apc_agro,0,0,57
+I4210111278,01zr65j15,Instituto Nacional de Ciência e Tecnologia de Ciência Animal,facility,Viçosa,MG,apc_agro,0,0,57
+I4210116025,02cs5nk10,Centro Universitário do Espírito Santo,education,Colatina,ES,apc_agro,0,0,57
+I4210101361,00p9ghj81,Uninter,other,Curitiba,PR,apc_agro,0,0,57
+I44314228,01afz2176,Universidade Salvador,education,Salvador,BA,apc_agro,0,0,57
+I4210166216,05s768n96,Fundação do ABC,nonprofit,Santo André,SP,apc_agro,0,0,56
+I4210158387,04kjcjc51,Brazilian Biosciences National Laboratory,facility,Campinas,SP,apc_agro,0,0,56
+I4405261755,05t3h0r03,Centro Universitário FUNORTE,education,Montes Claros,MG,ror,0,0,55
+I4210122181,02kt6vs55,Unichristus,education,Fortaleza,CE,apc_agro,0,0,55
+I120110088,0149j8908,Universidade Santa Úrsula,education,Rio de Janeiro,RJ,apc_agro,0,0,55
+I4210126369,0303d1x26,Polydoro Ernani de São Thiago University Hospital,healthcare,Florianópolis,SC,apc_agro,0,0,54
+I4210105355,029pw4y06,Centro Universitário Inta,education,Sobral,CE,apc_agro,0,0,54
+I4210162356,05b4bk905,Governo do Estado de Mato Grosso,government,Cuiabá,MT,apc_agro,1,0,53
+I56001253,00ttbwp87,Universidade São Judas Tadeu,education,São Paulo,SP,apc_agro,0,0,52
+I4405280464,02zc5nb57,Instituto Nacional de Colonização e Reforma Agrária,government,Brasília,DF,ror,1,1,52
+I4405260707,045efrm68,University of Gurupi,education,Gurupi,TO,ror,0,0,52
+I4403928253,00yknbj49,Centro Universitário de Minas Gerais - UniMG,education,Patos de Minas,MG,apc_agro,0,0,52
+I4387156084,024pz1v04,Universidade Federal de Catalão,education,Catalão,GO,apc_agro,0,0,52
+I4210098135,00z8qyj05,Fundação Educacional de Ituverava,nonprofit,Ituverava,SP,apc_agro,0,0,51
+I4405284848,04a5asm12,Embrapa Alimentos e Territórios,government,Maceió,AL,ror,0,0,51
+I4210142683,055n68305,Instituto Nacional de Câncer - INCA,healthcare,Rio de Janeiro,RJ,apc_agro,0,0,49
+I4210109615,024rsp410,Centro Universitário de Lavras,education,Centenário do Sul,PR,apc_agro,0,0,49
+I4210086672,003js0r95,Monsanto (Brazil),company,São Paulo,SP,apc_agro,1,1,49
+I4210095537,00nxhsa79,Centro Universitário da Fundação de Ensino Octávio Bastos,education,São João da Boa Vista,SP,apc_agro,0,0,49
+I32393484,0235kyq22,Petrobras (Brazil),company,Rio de Janeiro,RJ,apc_agro,1,1,48
+I4210093059,00qtapa42,Centro Universitário Barão de Mauá,education,Ribeirão Preto,SP,apc_agro,0,0,48
+I4210151455,050zdnc69,"Ministry of Science, Technology and Innovation",government,Brasília,DF,apc_agro,1,1,48
+I4210143970,04c3ymz82,Faculdade de Tecnologia e Ciências,education,Salvador,BA,apc_agro,0,0,48
+I4210160503,05k8pq072,Universidade Cruzeiro do Sul,education,São Paulo,SP,apc_agro,0,0,48
+I4405288803,013gk3w83,Faculdades Pequeno Príncipe,education,Curitiba,PR,ror,0,0,48
+I4210086845,003cq3m13,Empresa de Pesquisa Agropecuária do Rio Grande do Norte,government,Natal,RN,apc_agro,0,0,47
+I4210158017,05k49za97,Fundação de Amparo à Pesquisa do Estado do Rio Grande do Sul,government,Porto Alegre,RS,apc_agro,0,0,47
+I4210094830,00qjxh243,Brazilian Micro and Small Enterprises Support Service,nonprofit,Brasília,DF,apc_agro,0,0,47
+I4210158208,04sxex454,Atitus Educação,education,Passo Fundo,RS,apc_agro,0,0,47
+I4210104043,01ef0g096,Universidade do Planalto Catarinense,education,Lages,SC,apc_agro,0,0,47
+I4210156594,05956p547,Centro Universitário Moura Lacerda,education,Ribeirão Preto,SP,apc_agro,0,0,46
+I4405285979,00tr75m28,Fiocruz Amazônia,facility,Manaus,AM,ror,0,0,46
+I4387155303,059mr5v89,Centro Universitário União Dinâmica das Cataratas,education,Foz do Iguaçu,PR,ror,0,0,46
+I4210142765,041mvdf76,Instituto de Pesquisas Tecnológicas,facility,São Paulo,SP,apc_agro,0,0,45
+I4210147744,0469ct910,Prefeitura Municipal de Curitiba,government,Curitiba,PR,apc_agro,0,0,45
+I4394709203,05az4r222,Centro Universitário Integrado,education,Campo Mourão,PR,ror,0,0,45
+I4210097146,010we4y38,Hospital de Clínicas de Porto Alegre,healthcare,Porto Alegre,RS,apc_agro,0,0,45
+I139221136,007kf5222,Centro Universitário FEI,education,São Bernardo do Campo,SP,apc_agro,0,0,45
+I4210145686,042g0n486,International Institute for Sustainability,nonprofit,Rio de Janeiro,RJ,apc_agro,0,0,44
+I3131024195,02d3hy418,Institute of Applied Economic Research,government,Brasília,DF,apc_agro,0,0,44
+I19016203,042k2q423,Universidade Católica do Salvador,education,Salvador,BA,apc_agro,0,0,44
+I4210087047,00114hq16,Centro Nacional de Monitoramento e Alertas de Desastres Naturais,government,São José dos Campos,SP,apc_agro,0,0,43
+I4405260354,03m5xaf46,Centro Universitário de Adamantina,education,Adamantina,SP,ror,0,0,43
+I4210141206,04k1c4v44,Centro Universitário de Barra Mansa,education,Barra Mansa,RJ,apc_agro,0,0,43
+I4210096380,00bz97317,UNIFAVIP,education,Caruaru,PE,apc_agro,0,0,43
+I4210096584,00arjnt84,Centro Universitário de Goiás,education,Goiânia,GO,apc_agro,0,0,43
+I4405284463,03kwn5g72,Embrapa Territorial,government,Campinas,SP,ror,0,0,43
+I4210144790,0435yq060,Ourofino Saúde Animal (Brazil),company,Ribeirão Preto,SP,apc_agro,0,0,42
+I4210093923,00swrq011,Instituto de Pesquisas Ecológicas,nonprofit,São Paulo,SP,apc_agro,0,0,42
+I4210147834,04azbjd07,Centro Universitário de Sete Lagoas,education,Sete Lagoas,MG,apc_agro,0,0,41
+I4210133000,03xfq5k21,Itaipu Binacional,other,Foz do Iguaçu,PR,apc_agro,0,0,41
+I4405281126,03x7scn42,Centro Universitário de Goiatuba,education,Goiatuba,GO,ror,0,0,41
+I4210096910,00vtwt580,Centro Universitário Adventista de São Paulo,education,São Paulo,SP,apc_agro,0,0,40
+I4210153431,04w1y7251,Instituto Nacional da Propriedade Industrial,government,Rio de Janeiro,RJ,apc_agro,0,0,40
+I4210153989,04gdrc249,Centro Universitário de Itajubá,education,Itajubá,MG,apc_agro,0,0,40
+I4405283806,02ae57z81,Centro Universitário de Jaguariúna,education,Jaguariúna,SP,ror,0,0,40
+I4396570613,03ysnvs95,Centro Superior de Ensino e Pesquisa de Machado,education,Machado,MG,ror,0,0,40
+I3018999404,04m3xd186,Centro Universitário de Belo Horizonte,education,Belo Horizonte,MG,apc_agro,0,0,39
+I4405289861,0280zpj53,Universidade Anhanguera de São Paulo,education,São Paulo,SP,ror,1,1,39
+I4210095520,00shzgx32,Methodist University of Piracicaba,education,Piracicaba,SP,apc_agro,0,0,39
+I4210137221,0431zrt90,Scientific Electronic Library Online,archive,São Paulo,SP,apc_agro,0,0,39
+I4210118243,029bs9b57,Fundação Cearense de Meteorologia e Recursos Hídricos,other,Fortaleza,CE,apc_agro,0,0,39
+I4210125286,03ag59v15,Universidade Estadual de Ciências da Saúde de Alagoas,education,Maceió,AL,apc_agro,0,0,39
+I4210159176,05f2jr081,Centro Universitário de Rio Preto,education,São José do Rio Preto,SP,apc_agro,0,0,39
+I4210109932,01pn2rg09,Universidade Castelo Branco,education,Rio de Janeiro,RJ,apc_agro,0,0,38
+I4210156688,04qxpma28,Universidade de Araraquara,education,Araraquara,SP,apc_agro,0,0,38
+I4405269281,03nmjjy61,Banco do Nordeste do Brasil (Brazil),company,Fortaleza,CE,ror,0,0,38
+I4210097317,00vwq0k57,Ministry of the Environment,government,Brasília,DF,apc_agro,1,1,37
+I4387153450,015c54q78,Centro Universitário Unigran Capital,education,Campo Grande,MS,ror,0,0,37
+I4400600438,04k6k8h87,Faculdade Anhanguera,education,Taubaté,SP,ror,1,1,37
+I4210138087,04pznag94,Hospital Universitário Clementino Fraga Filho,healthcare,Rio de Janeiro,RJ,apc_agro,0,0,36
+I4392738254,01g0jwx42,Instituto Politécnico do Rio de Janeiro,education,Nova Friburgo,RJ,ror,0,0,36
+I4210148226,03kk0s825,Fundação Carlos Chagas Filho de Amparo à Pesquisa do Estado do Rio de Janeiro,facility,Rio de Janeiro,RJ,apc_agro,0,0,36
+I3018203808,02ab1bc46,University Center Augusto Motta,education,Rio de Janeiro,RJ,apc_agro,0,0,36
+I4403928426,04t6wsp57,Instituto de Estudos Avançados da Universidade de São Paulo,education,São Paulo,SP,ror,0,0,36
+I4210159454,04ry0c837,Serviço Geológico do Brasil - CPRM,government,Rio de Janeiro,RJ,apc_agro,1,1,35
+I4210100360,018mj2m06,Centro Universitário do Norte,education,Manaus,AM,apc_agro,0,0,35
+I1302262991,0473khm44,Fundação de Amparo à Pesquisa do Estado da Bahia,government,Salvador,BA,apc_agro,0,0,35
+I4210130349,03618vx64,Centro Universitário Serra dos Órgãos,education,Teresópolis,RJ,apc_agro,0,0,35
+I4210135986,03nxnp058,Museu da Amazonia,archive,Manaus,AM,apc_agro,0,0,35
+I3111280877,05xv38e59,Brf (Brazil),company,São Paulo,SP,apc_agro,1,1,34
+I4210100864,0121en785,Prefeitura do Município de São Paulo,government,São Paulo,SP,apc_agro,0,0,34
+I4210163678,04t17dk82,União Dinâmica de Faculdades Cataratas,education,Foz do Iguaçu,PR,apc_agro,0,0,34
+I4405256205,03wpx0k22,Instituto de Defesa Agropecuária e Florestal do Espírito Santo,government,Vitória,ES,ror,0,0,33
+I4210097431,00tfjp359,Centro Universitário Leonardo da Vinci,education,Indaial,SC,apc_agro,0,0,33
+I4405282257,05jpneq57,Instituto Nacional de Ciência e Tecnologia do Café,facility,Lavras,MG,ror,0,0,33
+I4210133491,04afz7s27,Centro Universitário Barriga Verde,education,Orleans,SC,apc_agro,0,0,33
+I4210112182,01z6qpb13,Faculdade de Ciências Médicas da Santa Casa de São Paulo,education,São Paulo,SP,apc_agro,0,0,32
+I4210158946,04pnqcx66,Centro Universitário de João Pessoa,education,João Pessoa,PB,apc_agro,0,0,32
+I4210140818,0568p5w10,Centro Universitário Central Paulista,education,São Carlos,SP,apc_agro,0,0,32
+I180669731,00vcyhn10,Universidade Católica de Santos,education,Santos,SP,apc_agro,0,0,32
+I110676245,0376myh60,Universidade Católica de Pelotas,education,Pelotas,RS,apc_agro,0,0,32
+I4210109051,01h153k55,Faculdades Integradas de Cacoal,education,Cacoal,RO,apc_agro,0,0,32
+I4210090775,009rsan39,Centro Universitário UNINOVAFAPI,education,Teresina,PI,apc_agro,0,0,32
+I4210135814,03xbfbm37,Centro Universitário do Cerrado Patrocínio,education,Patrocínio,MG,apc_agro,0,0,32
+I4210121543,025zd8760,Universidade do Vale do Sapucaí,education,Pouso Alegre,MG,apc_agro,0,0,31
+I4210087935,0056df569,Faculdade São Lucas,education,Porto Velho,RO,apc_agro,0,0,31
+I4210131602,044kqk861,Instituto Vital Brazil (Brazil),company,Rio de Janeiro,RJ,apc_agro,0,0,31
+I4400600936,02c0rrp38,Escola de Administração de Empresas de São Paulo,education,São Paulo,SP,apc_agro,0,0,31
+I4210086706,0033xm087,Instituto de Estudos do Mar Almirante Paulo Moreira,government,Arraial do Cabo,RJ,apc_agro,0,0,31
+I4394709088,00kgb4w19,Prefeitura da Cidade do Recife,government,Recife,PE,ror,0,0,31
+I4210126477,03c1bg807,Centro Universitário de Votuporanga,education,Votuporanga,SP,apc_agro,0,0,31
+I4210140372,035mpnm25,Universidade Metropolitana de Santos,education,Santos,SP,apc_agro,0,0,31
+I4405260515,03w1jz467,Instituto de Economia Agrícola,government,São Paulo,SP,ror,0,0,31
+I4210145268,03se9eg94,Hospital das Clínicas da Faculdade de Medicina da Universidade de São Paulo,healthcare,São Paulo,SP,apc_agro,0,0,31
+I4387152239,01nnak423,Centro Universitário Luterano de Palmas,education,Canoas,RS,ror,0,0,31
+I4210089139,005e8tf31,Centro de Desenvolvimento da Tecnologia Nuclear,facility,Belo Horizonte,MG,apc_agro,0,0,31
+I4210105685,01b30v774,Sakata (Brazil),company,Bragança Paulista,SP,apc_agro,0,0,30
+I4210102764,01mar7r17,D’Or Institute for Research and Education,nonprofit,Rio de Janeiro,RJ,apc_agro,0,0,30
+I4210152244,04jyjz861,Centro Universitário Módulo,education,Caraguatatuba,SP,apc_agro,0,0,30
+I4210100867,012835d77,Centro Universitário do Pará,education,Belém,PA,apc_agro,0,0,30
+I4396570522,040vfrk87,Centro Universitário das Américas (FAM) - São Paulo,education,São Paulo,SP,ror,0,0,30
+I4405256655,04dfk4c13,Neotropical Primates Research Group,nonprofit,São Paulo,SP,ror,0,0,30
+I155501849,01crvtj80,Instituto Mauá de Tecnologia,education,São Caetano do Sul,SP,apc_agro,0,0,29
+I4210143330,047s7ag77,Faculdade de Medicina do ABC,education,Santo André,SP,apc_agro,0,0,29
+I1340031499,052e6h087,Faculdade de Medicina de São José do Rio Preto,education,São José do Rio Preto,SP,apc_agro,0,0,29
+I4396570492,046fcjp93,Institut Pasteur de São Paulo,facility,São Paulo,SP,apc_agro,0,0,29
+I4405282333,05pgdev72,Centro Universitário Univel,education,Cascavel,PR,ror,0,0,29
+I4210107546,01s4arm57,UniGuairacá Centro Universitário,education,Guarapuava,PR,apc_agro,0,0,29
+I4405263687,04wc1vw47,Instituto Nacional de Pesquisa do Pantanal,government,Cuiabá,MT,ror,0,0,29
+I4210106422,01p6gzq21,Brazilian Synchrotron Light Laboratory,facility,Campinas,SP,apc_agro,0,0,28
+I4210107052,012ang229,Instituto Nacional de Tecnologia,government,Rio de Janeiro,RJ,apc_agro,0,0,28
+I4210123965,02xj89f04,Universidade Veiga de Almeida,education,Cabo Frio,RJ,apc_agro,0,0,28
+I3131044416,02h5n6z77,Jorge Amado University Center,education,Salvador,BA,apc_agro,0,0,27
+I163039527,012mm7y56,Universidade Metodista de São Paulo,education,São Bernardo do Campo,SP,apc_agro,0,0,27
+I4210121774,02te5rf52,Fundação de Amparo à Ciência e Tecnologia de Pernambuco,other,Recife,PE,apc_agro,0,0,27
+I4210142352,0498ekt05,Laboratório Nacional de Computação Científica,government,Petrópolis,RJ,apc_agro,0,0,26
+I4210089653,007pgtp80,Fundação Cearense de Apoio ao Desenvolvimento Científico e Tecnológico,government,Fortaleza,CE,apc_agro,0,0,26
+I4405285892,00m3daz39,Faculdade de Ensino Superior e Formação Integral,education,Garça,SP,ror,0,0,26
+I4210155379,04gq65788,Centro Universitário Paulistano,education,São Paulo,SP,apc_agro,0,0,26
+I151854742,00pm9hx30,Faculdade de Medicina de Marília,education,Marília,SP,apc_agro,0,0,26
+I4210106312,01eqzn264,Faculdade da Serra Gaúcha,education,Caxias do Sul,RS,apc_agro,0,0,26
+I4405280848,03gs2p585,Instituto Nacional de Ciência e Tecnologia em Áreas Úmidas,facility,Cuiabá,MT,ror,0,0,26
+I4405255437,030g3ew36,Secretaria de Estado de Educação de Minas Gerais,government,Belo Horizonte,MG,ror,1,0,26
+I4405286366,01y8gmz47,Instituto Carlos Chagas,government,Curitiba,PR,ror,0,0,25
+I4210086846,003ct7658,Centro Universitário Católico Salesiano Auxilium,education,Araçatuba,SP,apc_agro,0,0,25
+I4391767796,03e51yr27,Laboratório Nacional de Nanotecnologia,government,Campinas,SP,ror,0,0,25
+I4210101723,014hvfk26,UniFG Centro Universitário,education,Guanambi,BA,apc_agro,0,0,25
+I4210102645,01b9eka53,Universidade Vale do Rio Doce,education,Governador Valadares,MG,apc_agro,0,0,24
+I880818075,01hmd1y41,Federal Police of Brazil,government,Brasília,DF,apc_agro,0,0,24
+I4210088998,005vqqr19,Instituto do Câncer do Estado de São Paulo,healthcare,São Paulo,SP,apc_agro,0,0,24
+I4210126709,02d7xrh88,Secretaria da Educação do Estado da Bahia,government,Salvador,BA,apc_agro,1,0,24
+I4405252678,02qze4e34,Escola de Direito de São Paulo da Fundação Getulio Vargas,education,São Paulo,SP,ror,0,0,24
+I4210116537,01v0xk274,Universidade Ibirapuera,education,São Paulo,SP,apc_agro,0,0,24
+I4405270873,01fhkj796,Instituto Nacional de Ciência e Tecnologia de Bioanalítica,facility,Campinas,SP,ror,0,0,23
+I4210135831,03ye93e96,Centro Universitário Monte Serrat,education,Santos,SP,apc_agro,0,0,23
+I4210093218,00k672v31,DuPont (Brazil),company,Barueri,SP,apc_agro,0,0,23
+I4405268468,012jrdr03,Exército Brasileiro,government,Brasília,DF,ror,0,0,23
+I4210151692,04q2bhq19,Associação Caruaruense de Ensino Superior e Técnico,other,Caruaru,PE,apc_agro,0,0,23
+I4405286055,0120tkg95,Fiocruz Rondônia,facility,Porto Velho,RO,ror,0,0,22
+I47548798,011tj4033,Universidade Candido Mendes,education,Rio de Janeiro,RJ,apc_agro,0,0,22
+I4210146377,048knt538,Centro Universitário do Distrito Federal,education,Brasília,DF,apc_agro,0,0,22
+I4210126826,0366k5v88,Instituto de Tecnologia de Pernambuco,facility,Recife,PE,apc_agro,0,0,22
+I4210148002,05n7s3931,Institute for Research and Innovation in Irrigated Agriculture,facility,Fortaleza,CE,apc_agro,0,0,21
+I4210163880,05k5nmp03,Prefeitura Municipal de Belo Horizonte,government,Belo Horizonte,MG,apc_agro,0,0,21
+I4210137114,04ds6er14,Faculdade Evangélica Mackenzie do Paraná,education,Curitiba,PR,apc_agro,0,0,21
+I132950312,0300yd604,Escola Bahiana de Medicina e Saúde Pública,education,Salvador,BA,apc_agro,0,0,21
+I4210165725,05te7m660,Serviço Nacional de Aprendizagem Comercial,education,São Paulo,SP,apc_agro,1,1,21
+I4210088694,00720xw25,Faculdade Redentor,education,Itaperuna,RJ,apc_agro,0,0,20
+I4210096914,00vfxd102,Instituto Metodista Izabela Hendrix,education,Belo Horizonte,MG,apc_agro,0,0,20
+I4210098428,00x51ts23,Centro Universitário Campos de Andrade,education,Curitiba,PR,apc_agro,0,0,20
+I4210138292,04b25wb90,Anhanguera (Brazil),company,Valinhos,SP,apc_agro,1,1,20
+I156655148,00gby0d64,Universidade Municipal de São Caetano do Sul,education,São Caetano do Sul,SP,apc_agro,0,0,20
+I4405282751,00dfye775,Centro Universitário Tiradentes de Pernambuco,education,Recife,PE,ror,0,0,20
+I4401726978,041g6bx17,Faculdade Pernambucana de Saúde,education,Recife,PE,ror,0,0,20
+I4405286924,03jw34240,Instituto Nacional de Infectologia Evandro Chagas,healthcare,Rio de Janeiro,RJ,ror,0,0,20
+I4405286983,03rff4k48,Fiocruz Ceará,government,Eusébio,CE,ror,0,0,20
+I4387153277,00r1f0w19,Centro Universitário SATC,education,Criciúma,SC,ror,0,0,20
+I4405291955,04gkcq879,Centro Universitário Fibra,education,Belém,PA,ror,0,0,20
+I4210113667,01yv6h358,Instituto de Tecnologia do Paraná,government,Curitiba,PR,apc_agro,0,0,19
+I4210086657,002bnpr17,Fundação de Medicina Tropical,other,Manaus,AM,apc_agro,0,0,19
+I4210165374,05xrwp171,Centro Universitário Geraldo Di Biase,education,Volta Redonda,RJ,apc_agro,0,0,19
+I4210115634,026d6ma13,Fundação de Amparo à Pesquisa do Estado do Amazonas,other,Manaus,AM,apc_agro,0,0,19
+I4405286280,01q1w1b26,Instituto de Tecnologia em Imunobiológicos,government,Rio de Janeiro,RJ,ror,0,0,19
+I4210088726,0042f2034,Faculdade Frassinetti do Recife,education,Recife,PE,apc_agro,0,0,19
+I4405287278,04p99tg90,Fiocruz Mato Grosso do Sul,government,Campo Grande,MS,ror,0,0,19
+I4210145213,04a0vqv69,Dow Chemical (Brasil),company,São Paulo,SP,apc_agro,0,0,19
+I107428990,05vh67662,Instituto Tecnológico de Aeronáutica,education,São José dos Campos,SP,apc_agro,0,0,19
+I4210125129,033pzck63,Koppert (Brazil),company,Piracicaba,SP,apc_agro,0,0,19
+I71346753,0378w3a30,National Institute of Telecommunications,facility,Santa Rita do Sapucaí,MG,apc_agro,0,0,19
+I4210127483,03g8egf97,Centro Universitário do Norte Paulista,education,São José do Rio Preto,SP,apc_agro,0,0,18
+I4210085948,007j2dm88,Instituto do Cérebro,nonprofit,Porto Alegre,RS,apc_agro,0,0,18
+I4387154514,018sxpn63,Centro Nacional de Primatas,facility,Ananindeua,PA,ror,0,0,18
+I4387154655,003hmh164,Instituto Estadual do Ambiente do Rio de Janeiro,facility,Rio de Janeiro,RJ,ror,0,0,18
+I4210113640,024wgn240,Centro Universitário de Desenvolvimento do Centro Oeste,education,Luziânia,GO,apc_agro,0,0,18
+I4403928399,054hyrm55,Escola de Economia de São Paulo,education,São Paulo,SP,ror,0,0,18
+I4405273639,006g2sa40,Prefeitura Municipal de Porto Alegre,government,Porto Alegre,RS,ror,0,0,18
+I4210117354,02ckm0r33,Governo do Distrito Federal,government,Brasília,DF,apc_agro,0,0,18
+I4210124405,037c3sd41,Fundação Universitária Vida Cristã,other,Pindamonhangaba,SP,apc_agro,0,0,18
+I4405284376,03ej1k984,Centro Universitário Unigrupofaef de Itapeva,education,Itapeva,SP,ror,0,0,18
+I4210133268,03r6wjz53,Secretaria da Educação,government,São Paulo,SP,apc_agro,1,0,18
+I4405286403,021yqc423,Centro Universitário FIS,education,Serra Talhada,PE,ror,0,0,18
+I4400573166,03jbcxj66,Faculdade de Tecnologia de São Paulo,education,São Paulo,SP,ror,0,0,17
+I4210119789,02f38b560,Hospital São Rafael,healthcare,Salvador,BA,apc_agro,0,0,17
+I4210120315,031a97q88,Instituto Pró-Carnívoros,nonprofit,Atibaia,SP,apc_agro,0,0,17
+I4210129940,03m1j9m44,Faculdade São Leopoldo Mandic,education,Campinas,SP,apc_agro,0,0,17
+I4405259935,02ypeqj11,Secretaria da Educação do Estado do Ceará,education,Fortaleza,CE,ror,1,0,17
+I4210134862,02r7nkw81,Fundação Araucária,nonprofit,Curitiba,PR,apc_agro,0,0,16
+I4210109824,01qcg0c38,Escola Superior de Ciências da Santa Casa de Misericórdia de Vitória,education,Vitória,ES,apc_agro,0,0,16
+I2800288331,04cwrbc27,Hospital Israelita Albert Einstein,healthcare,São Paulo,SP,apc_agro,0,0,16
+I4387152618,01k2yk558,Centro Universitário Católica de Santa Catarina,education,Joinville,SC,ror,0,0,16
+I4210142721,0406jsq08,Hospital Universitário da Universidade de São Paulo,healthcare,São Paulo,SP,apc_agro,0,0,16
+I4210090709,009ynjx25,Secretaria de Educação de Pernambuco,government,Recife,PE,apc_agro,1,0,16
+I4210123067,02q4bdb50,Centro Regional Universitário de Espírito Santo do Pinhal,education,Espírito Santo do Pinhal,SP,apc_agro,0,0,16
+I4210123373,0305nje64,Universidade Salgado de Oliveira,education,São Gonçalo,RJ,apc_agro,0,0,16
+I4210094040,00n4vrp79,Centro de Tecnologia Mineral,facility,Rio de Janeiro,RJ,apc_agro,0,0,15
+I4210099888,012wtwr40,Centro Universitário Newton Paiva,education,Belo Horizonte,MG,apc_agro,0,0,15
+I4405260835,04bqw6g80,Fatec Garça,education,Garça,SP,ror,0,0,15
+I4210157836,05yq37p91,Centro Universitário do Leste de Minas Gerais,education,Coronel Fabriciano,MG,apc_agro,0,0,15
+I4210089926,00amt5186,Centro Universitário Lusíada,education,Santos,SP,apc_agro,0,0,15
+I4210166303,05je3gn27,Centro Universitário do Rio Grande do Norte,education,Natal,RN,apc_agro,0,0,15
+I4210108651,01hr74d22,Boehringer Ingelheim (Brazil),company,São Paulo,SP,apc_agro,0,0,15
+I4405285658,05w324824,Faculdade Dinâmica do Vale do Piranga,education,Ponte Nova,MG,ror,0,0,15
+I4210149843,03r5mk904,Hospital Sírio-Libanês,healthcare,São Paulo,SP,apc_agro,0,0,14
+I4210134516,03ej9xm26,Hospital de Clínicas Universidade Federal do Paraná,healthcare,Curitiba,PR,apc_agro,0,0,14
+I4210145182,03fthvs97,Faculdade de Itaituba,education,Itaituba,PA,apc_agro,0,0,14
+I4210163257,057xgt263,Fundação de Tecnologia do Estado do Acre,government,Rio Branco,AC,apc_agro,0,0,14
+I4394709220,01gxzrh19,Governo de Santa Catarina,government,Florianópolis,SC,ror,0,0,14
+I4210099922,0122g5k54,Centro Universitário de Caratinga,education,Caratinga,MG,apc_agro,0,0,14
+I167242333,040g62b80,Escola Superior de Propaganda e Marketing,education,São Paulo,SP,apc_agro,0,0,14
+I4387152150,01bzw6057,Escola de Saúde Pública do Ceará,education,Fortaleza,CE,ror,0,0,14
+I4210140941,044x68458,National Institute of Science and Technology for Structural Biology and Bioimaging,facility,Rio de Janeiro,RJ,apc_agro,0,0,13
+I4210091217,00b25cj29,Governo do Estado de Alagoas,government,Maceió,AL,ror,1,0,13
+I4210158092,05h6hwf91,Secretaria Municipal do Verde e do Meio Ambiente,government,São Paulo,SP,apc_agro,0,0,13
+I4405287086,042mhpv02,Instituto de Ciência e Tecnologia em Biomodelos,facility,Rio de Janeiro,RJ,ror,0,0,13
+I4210099822,011ebne09,Centro Universitário Padre Anchieta,education,Jundiaí,SP,apc_agro,0,0,13
+I4210132745,03vqm2n93,Fundação de Amparo à Pesquisa e ao Desenvolvimento Científico e Tecnológico do Maranhão,government,São Luís,MA,apc_agro,0,0,13
+I4210093009,00f2kew86,Hospital de Câncer de Barretos,healthcare,Barretos,SP,apc_agro,0,0,13
+I4405257241,0528tq312,Faculdade de Tecnologia da Zona Leste,education,São Paulo,SP,ror,0,0,13
+I4405259677,02j6bmx07,Centro Universitário Salesiano,education,Vitória,ES,ror,0,0,13
+I4405277483,02vj14050,Prefeitura Municipal de Uberaba,government,Uberaba,MG,ror,0,0,13
+I4210140661,04m4fy391,Senac University Center,education,São Paulo,SP,apc_agro,0,0,13
+I4210148210,05jey0e23,Fundação Padre Albino,other,Catanduva,SP,apc_agro,0,0,13
+I4403386688,00e3y0580,Instituto Ivoti,education,Ivoti,RS,ror,0,0,13
+I4210129434,031exbw60,Agilent Technologies (Brazil),company,Barueri,SP,apc_agro,0,0,12
+I4387152816,03qzyer47,Fatec Jahu,education,Jaú,SP,ror,0,0,12
+I4210160554,05j2csz34,Institutos Lactec,facility,Curitiba,PR,apc_agro,0,0,12
+I4210160819,05642yh85,Instituto de Pesquisas Cananéia,nonprofit,Cananéia,SP,apc_agro,0,0,12
+I4210130207,02gcshf78,Natura (Brazil),company,Cajamar,SP,apc_agro,0,0,12
+I4387156126,05thfhs30,CETESB - Companhia Ambiental do Estado de São Paulo,government,São Paulo,SP,ror,0,0,12
+I4210136275,03afd8w19,Secretaria da Saúde,government,São Paulo,SP,apc_agro,1,0,12
+I4405283539,01vbmfx04,WWF-Brasil,nonprofit,Brasília,DF,ror,0,0,12
+I4210158700,05t3r3e66,Faculdade de Pato Branco,education,Pato Branco,PR,apc_agro,0,0,12
+I205649185,0017kmw32,Eletrobras (Brazil),company,Rio de Janeiro,RJ,apc_agro,0,0,12
+I4210094603,009afhj46,Fucape Business School,education,Vitória,ES,apc_agro,0,0,12
+I4210113965,028gkvf62,Centro Universitário Nossa Senhora do Patrocínio,education,Itu,SP,apc_agro,0,0,12
+I4405254059,01c730s93,Universidade Virtual do Estado de São Paulo,education,São Paulo,SP,ror,0,0,12
+I4210089366,005cx3d93,Fundação João Pinheiro,government,Belo Horizonte,MG,apc_agro,0,0,12
+I4210152275,045905m75,Brazilian Buiatrics Association,other,Rio de Janeiro,RJ,apc_agro,0,0,12
+I4210138050,03mp7t709,Vitrogen (Brazil),company,Campo Grande,MS,apc_agro,0,0,11
+I4405258467,00q3jak84,Instituto do Coração - HCFMUSP,facility,São Paulo,SP,ror,0,0,11
+I4210125245,02wnmk332,Centro Brasileiro de Pesquisas Físicas,facility,Rio de Janeiro,RJ,apc_agro,0,0,11
+I4210094761,007492963,Support group for adolescents and children with cancer,nonprofit,São Paulo,SP,apc_agro,0,0,11
+I4210149510,05ryccv79,Escola Superior Dom Helder Câmara,education,Belo Horizonte,MG,apc_agro,0,0,11
+I4210138766,040dnmx71,São Paulo Museum of Art,archive,São Paulo,SP,apc_agro,0,0,11
+I4210100636,00w20ev23,Faculdade Ceres,education,São José do Rio Preto,SP,apc_agro,0,0,11
+I4210118810,02jkz3g13,Pan American Health Organization (Brasil),healthcare,Brasília,DF,apc_agro,0,0,11
+I4210145510,055zpaa68,Centro Panamericano de Fiebre Aftosa,facility,Duque de Caxias,RJ,apc_agro,0,0,11
+I91874244,01ktxpf34,Colégio Pedro II,education,Rio de Janeiro,RJ,apc_agro,0,0,11
+I52977244,02nmavx05,Insper,education,São Paulo,SP,apc_agro,0,0,11
+I4210130578,03cen2c33,Fundação de Amparo à Pesquisa do Espírito Santo,government,Vitória,ES,apc_agro,0,0,11
+I67266860,05sw4bn05,Universidade de Itaúna,education,Itaúna,MG,apc_agro,0,0,11
+I4405272461,046zzaz75,Centro Universitário da Vitória de Santo Antão,education,Vitória de Santo Antão,PE,ror,0,0,11
+I4210113516,01fxqdx25,IBM Research - Brazil,facility,Rio de Janeiro,RJ,apc_agro,0,0,11
+I4405261872,001ryn223,Secretaria de Estado da Educação de Goiás,government,Goiânia,GO,ror,1,0,11
+I4210121855,02xata679,Sociedade Brasileira de Economia Administração e Sociologia Rural,nonprofit,Brasília,DF,apc_agro,0,0,11
+I4403928298,04q8h6b75,Escola Brasileira de Administração Pública e de Empresas,education,Rio de Janeiro,RJ,ror,0,0,10
+I4210087270,003nnep52,Irmandade da Santa Casa de Misericórdia de São Paulo,healthcare,São Paulo,SP,apc_agro,0,0,10
+I4210086399,00w8cq239,Fundação de Apoio a Pesquisa do Estado de Goiás,government,Goiânia,GO,apc_agro,0,0,10
+I4210142084,04pnpc024,Governo do Estado do Rio de Janeiro,government,Rio de Janeiro,RJ,apc_agro,1,0,10
+I4210146215,04s6c8c61,Promip (Brazil),company,Campinas,SP,apc_agro,0,0,10
+I4210089839,00cy2ef80,Centro Universitário Metodista IPA,education,Porto Alegre,RS,apc_agro,0,0,10
+I4210094853,00h547294,Centro Universitário Euroamericano,education,Brasília,DF,apc_agro,0,0,10
+I4210164444,05hpw7264,Cooxupé,other,Guaxupé,MG,apc_agro,0,0,10
+I4405286592,02jrnbb83,Institutos Superiores de Ensino do CENSA,education,Campos dos Goytacazes,RJ,ror,0,0,10
+I4210142333,044nfga98,Centro de Tecnologia da Informação Renato Archer,government,Campinas,SP,apc_agro,0,0,10
+I4210129156,03ny5wp25,Universidade para o Desenvolvimento do Alto Vale do Itajaí,education,Rio do Sul,SC,apc_agro,0,0,10
+I4210138879,03rehvw54,Hospital das Clínicas da Universidade Federal de Pernambuco,healthcare,Recife,PE,apc_agro,0,0,10
+I4405263070,0253f4y91,Centro Regional de Ciências Nucleares do Nordeste,education,Recife,PE,ror,0,0,10
+I4210099176,012gg9483,Universidade Cidade de São Paulo,education,São Paulo,SP,apc_agro,0,0,10
+I4210093076,01cx8sm26,Universidade Sociedade Educacional de Santa Catarina,education,Joinville,SC,apc_agro,0,0,10
+I4401726853,055r0dt08,Faculdade do Futuro,education,Manhuaçu,MG,ror,0,0,10
+I4210111560,01rtyyz33,Instituto de Medicina Integral Professor Fernando Figueira,healthcare,Recife,PE,apc_agro,0,0,10
+I4210118874,02pj7we23,Centro Universitário Fundação Santo André,education,Santo André,SP,apc_agro,0,0,10
+I4210148996,05hdz2063,Fundação de Amparo à Pesquisa do Estado de Mato Grosso,government,Cuiabá,MT,apc_agro,0,0,10
+I4210130491,03c3ct763,Faculdades Integradas de Taquara,education,Taquara,RS,apc_agro,0,0,10
+I4210160051,054bxds61,National Water Agency,government,Brasília de Minas,MG,apc_agro,0,0,10
+I4210087379,003td8q57,Faesa Centro Universitario,education,Vitória,ES,apc_agro,0,0,10
+I4210155916,04sbxpy59,Instituto de Conservação de Animais Silvestres,nonprofit,Campo Grande,MS,apc_agro,0,0,10
+I4210085996,00aq5m079,Centro Universitario de Araras Dr Edmunso Ulson,education,Araras,SP,apc_agro,0,0,10
+I4394709199,05t0gvw18,Instituto de Educação Superior de Brasília,education,Brasília,DF,ror,0,0,10
+I4405273122,05afet844,Secretaria Municipal da Saúde de São Paulo,government,São Paulo,SP,ror,0,0,10
+I4210140995,0465m1925,Sociedade Brasileira de Química,nonprofit,São Paulo,SP,apc_agro,0,0,10
+I4210138443,03zb78h42,Mendelics,facility,São Paulo,SP,apc_agro,0,0,9
+I4210113197,01ttgmj63,Fundação Universitária de Cardiologia,healthcare,Porto Alegre,RS,apc_agro,0,0,9
+I4210089542,00cvckk37,Centro Universitário Claretiano,education,Batatais,SP,apc_agro,0,0,9
+I4210130441,03836f632,Centro Universitário do Planalto de Araxá,education,Araxá,MG,apc_agro,0,0,9
+I4210161650,05355vt65,Secretaria Municipal de Saúde,government,Belo Horizonte,MG,apc_agro,0,0,9
+I4210090720,00fyj0e42,Universidade Braz Cubas,education,Mogi das Cruzes,SP,apc_agro,0,0,9
+I4210090178,0093zaj76,Instituto de Ensino e Pesquisa Santa Casa,other,Belo Horizonte,MG,apc_agro,0,0,9
+I4210112395,01w37vv29,Centro Universitário Capital,education,São Paulo,SP,apc_agro,0,0,9
+I4210146143,057tp6a49,Fundação Estadual de Proteção Ambiental Henrique Luiz Roessler,government,Porto Alegre,RS,apc_agro,0,0,9
+I3019035496,03025ga79,AC Camargo Hospital,healthcare,São Paulo,SP,apc_agro,0,0,9
+I4210127675,045ydbe97,Institutos Nacionais de Ciência e Tecnologia,government,Brasília,DF,ror,0,0,9
+I4405272499,048jpcv33,Secretaria de Estado de Saúde de Minas Gerais,government,Belo Horizonte,MG,ror,1,0,9
+I4210134014,035rpst33,Hospital das Clínicas da Universidade Federal de Minas Gerais,healthcare,Belo Horizonte,MG,apc_agro,0,0,9
+I4210127746,03eve7z35,Hospital Universitário da Universidade Federal do Maranhão,healthcare,São Luís,MA,apc_agro,0,0,9
+I4402553991,02nymkz75,Faculdade Faci Wyden,education,Belém,PA,ror,0,0,9
+I4210160590,05pae1j85,AES (Brazil),company,Barueri,SP,ror,0,0,9
+I4405287699,05xvbjr04,Fiocruz Brasília,facility,Brasília,DF,ror,0,0,9
+I4210145983,04f2ksb75,Fundação Estadual de Produção e Pesquisa em Saúde,company,Porto Alegre,RS,apc_agro,0,0,8
+I4210115541,023vyrd34,Centro de Referência em Informação Ambiental,other,Campinas,SP,apc_agro,0,0,8
+I4210103790,02698kt06,Faculdades Oswaldo Cruz,education,São Paulo,SP,apc_agro,0,0,8
+I4405270074,001rn3k54,Secretaria de Estado de Educação do Rio de Janeiro,government,Rio de Janeiro,RJ,ror,1,0,8
+I4387154346,00z0akp07,ABRAN - Associação Brasileira de Nutrologia,nonprofit,Catanduva,SP,ror,0,0,8
+I4210118113,02npjmq89,Fundação de Estudo e Pesquisa em Medicina Veterinária e Zootecnia,nonprofit,Belo Horizonte,MG,apc_agro,0,0,8
+I4210099359,00hrmgq26,Hospital Universitário Pedro Ernesto,healthcare,Rio de Janeiro,RJ,apc_agro,0,0,8
+I4210159724,05jtrt935,"Fundação de Apoio ao Desenvolvimento do Ensino, Ciência e Tecnologia do Estado de Mato Grosso do Sul",nonprofit,Campo Grande,MS,apc_agro,0,0,8
+I4403386686,02r3ebk48,Faculdade Santa Marcelina Muriaé,education,Muriaé,MG,ror,0,0,8
+I4210110725,01fk80534,Fundação Parque Tecnológico Itaipu,education,Foz do Iguaçu,PR,apc_agro,0,0,8
+I4405268839,0281q8667,FAHOR - Faculdade Horizontina,education,Horizontina,RS,ror,0,0,8
+I4210086099,00hc2mf91,Microsoft (Brazil),company,São Paulo,SP,apc_agro,0,0,8
+I4210127604,02yaq1v87,Faculdade de Medicina de Petrópolis,education,Petrópolis,RJ,apc_agro,0,0,8
+I4405263257,04dsw5s27,SENAI São Paulo,education,São Paulo,SP,ror,1,0,8
+I4210088975,006c42y96,Instituto Brasileiro de Informação em Ciência e Tecnologia,facility,Brasília,DF,apc_agro,0,0,8
+I4210137729,03cqmba17,Instituto Nacional de Ciência e Tecnologia de Neurociência Translacional,facility,São Paulo,SP,ror,0,0,7
+I4210090040,00aqfrr40,Hospital Universitário de Santa Maria,healthcare,Santa Maria,RS,apc_agro,0,0,7
+I4210085984,009gqrs30,Hospital Moinhos de Vento,healthcare,Porto Alegre,RS,apc_agro,0,0,7
+I4210136105,045w8cb33,Faculdades Integradas do Vale do Ivaí,education,Belo Horizonte,MG,apc_agro,0,0,7
+I4210113996,032bg8m67,Centro Universitário da Cidade,education,Rio de Janeiro,RJ,apc_agro,0,0,7
+I4210113799,01dywy767,Instituto de Ensinos Superiores da Amazônia,education,Belém,PA,apc_agro,0,0,7
+I4210167315,05ssnx856,Fundação Técnico Educacional Souza Marques,education,Rio de Janeiro,RJ,apc_agro,0,0,7
+I4210165415,05y999856,Hospital Mãe de Deus,healthcare,Porto Alegre,RS,apc_agro,0,0,7
+I2802647933,04qnpyg73,"Ministério do Desenvolvimento, Indústria e Comércio Exterior",government,Brasília,DF,apc_agro,1,1,7
+I4210115887,02j4h8a39,Boticário Group Foundation,nonprofit,Curitiba,PR,apc_agro,0,0,7
+I4405253480,00q3c5d02,Universidade Paulista Campinas,education,Campinas,SP,ror,0,0,7
+I4405273303,05mgsa860,Perícia Oficial e Identificação Técnica,government,Cuiabá,MT,ror,0,0,7
+I4210150739,045xmas39,Fundacao Joaquim Nabuco,government,Recife,PE,apc_agro,0,0,7
+I4210115194,022b8mr96,Fundação para o Desenvolvimento da UNESP,facility,São Paulo,SP,apc_agro,1,0,7
+I4210109738,01dk36s50,Instituto Lauro de Souza Lima,facility,Bauru,SP,apc_agro,0,0,7
+I4210145809,05f46p870,Centro Universitário Católico do Sudoeste do Paraná,education,Palmas,PR,apc_agro,0,0,7
+I4210130146,02fm22986,Instituto Sócioambiental,nonprofit,São Paulo,SP,apc_agro,0,0,7
+I4210119618,01xevy941,Hospital Universitário Lauro Wanderley,healthcare,João Pessoa,PB,apc_agro,0,0,7
+I96294087,02kbrsj34,Companhia Energética de Minas Gerais (Brazil),company,Belo Horizonte,MG,apc_agro,0,0,7
+I4405259626,02fkrfj43,Faculdade Unida de Vitória,education,Vitória,ES,ror,0,0,7
+I4405252728,032e34x73,Fatec Praia Grande,education,Praia Grande,SC,ror,0,0,7
+I4400008887,03zftke13,Faculdade Estácio de Alagoas,education,Maceió,AL,ror,0,0,7
+I4389425264,02r6n2967,Faculty Santíssima Trindade,education,Nazaré da Mata,PE,ror,0,0,7
+I4405259843,02v324824,Centro Universitário FAMESC,education,Bom Jesus do Itabapoana,RJ,ror,0,0,7
+I4387154062,021203s31,MapBiomas,nonprofit,São Paulo,SP,ror,0,0,7
+I65794948,04atwyt60,Fundação Armando Alvares Penteado,nonprofit,São Paulo,SP,apc_agro,0,0,6
+I4210094979,00mmnz357,Hospital Universitário Onofre Lopes,healthcare,Natal,RN,apc_agro,0,0,6
+I4210115318,02a3nmn42,Fundação Educacional D. André Arcoverde,education,Valença,RJ,apc_agro,0,0,6
+I4405272024,03eqqnw33,Faculdade de Ensino Superior de Linhares,education,Linhares,ES,ror,0,0,6
+I4210155180,05bdz6951,Federal Senate,government,Brasília,DF,apc_agro,0,0,6
+I4405261672,05ntqn068,Polícia Civil do Distrito Federal,government,Brasília,DF,ror,0,0,6
+I4210100111,013796n77,Fundação de Apoio à Escola Técnica,education,Rio de Janeiro,RJ,apc_agro,0,0,6
+I4210143229,03pxqf194,Centro Universitário Anhanguera,education,Campo Grande,MS,apc_agro,1,1,6
+I4210106783,01d9cfw89,Hospital Universitário Walter Cantídio,healthcare,Fortaleza,CE,apc_agro,0,0,6
+I4210165832,05ts8kw37,Instituto de Terras do Pará,government,Belém,PA,apc_agro,0,0,6
+I4210088984,007fxh757,Centro Universitário Salesiano de São Paulo,education,Americana,SP,apc_agro,0,0,6
+I90844405,0101h5125,Instituto Brasileiro de Mercado de Capitais,education,Rio de Janeiro,RJ,apc_agro,0,0,6
+I4210131910,03bzmm215,Centro Universitário da Fundação Educacional Guaxupé,education,Guaxupé,MG,apc_agro,0,0,6
+I4210135491,03z114n70,Imazon,nonprofit,Belém,PA,apc_agro,0,0,6
+I4404532876,00gz6rx61,Força Aérea Brasileira,government,Brasília,DF,ror,0,0,6
+I4210121028,032sa1p36,Serviço Social da Indústria de Santa Catarina,nonprofit,Florianópolis,SC,apc_agro,0,0,6
+I4387152723,03gxqy123,Paulo Picanço School of Dentistry,education,Fortaleza,CE,ror,0,0,6
+I304370547,029jgxb70,Centro Universitário Curitiba,education,Curitiba,PR,apc_agro,0,0,6
+I46090414,01j56e062,Universidade Católica de Petrópolis,education,Petrópolis,RJ,apc_agro,0,0,6
+I4210158800,04tn4w071,Fundação CECIERJ,other,Rio de Janeiro,RJ,apc_agro,0,0,6
+I4210144503,04b268v54,SUPERA Park of Innovation and Technology of Ribeirão Preto,archive,Ribeirão Preto,SP,apc_agro,0,0,6
+I4210114819,01fdmy333,Governo do Estado de Paraíba,government,João Pessoa,PB,apc_agro,1,0,6
+I4405257835,05qmj7q47,Centro Universitário Ateneu,education,Fortaleza,CE,ror,0,0,6
+I4405273065,057hzwj43,Fundação Renova,nonprofit,Belo Horizonte,MG,ror,0,0,6
+I4210087776,002dnnm39,Siemens (Brazil),company,São Paulo,SP,ror,0,0,6
+I4210117672,02km5mw71,Associação Brasileira de Química,other,Rio de Janeiro,RJ,apc_agro,0,0,6
+I4405269158,038tqjb60,Laboratório Central de Microscopia Eletrônica,facility,Florianópolis,SC,ror,0,0,5
+I4405259490,02ae50943,Secretaria da Saúde do Estado da Bahia,government,Salvador,BA,ror,1,0,5
+I4210126761,03888v687,Governo do Pará,government,Marabá,PA,apc_agro,0,0,5
+I4403928234,0546eya52,Corpo de Bombeiros Militar de Minas Gerais,government,Belo Horizonte,MG,ror,0,0,5
+I4405255532,033z8ms94,Tribunal de Justiça do Estado de Goiás,government,Goiânia,GO,ror,0,0,5
+I4210131006,02xdmj269,Centro Latino-Americano e do Caribe de Informação em Ciências da Saúde,other,São Paulo,SP,apc_agro,0,0,5
+I4405267790,04c807f09,Fundação de Apoio à Pesquisa,nonprofit,Goiânia,GO,ror,0,0,5
+I4405282552,001ksb947,Centro Universitário FACAMP,education,Campinas,SP,ror,0,0,5
+I4210155663,04c3ged70,Ministry of Foreign Affairs,government,Brasília,DF,apc_agro,1,1,5
+I4210092160,00fwp4v27,Unidade Integrada de Farmacologia e Gastroenterologia,facility,São Paulo,SP,apc_agro,0,0,5
+I4210097956,012mmaq80,Centro Universitário Franciscano do Paraná,education,Curitiba,PR,apc_agro,0,0,5
+I4210090727,00gck2e56,Faculdade de Desenvolvimento do Rio Grande do Sul,education,Porto Alegre,RS,apc_agro,0,0,5
+I4210114248,02d7mxj93,Beneficência Portuguesa de São Paulo,nonprofit,São Paulo,SP,apc_agro,0,0,5
+I4210117002,02smsax08,Hospital Nossa Senhora da Conceição,healthcare,Tubarão,SC,apc_agro,0,0,5
+I4403386592,03b1fmh33,Faculdade Santa Marcelina,education,São Paulo,SP,apc_agro,0,0,5
+I4210104103,01c61x273,Folha (Brazil),company,São Paulo,SP,apc_agro,0,0,5
+I4210095538,00nya5t35,Academia da Força Aérea,education,Pirassununga,SP,apc_agro,0,0,5
+I4210158596,052073c89,Prefeitura Municipal de Vitória,government,Vitória,ES,apc_agro,0,0,5
+I4210153045,053ctwk70,Centro Universitário Assunção,education,São Paulo,SP,apc_agro,0,0,5
+I4210133889,03h8wtj43,Centro Universitário de Brusque,education,Brusque,SC,apc_agro,0,0,5
+I4405286092,013s73v91,"Instituto Nacional de Saúde da Mulher, da Criança e do Adolescente Fernandes Figueira",healthcare,Rio de Janeiro,RJ,ror,0,0,5
+I4405265800,05rhe8003,Faculdade de Ciências da Saúde de Barretos Dr. Paulo Prata,education,Barretos,SP,ror,0,0,5
+I4210103646,01adb4m49,Centro Universitário de Franca,education,Franca,SP,apc_agro,0,0,5
+I4210146757,04qjmsq15,Escola Superior de Ciências da Saúde,education,Brasília,DF,apc_agro,0,0,5
+I4210110181,01mke9645,Ministry of Defence,government,Brasília,DF,apc_agro,1,1,5
+I4405263626,041t8an62,Polícia Militar do Paraná,government,Curitiba,PR,ror,0,0,5
+I4210097359,00sj7sn30,Prefeitura da Cidade do Rio de Janeiro,government,Rio de Janeiro,RJ,apc_agro,0,0,5
+I4210134308,0498w0n61,Nestlé (Brazil),company,São Paulo,SP,apc_agro,0,0,5
+I4210095644,00pjedz72,Secretaria Municipal de Educação de São Paulo,government,São Paulo,SP,apc_agro,0,0,5
+I4210145987,04f6dd023,Centro Universitário Municipal de São José,education,São José,SC,apc_agro,0,0,5
+I4210135112,0379xnz71,Hospital Universitário Antônio Pedro,healthcare,Niterói,RJ,apc_agro,0,0,4
+I4210088805,0039g6563,Hospital Universitário - Universidade Federal de Juiz de Fora,healthcare,Juiz de Fora,MG,apc_agro,0,0,4
+I4210114356,01zwcb774,Deoxi Biotecnologia (Brazil),company,Araçatuba,SP,apc_agro,0,0,4
+I4405286046,011emjq73,Instituto de Comunicação e Informação Científica e Tecnológica em Saúde,education,Rio de Janeiro,RJ,ror,0,0,4
+I34391226,05pmc2b98,Companhia Energética de São Paulo,government,São Paulo,SP,apc_agro,0,0,4
+I4210149661,04nzya351,R3 Animal,nonprofit,Florianópolis,SC,ror,0,0,4
+I4405273069,057vgav58,Fundação Nacional de Saúde,government,Brasília,DF,ror,0,0,4
+I4405253789,013995344,Centro Universitário de Telêmaco Borba,education,Telêmaco Borba,PR,ror,0,0,4
+I4210105837,01n4hzf84,Uniabeu Centro Universitário,education,Belford Roxo,RJ,apc_agro,0,0,4
+I4405259788,02qmz8r55,Instituto Pensi,nonprofit,São Paulo,SP,ror,0,0,4
+I4210159212,05wetj454,Braskem (Brazil),company,São Paulo,SP,apc_agro,0,0,4
+I4210108792,01gdexd83,Clinica Gastrobese,healthcare,Rio Grande,RS,ror,0,0,4
+I4405261064,04q927w84,Bio Bureau Biotecnologia (Brazil),company,Rio de Janeiro,RJ,ror,0,0,4
+I4210106982,01ctx9289,Fundação Jorge Duprat Figueiredo de Segurança e Medicina do Trabalho,government,São Paulo,SP,apc_agro,0,0,4
+I4210107299,01nfh3016,Hospital Erasto Gaertner,healthcare,Curitiba,PR,apc_agro,0,0,4
+I4210147847,04bxk0j07,Núcleo de Pesquisas Aplicadas (Brazil),company,Jaboticabal,SP,apc_agro,0,0,4
+I4210116930,02ddq0w66,Fundação Cesgranrio,other,Rio de Janeiro,RJ,apc_agro,0,0,4
+I4210088315,007qdam28,Centro Universitário de Lins,education,Lins,SP,apc_agro,0,0,4
+I4210123096,02sfdnr59,Universidade São Marcos,education,São Paulo,SP,apc_agro,0,0,4
+I4210152805,05kpdq249,Centro Universitário Celso Lisboa,education,Rio de Janeiro,RJ,apc_agro,0,0,4
+I4210149105,04jry6p54,Prefeitura Municipal de Rio das Ostras,government,Rio das Ostras,RJ,apc_agro,0,0,4
+I161746293,0145x2c32,Brazilian Development Bank,government,Rio de Janeiro,RJ,apc_agro,0,0,4
+I4210121360,02j4ss342,Secretaria de Estado de Educação do Distrito Federal,government,Brasília,DF,apc_agro,1,0,4
+I4210160961,04skjvf92,Hospital da Restauração,healthcare,Recife,PE,apc_agro,0,0,4
+I4210093378,00n17e497,Watanabe Applied Technology (Brazil),company,Cravinhos,SP,apc_agro,0,0,4
+I4210143308,050raka84,Fundação Planetário da Cidade do Rio de Janeiro,archive,Rio de Janeiro,RJ,apc_agro,0,0,4
+I4405263078,028p3se69,Instituto de Pesquisas Eldorado,nonprofit,Campinas,SP,ror,0,0,4
+I4210092856,00j31gd42,Centro Universitário de Jaraguá do Sul,education,Jaraguá do Sul,SC,apc_agro,0,0,4
+I2800698854,05gf6dk22,Hospital de Base,healthcare,Brasília,DF,apc_agro,0,0,4
+I4210165349,05megpp22,Hospital Geral de Fortaleza,healthcare,Fortaleza,CE,apc_agro,0,0,4
+I72961355,045yq1w74,Bank of Brazil,other,Brasília,DF,apc_agro,0,0,4
+I4210164961,051wkpd79,Faculdades Integradas Teresa D'Ávila,education,Lorena,SP,apc_agro,0,0,4
+I4210142725,040bdaa45,Nuclear Engineering Institute,facility,Rio de Janeiro,RJ,apc_agro,0,0,4
+I4210161901,059c7sp21,Brazilian College of Animal Reproduction,nonprofit,Belo Horizonte,MG,apc_agro,0,0,4
+I4210107309,01p7p3890,Faculdade de Ciências Médicas de Minas Gerais,education,Belo Horizonte,MG,apc_agro,0,0,4
+I4210130272,04293qd70,Associação Brasileira da Batata,other,Itapetininga,SP,apc_agro,0,0,4
+I4210088780,0098fsf52,Serviço Autônomo de Água e Esgoto de Jaboticabal,government,Jaboticabal,SP,apc_agro,0,0,4
+I4210167072,05thm6q88,IBM (Brazil),company,São Paulo,SP,apc_agro,0,0,4
+I4405286941,03mg1jb55,Casa de Oswaldo Cruz,education,Rio de Janeiro,RJ,ror,0,0,4
+I4210141754,038jwkk56,Copersucar (Brazil),company,São Paulo,SP,apc_agro,0,0,4
+I4210156537,04n6fhj26,Clinics Hospital of Ribeirão Preto,healthcare,Ribeirão Preto,SP,apc_agro,0,0,4
+I4396570575,05j19c061,Escola Nacional de Administração Pública,education,Brasília,DF,apc_agro,0,0,4
+I4210108944,01xdw4k60,Centro Brasileiro de Análise e Planejamento,nonprofit,São Paulo,SP,apc_agro,0,0,4
+I4387152090,0021fvv57,ICTP South American Institute for Fundamental Research,facility,São Paulo,SP,ror,0,0,4
+I4405272306,03ymqy743,Ministério Público do Estado do Acre,government,Rio Branco,AC,ror,0,0,4
+I4210155167,05bs2v013,Itaúsa (Brazil),company,São Paulo,SP,apc_agro,0,0,4
+I4210136434,03gf7q691,Faculdade Única,education,Barroso,MG,apc_agro,0,0,4
+I4405258296,00ee0y632,Rede Eco-Diversa para Conservação da Biodiversidade,nonprofit,Tombos,MG,ror,0,0,4
+I4210090816,00c70d758,National Institute of Science and Technology for Software Engineering,facility,Cachoeirinha,RS,apc_agro,0,0,4
+I4210143096,046aa8x19,Centro Universitário de União da Vitória,education,União da Vitória,PR,apc_agro,0,0,4
+I4210166541,05v75d484,Central Bela Vista (Brazil),company,Botucatu,SP,apc_agro,0,0,4
+I65029402,04mz9da58,Fundação Dom Cabral,nonprofit,Belo Horizonte,MG,apc_agro,0,0,4
+I4405280758,03d2hnb37,Secretaria da Educação do Estado do Tocantins,government,Palmas,TO,ror,1,0,4
+I4405272932,050027s27,Fundação Valeparaibana de Ensino,nonprofit,São José dos Campos,SP,ror,0,0,4
+I4405273477,05w9gpm02,Research Centre for Gas Innovation,facility,São Paulo,SP,ror,0,0,4
+I4391767938,048gtwm90,Centro Nacional de Processamento de Alto Desempenho em São Paulo,facility,Campinas,SP,ror,0,0,3
+I4210131245,02k3jph89,Instituto de Ciências Farmacêuticas,facility,Goiás,GO,apc_agro,0,0,3
+I4210129862,03st26d34,Opto Eletrônica (Brazil),company,São Carlos,SP,apc_agro,0,0,3
+I4405287091,043719z06,Escola Politécnica de Saúde Joaquim Venâncio,education,Rio de Janeiro,RJ,ror,0,0,3
+I4210127272,03k18wv31,Instituto Internacional de Ecologia (Brazil),company,São Carlos,SP,apc_agro,0,0,3
+I4210157734,04zcpm936,Faculdade de Mococa,education,Mococa,SP,apc_agro,0,0,3
+I4210136843,02x2gbe80,Hospital Universitário de Brasília,healthcare,Brasília,DF,apc_agro,0,0,3
+I4210131980,03pek4v37,Instituto de Olhos de Goiânia,healthcare,Goiânia,GO,apc_agro,0,0,3
+I4210155391,04p280284,Departamento de Ciência e Tecnologia,government,Brasília,DF,apc_agro,0,0,3
+I4405268832,026vd3c97,Centro de Pesquisa do Pantanal,nonprofit,Cuiabá,MT,ror,0,0,3
+I4210106620,01fjcgc06,Instituto Nacional de Cardiologia,healthcare,Rio de Janeiro,RJ,apc_agro,0,0,3
+I4210096775,00vcgxy32,Faculdade Ruy Barbosa,education,Salvador,BA,apc_agro,0,0,3
+I4210117182,022yckc24,Hospital Universitário Evangélico de Curitiba,healthcare,Curitiba,PR,apc_agro,0,0,3
+I4210164671,05ng03c96,Hospital São Domingos,healthcare,São Luís,MA,apc_agro,0,0,3
+I4210135201,04rd2ca50,Instituto Tropical de Medicina Reprodutiva,healthcare,Cuiabá,MT,apc_agro,0,0,3
+I4210164653,05egmt145,Comm Solutions (Brazil),company,São Paulo,SP,apc_agro,0,0,3
+I307126887,03f9hxz36,Companhia Brasileira de Aluminio,company,São Paulo,SP,apc_agro,0,0,3
+I4210114682,028xn8h27,Associação Brasileira de Engenharia Agrícola,other,Jaboticabal,SP,apc_agro,0,0,3
+I4210131915,0387j8q89,Grupo Hospitalar Conceição,healthcare,Porto Alegre,RS,apc_agro,0,0,3
+I4210129474,02n64c681,Fundação de Ciência e Tecnologia,government,Porto Alegre,RS,apc_agro,0,0,3
+I4210132927,02ywr7111,Prefeitura Municipal de Campos dos Goytacazes,government,Rio de Janeiro,RJ,apc_agro,0,0,3
+I4405264959,03f8k6a86,"Instituto Brasileiro de Ensino, Desenvolvimento e Pesquisa",education,Brasília,DF,ror,0,0,3
+I4210108942,01x81nn04,Department of Aerospace Science and Technology,government,São José dos Campos,SP,apc_agro,0,0,3
+I4210126662,03gyt6j98,Coopercitrus Cooperativa de Produtores Rurais,other,São Paulo,SP,apc_agro,0,0,3
+I4210092843,00gmn3n47,Prefeitura Municipal de Igarapé,government,Igarapé,MG,ror,0,0,3
+I4210138736,04q385q62,Biotech (Brazil),company,São Paulo,SP,apc_agro,0,0,3
+I4210114225,021frtx57,Lychnoflora (Brazil),company,Ribeirão Preto,SP,apc_agro,0,0,3
+I4210101283,016kak391,Centro Universitário FIEO,education,Osasco,SP,apc_agro,0,0,3
+I4210105830,01mvkzd56,Fundepag,nonprofit,São Paulo,SP,ror,0,0,3
+I4210150794,05vfv3b25,ArcelorMittal (Brazil),company,São Paulo,SP,apc_agro,0,0,3
+I4210104133,018jj2831,Nanomed (Brazil),company,São Carlos,SP,apc_agro,0,0,3
+I4210132237,02mm6ps96,DeltaCO2 (Brazil),company,Piracicaba,SP,apc_agro,0,0,3
+I4210109120,015q1p728,Fundação Museu do Homem Americano,nonprofit,São Raimundo Nonato,PI,apc_agro,0,0,3
+I4210111839,026zht694,Fundação de Amparo à Pesquisa do Estado do Piauí,government,Teresina,PI,apc_agro,0,0,3
+I141883831,028caqe42,Instituto Nacional de Matemática Pura e Aplicada,facility,Rio de Janeiro,RJ,apc_agro,0,0,3
+I31351285,01e3hnz98,Brazilian Academy of Sciences,nonprofit,Rio de Janeiro,RJ,apc_agro,0,0,3
+I4210132384,03a5kqj07,Centro Universitário Unirondon,education,Cuiabá,MT,apc_agro,0,0,3
+I4210150931,04n0d8e29,Instituto Nacional de Educação de Surdos,government,Rio de Janeiro,RJ,apc_agro,0,0,3
+I4391768191,02dd40221,Shell (Brazil),company,Rio de Janeiro,RJ,ror,0,0,3
+I4210093950,00gkmm041,Instituto de Biologia Molecular do Paraná,facility,Curitiba,PR,apc_agro,0,0,3
+I4405272896,04y1y2113,Fundação de Amparo à Pesquisa do Estado de Alagoas,government,Maceió,AL,ror,0,0,3
+I4210091111,00b9tfp03,Assembleia Legislativa de São Paulo,government,São Paulo,SP,apc_agro,0,0,3
+I4210157301,04gyfva88,Bio Controle (Brazil),company,São Paulo,SP,apc_agro,0,0,3
+I4210117783,027pg7t61,Chemyunion (Brazil),company,Sorocaba,SP,apc_agro,0,0,3
+I4210152499,04spxqa35,Instituto Dante Pazzanese de Cardiologia,healthcare,São Paulo,SP,apc_agro,0,0,3
+I4405287308,04s1w3n77,"Centro de Vigilância Epidemiológica ""Prof. Alexandre Vranjac""",government,São Paulo,SP,ror,0,0,3
+I4210118630,02egtfm54,Instituto de Biologia do Exército,facility,Rio de Janeiro,RJ,apc_agro,0,0,3
+I4210134483,03k83h416,Compass (Brazil),company,Santo André,SP,apc_agro,0,0,3
+I4400600950,022qdz987,Faculdade de Direito de Vitória,education,Espírito Santo,ES,ror,0,0,3
+I2803087665,030w99567,Financiadora de Estudos e Projetos,government,Rio de Janeiro,RJ,apc_agro,0,0,3
+I4405253861,015fxwh80,International Committee on Taxonomy of Viruses,nonprofit,Viçosa,MG,ror,0,0,3
+I4405261618,05k4nys47,Banco da Amazônia,government,Belém,PA,ror,0,0,3
+I4401200253,03cg93958,Instituto de Assistência Médica ao Servidor Público Estadual,healthcare,São Paulo,SP,ror,0,0,3
+I4210123796,024w2fr05,Grupo Santa Casa de Belo Horizonte,healthcare,Belo Horizonte,MG,apc_agro,0,0,3
+I4210129004,02w3v2343,Santa Casa de Votuporanga,healthcare,Votuporanga,SP,apc_agro,0,0,3
+I4405271386,02c687y03,Instituto Nacional de Ciência e Tecnologia em Neuroimunomodulação,facility,Rio de Janeiro,RJ,ror,0,0,3
+I4405261283,051zk9m13,Fundação Universitária de Itaperuna,education,Itaperuna,RJ,ror,0,0,3
+I4392738213,04e7rcy65,Faculdade de Odontologia do Recife,education,Recife,PE,ror,0,0,3
+I4210142732,0413f6k16,Ministry of Labor and Employment,government,Brasília,DF,apc_agro,1,1,3
+I4210133980,03tecy818,Aché (Brazil),company,Guarulhos,SP,apc_agro,0,0,3
+I4210121018,02hm6zw53,Centro Universitário Belas Artes de São Paulo,education,São Paulo,SP,apc_agro,0,0,3
+I4403928247,05gvn0b94,Faculdade Municipal de Palhoça,education,Palhoça,SC,ror,0,0,3
+I1334227453,00phthq42,"National Agency of Petroleum, Natural Gas and Biofuels",government,Rio de Janeiro,RJ,apc_agro,0,0,3
+I4405286618,02n9dx372,Fiocruz Piauí,government,Teresina,PI,ror,0,0,3
+I4405261484,05c6hwg81,Hospital Universitário Getúlio Vargas,education,Manaus,AM,ror,0,0,3
+I4210144698,05gj4md48,Euvaldo Lodi Institute,nonprofit,Recife,PE,apc_agro,0,0,3
+I4400573218,00za68765,Centro Universitário Estácio de Santa Catarina,education,São José,SC,ror,0,0,3
+I4210117764,02d61wv82,Hospital São Vicente,healthcare,Curitiba,PR,apc_agro,0,0,3
+I4210161537,056r88m65,Fundação Hospitalar do Estado de Minas Gerais,healthcare,Belo Horizonte,MG,apc_agro,0,0,3
+I4210115400,02d66ss51,Accert (Brazil),company,São Carlos,SP,apc_agro,0,0,2
+I4405267500,0318w6p08,Complexo Hospitalar de Niterói,healthcare,Niterói,RJ,ror,0,0,2
+I4210133738,046dyet60,Instituto Nacional de Psiquiatria do Desenvolvimento para Crianças e Adolescentes,facility,São Paulo,SP,ror,0,0,2
+I4405266836,05ygb7j78,Instituto de Medicina Física e Reabilitação,government,São Paulo,SP,ror,0,0,2
+I4405266854,002jr8840,REDE-TB (Rede Brasileira de Pesquisa em Tuberculose),nonprofit,Rio de Janeiro,RJ,ror,0,0,2
+I4405267454,02v7y8097,Hospital do Rocio,healthcare,Campo Largo,PR,ror,0,0,2
+I4210131358,03xm57x75,Instituto de Saúde,government,São Paulo,SP,apc_agro,0,0,2
+I4210151699,04qq74014,Dedini Industrias De Base (Brazil),company,Piracicaba,SP,apc_agro,0,0,2
+I4210163621,05pnhe163,Biocontrol (Brazil),company,Sertãozinho,SP,apc_agro,0,0,2
+I4210144841,03f5qdn26,Fundace,nonprofit,Ribeirão Preto,SP,apc_agro,0,0,2
+I4405266701,04x96dx10,University of the Federal District,education,Brasília,DF,ror,0,0,2
+I4210117604,027jdb025,Instituto Argonauta,nonprofit,Ubatuba,SP,apc_agro,0,0,2
+I4210091872,00bkc1729,"Ministry of Planning, Budget and Management",government,Brasília,DF,apc_agro,1,1,2
+I4405271815,033n2qc83,Instituto Nacional de Fotônica Aplicada à Biologia Celular,facility,Campinas,SP,ror,0,0,2
+I4210104017,014fcp763,Instituto de Gastroenterologia de Goiânia,other,Goiânia,GO,apc_agro,0,0,2
+I4210167373,05vs4r368,Instituto Cuiabano de Educação,education,Cuiabá,MT,apc_agro,0,0,2
+I4210120714,01za4wm85,Solução Ambiental Assessoria e Consultoria,other,Adamantina,SP,apc_agro,0,0,2
+I4400573286,02pt9a543,Autarquia de Ensino Superior de Garanhuns,education,Garanhuns,PE,ror,0,0,2
+I4405262729,04wpbw410,Secretaria de Estado de Saúde do Rio de Janeiro,government,Rio de Janeiro,RJ,ror,1,0,2
+I4210150800,05vvdqy91,Associação Brasileira de Águas Subterrâneas,other,São Paulo,SP,apc_agro,0,0,2
+I4210088554,0052b4n21,Fundação Ataulpho de Paiva,nonprofit,Rio de Janeiro,RJ,apc_agro,0,0,2
+I4210086817,003fyqt13,AVM Faculdade Integrada,education,Rio de Janeiro,RJ,apc_agro,0,0,2
+I4210144970,04d8dwz89,Bio Soja Group (Brazil),company,São Joaquim da Barra,SP,apc_agro,0,0,2
+I4210135586,03qtxpc80,Centro Universitário Plínio Leite,education,Niterói,RJ,apc_agro,0,0,2
+I4210119775,02pvrbg60,Cochrane,nonprofit,São Paulo,SP,apc_agro,0,0,2
+I4405262834,05e43h690,Agência Nacional de Telecomunicações,government,Brasília,DF,ror,1,1,2
+I4210164915,05g65s446,"Centro de Inovação, Empreendedorismo e Tecnologia",nonprofit,São Paulo,SP,apc_agro,0,0,2
+I4210148245,03mhtag13,Fundação Faculdade de Medicina,nonprofit,São Paulo,SP,apc_agro,0,0,2
+I4210145139,046sr9880,Instituto Brasileiro de Defesa do Consumidor,nonprofit,São Paulo,SP,apc_agro,0,0,2
+I4210112644,02dngnr16,Hospital Amaral Carvalho,healthcare,Jaú,SP,apc_agro,0,0,2
+I4210110607,01rabm487,Hospital Nossa Senhora das Graças,healthcare,Curitiba,PR,apc_agro,0,0,2
+I4402554161,05hntsd28,Faculdade Damas da Instrução Cristã,education,Recife,PE,ror,0,0,2
+I4210090740,00hysm292,Centro Universitário Sant’Anna,education,São Paulo,SP,apc_agro,0,0,2
+I4405255256,02sr5qc36,Centro Universitário Cesusc – UNICESUSC,education,Florianópolis,SC,ror,0,0,2
+I4210146875,05f8fxj66,Hospital Risoleta Tolentino Neves,healthcare,Belo Horizonte,MG,ror,0,0,2
+I4210117870,025je7089,Atvos (Brazil),company,São Paulo,SP,apc_agro,0,0,2
+I4210102088,017qbxe07,Centro Infantil Boldrini,healthcare,Campinas,SP,apc_agro,0,0,2
+I4210095102,00qbw4596,Instituto de Neurociências e Comportamento,nonprofit,Ribeirão Preto,SP,apc_agro,0,0,2
+I4210088441,006k05x61,Complexo Hospitalar Universitário Professor Edgard Santos,facility,Salvador,BA,apc_agro,0,0,2
+I4210126867,02bf8p515,Fundação de Desenvolvimento de Tecnópolis,nonprofit,Goiânia,GO,apc_agro,0,0,2
+I4210097748,00x6bxz91,Companhia Siderúrgica Nacional (Brazil),company,São Paulo,SP,apc_agro,0,0,2
+I4405270832,01cwvtj05,Associação Beneficente Santa Casa de Campo Grande,healthcare,Campo Grande,MS,ror,0,0,2
+I4210133471,03qvv9093,Colsan - Associação Beneficente de Coleta de Sangue,nonprofit,Jundiaí,SP,apc_agro,0,0,2
+I4392738317,01vt9w950,Instituto Nacional de Ciência e Tecnologia Translacional em Medicina,facility,Porto Alegre,RS,ror,0,0,2
+I4210121092,03nn1bn76,Brazilian National Association of Graduate Programs in Communication,other,Belo Horizonte,MG,apc_agro,0,0,2
+I4210141621,03ywskk07,Faculdade de Medicina de Jundiaí,education,Jundiaí,SP,apc_agro,0,0,2
+I4210122826,02gaz5v17,Toledo Prudente Centro Universitário,education,Presidente Prudente,SP,apc_agro,0,0,2
+I4210153541,0503xdx77,Fundação de Amparo à Pesquisa e Inovação do Estado de Santa Catarina,government,Florianópolis,SC,apc_agro,0,0,2
+I4210119714,02dm3hc63,Centro Universitário de Jales,education,Jales,SP,apc_agro,0,0,2
+I4210129649,03a0gk952,Escola Superior Aberta do Brasil,education,Vila Velha,ES,apc_agro,0,0,2
+I4210134007,0351a1c74,Faculdade Novos Horizontes,education,Belo Horizonte,MG,apc_agro,0,0,2
+I4405274667,024mryy80,Faculdade de Informática e Administração Paulista,education,São Paulo,SP,ror,0,0,2
+I4210103507,01ewyge67,Instituto Paulo Freire,education,São Paulo,SP,apc_agro,0,0,2
+I4210111997,021ts2b34,Brazilian Research in Intensive Care Network,nonprofit,São Paulo,SP,ror,0,0,2
+I4210088391,007c43p06,Instituto Brasileiro de Osteopatia,education,São Paulo,SP,ror,0,0,2
+I4210094646,00ngrh496,Institute of Economic Research Foundation,nonprofit,São Paulo,SP,apc_agro,0,0,2
+I4210161551,058b8r373,Prefeitura Municipal de Sapiranga,government,Sapiranga,RS,ror,0,0,2
+I4210157461,05pcgcp62,Associação de Pais e Amigos dos Excepcionais de São Paulo,nonprofit,São Paulo,SP,apc_agro,0,0,2
+I4210143824,03xyc1c11,Proteca (Brazil),company,Cuiabá,MT,apc_agro,0,0,2
+I4210115148,01j4fzm59,Kantar Health (Brazil),company,São Paulo,SP,apc_agro,0,0,2
+I4210090574,00av44s75,Hospital do Servidor Público Municipal,healthcare,São Paulo,SP,apc_agro,0,0,2
+I4210089562,008kdr741,Hospital Universitário Gaffrée e Guinle,healthcare,Rio de Janeiro,RJ,apc_agro,0,0,2
+I4210152222,04hztxs45,National Education and Research Network,other,Rio de Janeiro,RJ,apc_agro,0,0,2
+I4403386534,021brj308,Escola Brasileira de Economia e Finanças,education,Rio de Janeiro,RJ,apc_agro,0,0,2
+I1288761627,00zbcgj92,Embraer (Brazil),company,São José dos Campos,SP,apc_agro,0,0,2
+I4210148096,04q9me654,Fleury S.A. (Brazil),company,São Paulo,SP,apc_agro,0,0,2
+I4210115021,02854zp38,Centro Universitario Toledo,education,Araçatuba,SP,apc_agro,0,0,2
+I4403928301,02ddzfk73,Agência Espacial Brasileira,government,Brasília,DF,ror,0,0,2
+I4405281791,04wzrse06,Centro Gestor e Operacional do Sistema de Proteção da Amazônia,government,Belém,PA,ror,1,1,2
+I4210141214,04kbvxz10,Biocor Institute,healthcare,Nova Lima,MG,apc_agro,0,0,2
+I4387154461,01hgwcx28,Brazilian Biodiversity Fund,nonprofit,Rio de Janeiro,RJ,ror,0,0,2
+I4210129361,049sgh675,Agência Nacional de Energia Elétrica,government,Brasília,DF,apc_agro,1,1,2
+I4405287430,05417aj96,Escola de Comunicações e Artes da Universidade de São Paulo,education,São Paulo,SP,ror,0,0,2
+I4405256737,04g6y8x69,Procuradoria-Geral da Fazenda Nacional,government,,,vazio,0,0,2
+I4210090279,009kef261,Instituto Universitário de Pesquisas do Rio de Janeiro,facility,Rio de Janeiro,RJ,apc_agro,0,0,2
+I4210144725,04196w034,Ministry of Culture,government,Brasília,DF,apc_agro,1,1,2
+I4405265961,02n5e0644,Centro de Desenvolvimento Mineral,facility,Santa Luzia,MG,ror,0,0,2
+I4405263044,01q8hgd61,Fundação para o Vestibular da Universidade Estadual Paulista “Júlio de Mesquita Filho” (VUNESP),nonprofit,São Paulo,SP,ror,1,0,2
+I4405272321,03zqw7z58,Instituto Humanize,nonprofit,Rio de Janeiro,RJ,ror,0,0,2
+I4210111429,01pmf1z12,Hospital São Vicente de Paulo,healthcare,Rio de Janeiro,RJ,apc_agro,0,0,2
+I4210127287,02x0mcx56,Prefeitura Municipal do Natal,government,Natal,RN,apc_agro,0,0,2
+I4210102118,01a81wk68,Centro Universitário de Ensino Superior do Amazonas,education,Manaus,AM,apc_agro,0,0,2
+I4405258913,01d3bej53,Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira,government,Brasília,DF,ror,0,0,2
+I4210098009,00ssgrj25,Amazon Research Foundation,other,Belém,PA,apc_agro,0,0,2
+I4405264784,02ytajg03,Faculdade de Educação da Ibiapaba,education,Ipu,CE,ror,0,0,2
+I4210141658,046601y55,Centro Internacional de Semiótica e Comunicação,other,Japaratinga,AL,apc_agro,0,0,2
+I4210149171,055x5vq73,Fundação Hospitalar de Hematologia e Hemoterapia do Amazonas,government,Manaus,AM,apc_agro,0,0,2
+I249163148,02er3bg49,Centro Universitário Eurípedes de Marilia,facility,Marília,SP,apc_agro,0,0,2
+I4210095147,00ja8fs25,"Institute for Society, Population and Nature",nonprofit,Brasília,DF,ror,0,0,2
+I4405253776,012h1pw83,Unimais,education,São Paulo,SP,ror,0,0,2
+I4405272258,03vpfec15,Centro de Desenvolvimento de Materiais Funcionais,other,São Carlos,SP,ror,0,0,2
+I4210114510,01pg9bv14,Hospital Haroldo Juaçaba,healthcare,Fortaleza,CE,apc_agro,0,0,2
+I4405261632,05kmjt886,Faculdade Vale dos Carajás,education,Parauapebas,PA,ror,0,0,2
+I4210151282,03qw5kx45,Santa Casa de Misericórdia de São Carlos,healthcare,São Carlos,SP,apc_agro,0,0,1
+I4210164610,05tyger85,lnstitute for lnternational Trade Negotiations,other,São Paulo,SP,ror,0,0,1
+I4210094938,00mb5m706,Inovamat (Brazil),company,São Carlos,SP,ror,0,0,1
+I4210157969,05cjk9k86,Fundação Pró-Sangue Hemocentro de São Paulo,government,São Paulo,SP,apc_agro,0,0,1
+I4210108132,01h8yh819,Associação Brasileira de Relações Internacionais,other,Belo Horizonte,MG,apc_agro,0,0,1
+I4405268139,000p2dj48,Instituto Nacional de Ciência e Tecnologia em Nano-Biofarmacêutica,facility,Belo Horizonte,MG,ror,0,0,1
+I4210156040,058kgj085,Hexalab (Brazil),company,Santos,SP,ror,0,0,1
+I4210150031,04g471954,Ecotec Equipment and Systems (Brazil),company,Mogi das Cruzes,SP,apc_agro,0,0,1
+I4210098766,011djka92,Sabin Medicina Diagnostica (Brazil),company,Brasília,DF,apc_agro,0,0,1
+I4210166804,05vmzg372,Villares Metals (Brasil),company,Sumaré,SP,ror,0,0,1
+I4210127486,03ggx6m14,Muncipal de Bom Jesus do Itabapoana,government,Bom Jesus do Itabapoana,RJ,apc_agro,0,0,1
+I4210151028,05fbb1126,Instituto Nacional de Ciência e Tecnologia de Doenças Tropicais,facility,Salvador,BA,apc_agro,0,0,1
+I4210122185,02m4ddy14,Entomological Society of Brazil,nonprofit,Londrina,PR,apc_agro,0,0,1
+I4210103337,01dyrk434,Centro de Excelência em Bioinformática,other,Belo Horizonte,MG,apc_agro,0,0,1
+I4405271203,021rq9678,Sociedade Brasileira de Dermatologia,nonprofit,Rio de Janeiro,RJ,ror,0,0,1
+I4210134027,03dnd4369,Fundação de Economia e Estatística Siegfried Emanuel Heuser,government,Porto Alegre,RS,apc_agro,0,0,1
+I4210159132,05akyca73,Agrisus Foundation – Sustainable Agriculture,other,São Paulo,SP,ror,0,0,1
+I4210112463,01dh8xz10,São Germano Oncologia,healthcare,São Paulo,SP,ror,0,0,1
+I4210148870,05884yn26,Sciences and Education Research Council,government,São Paulo,SP,apc_agro,0,0,1
+I4210086879,00262f659,Associação dos Geógrafos Brasileiros,nonprofit,Campinas,SP,apc_agro,0,0,1
+I4210151068,04tvhd893,Museu de Astronomia e Ciências Afins,archive,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4210114951,0236gc710,SPPT Pesquisas Tecnológicas (Brazil),company,Mogi Mirim,SP,apc_agro,0,0,1
+I4405276657,05txt3n58,Faculdade Princesa do Oeste,education,Crateús,CE,ror,0,0,1
+I4210118408,01r8seb12,Associação Brasileira de Antropologia,other,Brasília,DF,apc_agro,0,0,1
+I4391768073,02zhbhm03,Centro Latino-Americano de Estudos em Cultura,nonprofit,Foz do Iguaçu,PR,ror,0,0,1
+I4210124642,039wcgm60,Prefeitura Municipal de Anapolis,government,Anápolis,GO,ror,0,0,1
+I4210137261,0353n6963,Hospital São Lucas da PUCRS,healthcare,Porto Alegre,RS,apc_agro,0,0,1
+I4210166172,059x5ff13,Aliança Orgânica Soluções Ambientais (Brazil),company,São Carlos,SP,apc_agro,0,0,1
+I4210151261,054hbkf39,Centro Universitário Carioca,education,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4210102132,01b55ta41,Conselho Nacional de Pesquisa e Pós-graduação em Direito,facility,Florianópolis,SC,apc_agro,0,0,1
+I4210103603,00wctst51,Associação Nacional de Pós-Graduação e Pesquisa em Ciências Sociais,nonprofit,São Paulo,SP,apc_agro,0,0,1
+I4405280095,02eb9s474,Centro de Microscopia Eletrônica,facility,Curitiba,PR,ror,0,0,1
+I4210095423,00prgcp98,Hospital do Câncer III,healthcare,Rio de Janeiro,RJ,apc_agro,0,0,1
+I240707841,01e49td52,Instituto Benjamin Constant,government,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4210097162,00q0yh079,Instituto de Radioproteção e Dosimetria,facility,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4210133920,02rjcc270,Instituto Australis,nonprofit,Imbituba,SC,apc_agro,0,0,1
+I4210088142,011bkgz47,"Instituto Brasileiro de Tecnologia do Couro, Calçado e Artefatos",facility,Novo Hamburgo,RS,apc_agro,0,0,1
+I1342477950,01h7jse56,Central Bank of Brazil,other,Brasília,DF,apc_agro,0,0,1
+I4210142934,052zq7x94,Fundo Brasil,nonprofit,São Paulo,SP,apc_agro,0,0,1
+I4210133038,02p57rg87,Brazilian Society of Speech,other,São Paulo,SP,apc_agro,0,0,1
+I4210150503,052nb9d93,Cuesta (Brazil),company,Botucatu,SP,apc_agro,0,0,1
+I4210098060,00yn4x364,Centro de Estudos de Cultura Contemporânea,nonprofit,São Paulo,SP,apc_agro,0,0,1
+I4210149936,05891dg79,Fundação André Tosello,facility,Campinas,SP,apc_agro,0,0,1
+I4210150679,0591czb14,Secretaria da Segurança Pública,government,Porto Alegre,RS,apc_agro,1,0,1
+I4210091200,00em27a94,Instituto de Infectologia Emílio Ribas,healthcare,São Paulo,SP,apc_agro,0,0,1
+I4210157632,05gv30q64,Instituto Geológico,facility,São Paulo,SP,apc_agro,0,0,1
+I4210145774,04j820197,Fundação de Amparo à Pesquisa e Extensão Universitária,other,Trindade,SC,apc_agro,0,0,1
+I4210136449,03sdvby86,Bio&Green (Brazil),company,São Paulo,SP,apc_agro,0,0,1
+I4210113485,025ctym15,Fundação Meridional de Apoio à Pesquisa Agropecuária,facility,Londrina,PR,apc_agro,0,0,1
+I4210123925,02wk1td69,Fundacao Universitaria Jose Bonifacio,education,Rio de Janeiro,RJ,apc_agro,0,0,1
+I2801922374,050755v08,Jesuit School of Philosophy and Theology,education,Belo Horizonte,MG,apc_agro,0,0,1
+I4210098401,00z78kg48,Partecurae Analysis (Brazil),company,São Paulo,SP,ror,0,0,1
+I4405259975,030annm28,Faculdade de Direito de São Bernardo do Campo,education,São Bernardo do Campo,SP,ror,0,0,1
+I4405271545,02kh35593,Fundação de Amparo à Pesquisa do Estado do Amapá,government,Macapá,AP,ror,0,0,1
+I4210094766,007g4ze80,Departamento Intersindical de Estatística e Estudos Socioeconômicos,education,São Paulo,SP,apc_agro,0,0,1
+I4210139071,03k434963,Instituto de Estudos do Trabalho e Sociedade,nonprofit,Rio de Janeiro,RJ,ror,0,0,1
+I4210099243,0100xag24,Associação Brasileira de Médicos Veterinários de Equídeos,other,Ribeirão Preto,SP,ror,0,0,1
+I4210164859,05nyf1y15,Instituto Nacional de Traumatologia e Ortopedia,healthcare,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4210091597,00chm8v09,Departamento Nacional de Produção Mineral,government,Brasília,DF,apc_agro,0,0,1
+I4210110753,01rfnpk52,bioMérieux (Brazil),company,São Paulo,SP,apc_agro,0,0,1
+I4210160575,05mxmg050,Colégio Sinodal,education,São Leopoldo,RS,apc_agro,0,0,1
+I4403928216,05nxsdg44,Escola de Saúde Pública do Distrito Federal,education,Brasília,DF,ror,0,0,1
+I4210163686,04tpy3f14,Hospital Adventista Silvestre,healthcare,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4405261434,059tg9x58,Polícia Militar do Distrito Federal,government,Brasília,DF,ror,0,0,1
+I4210149592,0424hh766,Fundação de Estudos e Pesquisas Aquáticas,nonprofit,São Paulo,SP,apc_agro,0,0,1
+I4210146723,041fsgg33,AMS Kepler (Brazil),company,Rio de Janeiro,RJ,ror,0,0,1
+I4210094266,00kays408,University Gama Filho,education,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4210105898,01hdnty41,Centro Paulista de Investigação Clinica,facility,São Paulo,SP,apc_agro,0,0,1
+I4402554181,02nsq4g28,Faculdade de Direito de Franca,education,Franca,SP,ror,0,0,1
+I4210140911,04dzaw261,Hospital do Coração,healthcare,São Paulo,SP,apc_agro,0,0,1
+I4404532889,01t80g375,Laboratório Cedro (Brazil),company,São Luís,MA,ror,0,0,1
+I4210162743,050z9fj14,Hospital São Paulo,healthcare,São Paulo,SP,apc_agro,0,0,1
+I4210123530,0291gez47,Clinica De Doencas Renais De Brasilia,healthcare,Brasília,DF,apc_agro,0,0,1
+I4210095564,00km5bz41,Casablanca (Brazil),company,Belo Horizonte,MG,apc_agro,0,0,1
+I4210148978,05g89bp20,Hospital de Clínicas da Unicamp,healthcare,Campinas,SP,apc_agro,0,0,1
+I4210089557,008egzn26,Centro Brasileiro de Estudos em Dermatologia,other,Porto Alegre,RS,apc_agro,0,0,1
+I4210150885,05nwaqa23,Celestica (Brasil),company,Hortolândia,SP,apc_agro,0,0,1
+I4210112072,022vba633,Associação de Assistência à Criança Deficiente,nonprofit,São Paulo,SP,apc_agro,0,0,1
+I4210090058,00cm1b035,Prombiom Tecnologia (Brazil),company,Campinas,SP,ror,0,0,1
+I4210138484,04zqp3155,Movimento Interestadual das Quebradeiras de Coco Babaçu,nonprofit,São Luís,MA,ror,0,0,1
+I4405263356,05qt8jw47,FATEC São José dos Campos,education,São José dos Campos,SP,ror,0,0,1
+I4210104976,01qeqe711,Fundação do Câncer,nonprofit,Rio de Janeiro,RJ,ror,0,0,1
+I4210116447,025q49t60,Prefeitura Municipal de Esteio,government,Rio Grande,RS,apc_agro,0,0,1
+I4405280054,02c3gp008,Instituto Nacional de Ciência e Tecnologia de Investigação em Imunologia,facility,São Paulo,SP,ror,0,0,1
+I4210163441,05e5cnc30,Prefeitura Municipal de Tauá,government,Fortaleza,CE,apc_agro,0,0,1
+I4405282582,002y5fg63,Faculdade Ipemig,education,Belo Horizonte,MG,ror,0,0,1
+I4210131502,03t6b8n75,Institute of Integrated Clinical Research (Brazil),company,Jundiaí,SP,ror,0,0,1
+I4210164109,05rmqc942,Ipsos (Brazil),company,São Paulo,SP,ror,0,0,1
+I4210128464,02zvwwf46,Secretaria de Saneamento e Recursos Hìdricos,government,São Paulo,SP,apc_agro,1,0,1
+I4210147902,04p47he44,Sociedade de Ensino Universitário do Nordeste,education,Maceió,AL,apc_agro,0,0,1
+I4210135630,03s13k126,Hospital das Clínicas Samuel Libânio,healthcare,Pouso Alegre,MG,apc_agro,0,0,1
+I4405284148,0313a4w15,Faculdade ViaSapiens,education,Tianguá,CE,ror,0,0,1
+I4405269415,043aytw55,Empresa Brasileira de Pesquisa e Inovação Industrial,nonprofit,Brasília,DF,ror,0,0,1
+I4210163308,052dytr59,Centro de Pesquisas Oncológicas,facility,Florianópolis,SC,apc_agro,0,0,1
+I4210119912,02b082946,Hospital Universitário Oswaldo Cruz,healthcare,Recife,PE,apc_agro,0,0,1
+I4210156785,04w8mv523,Secretaria Municipal de Cultura,government,São Paulo,SP,apc_agro,0,0,1
+I4405266450,030n58b27,Sociedade Brasileira de Economia Ecológica,nonprofit,Campinas,SP,ror,0,0,1
+I4210135342,03frnyk41,Associação Saúde da Família,nonprofit,São Paulo,SP,apc_agro,0,0,1
+I4210104283,01gmpxf32,Clave (Brazil),company,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4392738245,05t2rs949,Fundação Instituto de Educação de Barueri,education,Barueri,SP,ror,0,0,1
+I4210143172,03ks3nw90,Escola da Cidade,education,São Paulo,SP,apc_agro,0,0,1
+I4210124990,02s6maw65,Faculdades Guarulhos,other,Guarulhos,SP,apc_agro,0,0,1
+I4210102206,018w84g35,Instituto Barretos de Tecnologia,nonprofit,Barretos,SP,apc_agro,0,0,1
+I4210167192,05nyhnc56,Secretaria de Desenvolvimento Econômico Ciência Tecnologia e Ensino Superior,government,Belo Horizonte,MG,apc_agro,1,0,1
+I4210153189,04m5f1j71,National Institute of Science and Technology in Regenerative Medicine,facility,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4405253821,0148ay426,Poder Judiciário do Estado de Rondônia Tribunal de Justiça,government,Porto Velho,RO,ror,0,0,1
+I4210101065,019m52y27,São Camilo Hospital,healthcare,São Paulo,SP,apc_agro,0,0,1
+I4405280294,02qm20p95,Fundação de Desenvolvimento Científico e Cultural,funder,Lavras,MG,ror,0,0,1
+I4210086153,00p1y4e96,Itera - Inovação e Desenvolvimento Tecnológico (Brazil),company,São Carlos,SP,apc_agro,0,0,1
+I4210157076,055v9fh02,Laboratório Nacional de Astrofísica,facility,Itajubá,MG,apc_agro,0,0,1
+I4210163266,05yps4z32,Inesc P&D Brasil,nonprofit,Santos,SP,apc_agro,0,0,1
+I4210090014,006mdd626,Sociedade Brasileira de Cirurgia de Cabeça e Pescoço,nonprofit,São Paulo,SP,ror,0,0,1
+I4210090817,00c7tye13,Medcin Dermatologia,healthcare,Osasco,SP,apc_agro,0,0,1
+I4210086797,001g9gn21,Faculdade Brasil,other,São Paulo,SP,apc_agro,0,0,1
+I4400009037,0451nna70,Sirius,facility,Campinas,SP,ror,0,0,1
+I2800505568,01by1qv45,Santa Casa Hospital,healthcare,Porto Alegre,RS,apc_agro,0,0,1
+I4210146521,04jx66z14,Fundação Edson Queiroz,other,Fortaleza,CE,apc_agro,0,0,1
+I4210090672,00apfzg17,Hospital Ortopédico de Passo Fundo,healthcare,Passo Fundo,RS,apc_agro,0,0,1
+I4210088663,003mvv560,Hemorio,healthcare,Rio de Janeiro,RJ,ror,0,0,1
+I4210117687,02gnydh35,Instituto de Patologia da Coluna,facility,São Paulo,SP,apc_agro,0,0,1
+I4210109247,01qnbng82,Instituto Sedes Sapientiae,education,São Paulo,SP,apc_agro,0,0,1
+I4405289646,020h3zn25,Instituto Mineiro de Gestão das Águas,government,Belo Horizonte,MG,ror,0,0,1
+I4210158678,04a4nak07,Instituto Polis,nonprofit,São Paulo,SP,ror,0,0,1
+I4210109241,01qbvbs17,Vita Care (Brazil),company,São Paulo,SP,ror,0,0,1
+I4210107709,01m44ga74,Secretaria de Planejamento e Gestão,government,São Paulo,SP,apc_agro,1,0,1
+I4210131018,02ycbp592,Hospital Central da Polícia Militar,healthcare,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4210134160,02r140y61,Instituição Toledo de Ensino,education,Bauru,SP,apc_agro,0,0,1
+I4405257414,057sz6r47,Legale Educacional,education,São Paulo,SP,ror,0,0,1
+I4210086023,00ccgr484,Real Hospital Português,healthcare,Recife,PE,apc_agro,0,0,1
+I4210125303,03cjj7d58,Hospital Municipal Souza Aguiar,healthcare,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4405287339,04x036j36,Tribunal de Justiça do Estado de São Paulo,government,São Paulo,SP,ror,0,0,1
+I4210157614,05f56wm94,Fundação Parque Tecnológico da Paraíba,nonprofit,Campina Grande,PB,ror,0,0,1
+I4403928319,035srj028,Fundação de Ensino e Pesquisa em Ciências da Saúde Secretaria de Estado de Saúde,government,Brasília,DF,ror,1,0,1
+I4210112354,022vsje77,Hospital IPO,healthcare,Curitiba,PR,apc_agro,0,0,1
+I4210116062,02bttzs67,Instituto Brasiliense de Otorrinolaringologia,healthcare,Brasília,DF,ror,0,0,1
+I4210124110,02pewm513,Instituto Paulista de Ensino e Pesquisa,education,Campinas,SP,apc_agro,0,0,1
+I4405286615,02n1f7f34,Faculdade do Centro Oeste Paulista,education,Piratininga,SP,ror,0,0,1
+I224606282,04wsxm558,Faculdade Cásper Líbero,education,São Paulo,SP,apc_agro,0,0,1
+I4210087478,005w1rm61,Hospital Alvorada,healthcare,São Paulo,SP,apc_agro,0,0,1
+I4405270286,00dq7s773,Sociedade Brasileira de Reumatologia,nonprofit,São Paulo,SP,ror,0,0,1
+I4210130229,02qvzqk75,Associação Paulista para o Desenvolvimento da Medicina,nonprofit,São Paulo,SP,apc_agro,0,0,1
+I4210142636,04861m839,Associação Brasileira de Saúde Coletiva,other,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4210112210,01yjxek63,Robert Bosch (Brazil),company,Campinas,SP,ror,0,0,1
+I4405283583,01xvqb817,Denusa Destilaria Nova União S/A (Brazil),company,Jandaia,GO,ror,0,0,1
+I4210098119,00xmzb398,Hospital Alemão Oswaldo Cruz,healthcare,São Paulo,SP,apc_agro,0,0,1
+I4405279665,01tx30m74,Instituto Nacional de Ciência e Tecnologia de Sistemas Complexos,facility,Rio de Janeiro,RJ,ror,0,0,1
+I4210144446,044ydn458,Brazilian Institute of Neuroscience and Neurotechnology,facility,Campinas,SP,apc_agro,0,0,1
+I4405253759,0123wax79,Latin American Cooperative Oncology Group (LACOG),nonprofit,Porto Alegre,RS,ror,0,0,1
+I4405252507,03t7a2639,Universidade da Força Aérea,education,Rio de Janeiro,RJ,ror,0,0,1
+I4210090141,00ej99c12,Centre for Research and Development in Telecommunications (Brazil),company,Campinas,SP,apc_agro,0,0,1
+I4210124233,036prk722,Faculdade de Agudos,other,Agudos,SP,apc_agro,0,0,1
+I4210121324,02zgfyq81,Sarah Network of Rehabilitation Hospitals,healthcare,Belém,PA,apc_agro,0,0,1
+I4210165617,05smh3q72,JP Group (Brazil),company,Ribeirão Preto,SP,apc_agro,0,0,1
+I4210102850,01bdarh28,International Baby Food Action Network,company,São Paulo,SP,apc_agro,0,0,1
+I4405270678,015f4vv25,Complexo Hospitalar do Trabalhador,healthcare,Curitiba,PR,ror,0,0,1
+I324488015,031vwce94,Casper Líbero Foundation,other,São Paulo,SP,apc_agro,0,0,1
+I4210162531,05vazzh87,Centro de Reprodução Humana Prof. Franco Junior,healthcare,Ribeirão Preto,SP,apc_agro,0,0,1
+I4210139077,04f6sbc78,Centro Universitario Fluminense,education,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4210151242,04xngad53,Fundação Escola de Comércio Álvares Penteado,nonprofit,São Paulo,SP,apc_agro,0,0,1
+I4210109727,01wy46p27,Biolab Pharma (Brazil),company,São Paulo,SP,apc_agro,0,0,1
+I4405262159,01pknfa33,SENAI Innovation Institute for Embedded Systems,nonprofit,Florianópolis,SC,ror,1,0,1
+I4405263650,0491a1z48,Centro Universitário UniSenac,education,Porto Alegre,RS,ror,0,0,1
+I4210131115,02jje0527,Rotar (Brazil),company,Campinas,SP,apc_agro,0,0,1
+I4405284023,02rs32156,Trivento Educação,education,Belo Horizonte,MG,ror,0,0,1
+I4210129278,02d1y4603,Hospital Ernesto Dornelles,healthcare,Porto Alegre,RS,apc_agro,0,0,1
+I4210152022,040bxjg62,Fundação Casa de Rui Barbosa,government,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4405272693,04j09nw23,"Secretaria da Ciência, Tecnologia e Educação Superior do Estado do Ceará",government,Fortaleza,CE,ror,1,0,1
+I4210091474,00f4pfk27,Instituto Penido Burnier,healthcare,Campinas,SP,apc_agro,0,0,1
+I4210094270,00kpjpr15,"Fundação de Ciência, Aplicações e Tecnologia Espaciais",nonprofit,São José dos Campos,SP,ror,0,0,1
+I4210096389,00sa58r90,Igarapé Institute,other,Rio de Janeiro,RJ,ror,0,0,1
+I4210125622,02wn33c27,Fundação de Apoio à Universidade de São Paulo,nonprofit,São Paulo,SP,ror,0,0,1
+I4405263999,00n6czj17,Faculdade Gennari e Peartree - FGP,education,Pederneiras,SP,ror,0,0,1
+I4210113782,01zqbjs16,Hospital de Messejana,healthcare,Fortaleza,CE,apc_agro,0,0,1
+I4210156083,04n4r7e14,Fundação Centro de Hematologia e Hemoterapia de Minas Gerais,government,Belo Horizonte,MG,apc_agro,0,0,1
+I4210109506,017f6te91,Instituto Biopesca,nonprofit,Praia Grande,SP,apc_agro,0,0,1
+I4210155407,04qbxyj42,Hospital de Base,healthcare,São José do Rio Preto,SP,apc_agro,0,0,1
+I4405278666,00c2aed91,Secretaria Municipal da Saúde de Ribeirão Preto,government,Ribeirão Preto,SP,ror,0,0,1
+I4405258318,00f7n4397,Tribunal de Justiça de Pernambuco,government,Recife,PE,ror,0,0,1
+I4405270886,01ga0f759,Foundation for Scientific and Technological Development in Health,nonprofit,Rio de Janeiro,RJ,ror,0,0,1
+I4210142268,058t64323,CSEM,nonprofit,Belo Horizonte,MG,ror,0,0,1
+I4210109255,01r2xg724,SOS Mata Atlântica Foundation,nonprofit,São Paulo,SP,apc_agro,0,0,1
+I4210122445,02hvh2w75,Comissão Pastoral da Terra,other,Goiânia,GO,apc_agro,0,0,1
+I4405261284,0525bj441,Abbott (Brazil),company,São Paulo,SP,ror,0,0,1
+I4210125312,03d47z838,National Observatory,facility,Rio de Janeiro,RJ,apc_agro,0,0,1
+I4405261760,05t8fqn47,Associação Brasileira para o Estudo da Obesidade e Síndrome Metabólica,other,São Paulo,SP,ror,0,0,1
+I4210137089,03sss6f31,Thales (Brazil),company,Santa Cruz do Capibaribe,PE,ror,0,0,1
+I4210106273,01htmkd76,Célia Helena Centro de Artes e Educação,education,São Paulo,SP,ror,0,0,1
+I4210140169,04djvx395,Foundation for Research Support of the Federal District,facility,Brasília,DF,apc_agro,0,0,1
+I4210094466,00hby5j36,Hospital Felício Rocho,healthcare,Belo Horizonte,MG,apc_agro,0,0,1
+I4210086263,000d6be88,Linax (Brazil),company,Votuporanga,SP,apc_agro,0,0,1
+I4210145392,04aercx33,Hospital Ana Nery,healthcare,Salvador,BA,apc_agro,0,0,1
+I2801200668,00n0s9w57,Federal Government of Brazil,government,Brasília,DF,apc_agro,0,0,1
+I4210116958,02f09jf04,Fertility Medical Group,healthcare,São Paulo,SP,apc_agro,0,0,1
+I4210140247,03trtgn80,Hospital Infantil Albert Sabin,healthcare,Fortaleza,CE,apc_agro,0,0,1
+I4405260756,047n24c95,Escola de Aperfeiçoamento de Oficiais,education,Rio de Janeiro,RJ,ror,0,0,1
+I4405289552,01x0d2t19,Fatec Registro,education,Registro,SP,ror,0,0,1
+I4405263400,00c9bwp03,Laboratório de Bioarqueologia Translacional,education,Fortaleza,CE,ror,0,0,1
+I4210161640,052a20h63,Samsung (Brazil),company,São Paulo,SP,apc_agro,0,0,1
+I4405263033,01h8bj988,Faculdade SENAI Taubaté,education,Taubaté,SP,ror,1,0,1
+I4210094449,00nsej663,Laboratório Bacchi,facility,Botucatu,SP,apc_agro,0,0,1
+I4210107188,01hjd1605,Escola Técnica de eletrônic,education,Santa Rita do Sapucaí,MG,apc_agro,0,0,1
+I4405280314,02rn2s610,Centro de Ciências Matemáticas Aplicadas à Indústria,funder,São Carlos,SP,ror,0,0,1
+I4387155618,02v9xb273,Centro Universitário UniProcessus,education,Brasília,DF,ror,0,0,1
+I4210110785,022egts32,Altech (Brazil),company,Goiânia,GO,ror,0,0,1
