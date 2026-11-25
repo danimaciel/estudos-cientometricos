@@ -55,6 +55,13 @@
     sem UF por falta de pista no texto da afiliação.
   - **Aplicação**: 61.561 artigos (22,4%) citam UF no título ou resumo; 35.290 citam bioma. Conferi 20
     municípios sorteados: 20 corretos.
+  - **Atualização (noite de 24/11)**, aprovada pela Daniela: aplicação agora também reconhece "Cidade, UF"
+    ("Viçosa, MG", "Areia – PB"; 15 de 15 corretos numa amostra) e região ("Nordeste brasileiro", arquivo
+    `artigo_regiao_aplicacao.csv.gz`); bioma também nas palavras-chave. Base toda: 26,0% com UF, 28,9% com UF
+    ou região, 13,8% com bioma.
+  - **Recorte de tipo**: só `article` e `review` (205.577 de 274.600), decisão de 24/11. Nesse recorte,
+    71.919 artigos têm produto no título; 17.324 (24%) com UF de aplicação **explícita** e 71.379 (99%) com a
+    **inferida** (explícita ou, na falta, UF de origem). O modelo usa as duas, como robustez.
   - Primeira leitura (sem teste): a origem se concentra em SP e MG para quase todos os produtos, enquanto a
     aplicação acompanha mais onde o produto é produzido (soja: PR, RS, MT, GO; algodão: MT, PB, BA).
 
@@ -62,5 +69,4 @@
 
 1. Coletar a produção no IBGE (PAM, PPM, PEVS) por UF e ano, 2014-2024 (2025 ainda não publicado), e
    decidir se entra exportação (Comex Stat).
-2. Decidir o recorte de tipo de documento (hoje entram 38.929 dissertações e 7.474 datasets, além de artigos).
-3. Cruzar produção x artigos por produto e UF, visualizações, e o modelo.
+2. Cruzar produção x artigos por produto e UF, visualizações, e o modelo.
