@@ -50,6 +50,15 @@ def padroes_uf(ufs):
     return pads
 
 
+REGIOES = {
+    "Nordeste": r"north-?eastern (region of )?brazil|northeast(ern)? (region of )?brazil|nordeste (brasileiro|do brasil)|regi[ãa]o nordeste",
+    "Norte": r"northern (region of )?brazil|north (region of )?brazil|regi[ãa]o norte\b|norte do brasil",
+    "Sudeste": r"south-?eastern (region of )?brazil|southeast (region of )?brazil|sudeste (brasileiro|do brasil)|regi[ãa]o sudeste",
+    "Sul": r"southern (region of )?brazil|south (region of )?brazil|sul do brasil|regi[ãa]o sul\b",
+    "Centro-Oeste": r"(mid-?west|center-?west|central-?west|west-?central) (region of )?brazil|centro-oeste|regi[ãa]o central do brasil",
+}
+
+
 BIOMAS = {
     "Amazônia": r"\bamaz[ôo]ni|\bamazon(ia|ian|\b)|\bamaz[ôo]nica",
     "Cerrado": r"\bcerrados?\b",
@@ -87,6 +96,10 @@ def main():
     rx_emb = [(e["uf"], re.compile(e["regex_texto"], re.I)) for e in emb]
     rx_mun_txt = re.compile(r"(?i:munic[íi]pios?|municipality|city|cidade|county)\s+(?i:of|de|do|da)\s+([A-ZÀ-Ú][\wÀ-ú'\-]+(?:\s+(?:d[aeo]s?\s+)?[A-ZÀ-Ú][\wÀ-ú'\-]+){0,6})")
     rx_bio = [(b, re.compile(p, re.I)) for b, p in BIOMAS.items()]
+    rx_reg = [(g, re.compile(p, re.I)) for g, p in REGIOES.items()]
+    # "Viçosa, MG", "Areia – PB", "Maceió-AL", "Campinas (SP)": nome capitalizado seguido da sigla da UF
+    rx_cidade_uf = re.compile(r"([A-ZÀ-Ú][\wÀ-ú'\-]*(?:\s+(?:d[aeo]s?\s+)?[A-ZÀ-Ú][\wÀ-ú'\-]*){0,4})\s*(?:,|-|–|/|\()\s*("
+                              + "|".join(sorted(siglas)) + r")\b")
     mun_ufs = collections.defaultdict(set)
     for m in mun: mun_ufs[sem_acento(m["municipio"]).lower()].add(m["uf"])
     rx_sigla_depois = re.compile(r"^\s*(?:[-–/,(]\s*)(" + "|".join(sorted(siglas)) + r")\b")
@@ -148,7 +161,9 @@ def main():
     print(f"ORIGEM: artigos com alguma UF: {len(origem)}")
 
     # ---------- APLICAÇÃO e BIOMA
-    n_art = n_apl = n_bio = 0
+    n_art = n_apl = n_bio = n_reg = 0
+    fr = gzip.open(os.path.join(a.saida, "artigo_regiao_aplicacao.csv.gz"), "wt", encoding="utf-8", newline="")
+    wr = csv.writer(fr); wr.writerow(["id", "ano", "regiao", "onde"])
     fa = gzip.open(os.path.join(a.saida, "artigo_uf_aplicacao.csv.gz"), "wt", encoding="utf-8", newline="")
     fb = gzip.open(os.path.join(a.saida, "artigo_bioma.csv.gz"), "wt", encoding="utf-8", newline="")
     wa, wb = csv.writer(fa), csv.writer(fb)
@@ -157,7 +172,7 @@ def main():
         with gzip.open(arq, "rt", encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 n_art += 1
-                achados, biomas = {}, {}
+                achados, biomas, regioes = {}, {}, {}
                 for onde, txt in (("titulo", r["titulo"]), ("resumo", r["resumo"])):
                     if not txt: continue
                     for s, rx in rx_uf_nome:
@@ -165,13 +180,25 @@ def main():
                     for m in rx_mun_txt.finditer(txt):
                         uf = municipio_para_uf(m.group(1), txt[m.end():m.end() + 8])
                         if uf and uf not in achados: achados[uf] = (onde, "municipio")
+                    for m in rx_cidade_uf.finditer(txt):
+                        sigla, ws = m.group(2), sem_acento(m.group(1)).lower().split()
+                        for k in range(len(ws)):
+                            if " ".join(ws[k:]) in mun_ufs and sigla in mun_ufs[" ".join(ws[k:])]:
+                                if sigla not in achados: achados[sigla] = (onde, "cidade_uf")
+                                break
                     for b, rx in rx_bio:
                         if b not in biomas and rx.search(txt): biomas[b] = onde
+                    for g, rx in rx_reg:
+                        if g not in regioes and rx.search(txt): regioes[g] = onde
+                kw = r["palavras_chave"]
+                for b, rx in rx_bio:
+                    if b not in biomas and kw and rx.search(kw): biomas[b] = "palavras_chave"
                 for uf, (onde, via) in achados.items(): wa.writerow([r["id"], r["ano"], uf, onde, via])
                 for b, onde in biomas.items(): wb.writerow([r["id"], r["ano"], b, onde])
-                n_apl += bool(achados); n_bio += bool(biomas)
-    fa.close(); fb.close()
-    print(f"APLICACAO: {n_apl} de {n_art} artigos citam alguma UF ({100*n_apl/n_art:.1f}%); {n_bio} citam bioma ({100*n_bio/n_art:.1f}%)")
+                for g, onde in regioes.items(): wr.writerow([r["id"], r["ano"], g, onde])
+                n_apl += bool(achados); n_bio += bool(biomas); n_reg += bool(achados or regioes)
+    fa.close(); fb.close(); fr.close()
+    print(f"APLICACAO: {n_apl} de {n_art} artigos citam alguma UF ({100*n_apl/n_art:.1f}%); com UF ou regiao: {n_reg} ({100*n_reg/n_art:.1f}%); {n_bio} citam bioma ({100*n_bio/n_art:.1f}%)")
 
 
 if __name__ == "__main__":
