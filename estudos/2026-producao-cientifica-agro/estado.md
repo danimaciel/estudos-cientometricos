@@ -70,3 +70,15 @@
 1. Coletar a produção no IBGE (PAM, PPM, PEVS) por UF e ano, 2014-2024 (2025 ainda não publicado), e
    decidir se entra exportação (Comex Stat).
 2. Cruzar produção x artigos por produto e UF, visualizações, e o modelo.
+
+## 2026-12-04
+
+- **Complemento SBERT testado e descartado.** Modelo `paraphrase-multilingual-MiniLM-L12-v2`, só nos 133.658
+  artigos article/review sem produto no título; cada produto representado pela média de 300 artigos-foco com o
+  nome do produto apagado. Rodou no PC da Daniela (1h34, CPU). Validação com 3.007 artigos-foco de produto
+  conhecido (nome apagado): o 1º produto acerta 19%; mesmo nos 20% com maior margem sobre o 2º, acerta 40%, e
+  nenhum corte chega a 90% (`resultados/sbert_avaliacao.json`). Entre os candidatos, os produtos mais atribuídos
+  foram borracha (20 mil) e guaraná (10 mil), sinal de ruído. Lendo 20 candidatos de nota alta, cerca de metade
+  era do produto certo, e quase todos esses tinham termos que faltam no dicionário (vacas, abelhas,
+  apicultores, pescado). **Decisão: produtos seguem só pelo dicionário.** As notas ficam em
+  `dados/derivados/sbert_candidatos.csv.gz` e `sbert_validacao.csv.gz`, para consulta.
