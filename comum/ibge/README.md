@@ -18,4 +18,4 @@ municípios; municípios pedidos por UF (`n6/in n3 {uf}`); saída em `.csv.gz` c
 Exportação não está no IBGE: vem do Comex Stat (MDIC), por NCM/SH4, e entra em `comum/` quando o primeiro
 estudo precisar.
 
-A coleta roda na máquina da Daniela ou no GitHub Actions; o ambiente de nuvem do Claude não alcança o IBGE.
+A coleta roda localmente ou no GitHub Actions; alguns ambientes de nuvem não alcançam o IBGE.
