@@ -82,3 +82,17 @@
   era do produto certo, e quase todos esses tinham termos que faltam no dicionário (vacas, abelhas,
   apicultores, pescado). **Decisão: produtos seguem só pelo dicionário.** As notas ficam em
   `dados/derivados/sbert_candidatos.csv.gz` e `sbert_validacao.csv.gz`, para consulta.
+
+## 2026-12-05
+
+- **Dicionário completado** com termos que a leitura dos candidatos do SBERT mostrou faltarem (pedido da Daniela):
+  - bovinos: vaca(s)/cow(s), touro/bull, bezerro/calf/calves, bovine, búfalos (bubal-, buffal-). Artigos de
+    vaca leiteira passam a contar também em bovinos (multirrótulo).
+  - mel: apicultores (antes só "apicultura"), meliponicultura, apiários, abelhas africanizadas. Ficaram de fora
+    própolis, "honey bees" e "abelhas sem ferrão" soltos: na amostra traziam farmacologia e ecologia de
+    polinizadores, não produção de mel.
+  - aquicultura: fish farm/culture, cultivo/criação de peixes, tanques-rede, aquaponia, pacu, tambacu, pirarucu.
+    "Pescado" ficou de fora: é pesca de captura, que a PPM (aquicultura) não mede.
+- Recorte article/review: artigos com produto no título passam de 71.919 para 73.625. Bovinos 6.449 -> 9.565,
+  mel 1.285 -> 1.401, aquicultura 2.226 -> 2.606; demais produtos sem mudança. Amostras lidas: 12 de 12 em
+  bovinos, 12 de 12 em aquicultura, 19 de 20 em mel corretos.
