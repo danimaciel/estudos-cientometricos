@@ -1,0 +1,128 @@
+{
+ "corte": 0.85,
+ "margem": 0.02,
+ "acerto_validacao_alvo": 0.9,
+ "validacao_artigos": 3007,
+ "validacao_acerto_top1_sem_corte": 0.194,
+ "candidatos": 133658,
+ "aceitos_com_produto_no_resumo": 55,
+ "tabela_validacao": [
+  {
+   "corte": 0.3,
+   "acerto": 0.365,
+   "cobertura": 0.26
+  },
+  {
+   "corte": 0.325,
+   "acerto": 0.366,
+   "cobertura": 0.258
+  },
+  {
+   "corte": 0.35,
+   "acerto": 0.369,
+   "cobertura": 0.256
+  },
+  {
+   "corte": 0.375,
+   "acerto": 0.369,
+   "cobertura": 0.254
+  },
+  {
+   "corte": 0.4,
+   "acerto": 0.374,
+   "cobertura": 0.251
+  },
+  {
+   "corte": 0.425,
+   "acerto": 0.378,
+   "cobertura": 0.247
+  },
+  {
+   "corte": 0.45,
+   "acerto": 0.383,
+   "cobertura": 0.236
+  },
+  {
+   "corte": 0.475,
+   "acerto": 0.394,
+   "cobertura": 0.226
+  },
+  {
+   "corte": 0.5,
+   "acerto": 0.398,
+   "cobertura": 0.215
+  },
+  {
+   "corte": 0.525,
+   "acerto": 0.404,
+   "cobertura": 0.203
+  },
+  {
+   "corte": 0.55,
+   "acerto": 0.408,
+   "cobertura": 0.185
+  },
+  {
+   "corte": 0.575,
+   "acerto": 0.41,
+   "cobertura": 0.167
+  },
+  {
+   "corte": 0.6,
+   "acerto": 0.423,
+   "cobertura": 0.142
+  },
+  {
+   "corte": 0.625,
+   "acerto": 0.441,
+   "cobertura": 0.119
+  },
+  {
+   "corte": 0.65,
+   "acerto": 0.452,
+   "cobertura": 0.098
+  },
+  {
+   "corte": 0.675,
+   "acerto": 0.434,
+   "cobertura": 0.075
+  },
+  {
+   "corte": 0.7,
+   "acerto": 0.433,
+   "cobertura": 0.057
+  },
+  {
+   "corte": 0.725,
+   "acerto": 0.444,
+   "cobertura": 0.047
+  },
+  {
+   "corte": 0.75,
+   "acerto": 0.418,
+   "cobertura": 0.037
+  },
+  {
+   "corte": 0.775,
+   "acerto": 0.453,
+   "cobertura": 0.029
+  },
+  {
+   "corte": 0.8,
+   "acerto": 0.456,
+   "cobertura": 0.019
+  },
+  {
+   "corte": 0.825,
+   "acerto": 0.469,
+   "cobertura": 0.011
+  },
+  {
+   "corte": 0.85,
+   "acerto": 0.5,
+   "cobertura": 0.004
+  }
+ ],
+ "conclusao": "Complemento SBERT descartado: acerto top-1 de 19% na validação, sem corte que chegue a 90%. Produtos seguem só pelo dicionário.",
+ "aceitos_no_corte_maximo": 431
+}
