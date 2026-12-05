@@ -38,7 +38,7 @@
 
 - **Base de trabalho**: `dados/base/` no repositório. Qualquer clone já tem.
 - **Brutos completos**: PC da Daniela (`dados/raw/openalex/agro_br/`) e Release `dados-brutos-2026-11-24`.
-  Numa sessão de nuvem do Claude, `gh release download` não funciona; baixe cada arquivo pela API REST:
+  Em ambientes onde `gh release download` não funciona; baixe cada arquivo pela API REST:
   `gh api repos/danimaciel/estudos-cientometricos/releases/tags/dados-brutos-2026-11-24 --jq '.assets[] | [.id,.name] | @tsv'`
   e depois `gh api -H "Accept: application/octet-stream" repos/danimaciel/estudos-cientometricos/releases/assets/<id> > <nome>`.
 
