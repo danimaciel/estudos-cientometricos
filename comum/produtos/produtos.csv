@@ -38,15 +38,15 @@ erva-mate,lavoura permanente,PAM 5457 / PEVS 289,^Erva-mate,ilex paraguariensis|
 guarana,lavoura permanente,PAM 5457,^Guaran,guaran[áa]|paullinia cupana
 caju,lavoura permanente,PAM 5457,^Castanha de caju,cashew|anacardium occidentale|\bcaju(eiro|eiros|s)?\b
 acai,lavoura permanente / extrativismo,PAM 5457 / PEVS 289,^A[çc]a[íi],\ba[çc]a[íi]\b|euterpe oleracea|euterpe precatoria
-bovinos,pecuaria,PPM 3939,^Bovino,\bcattle\b|\bbeef\b|\bbovines?\b|nell?ore|bos indicus|bos taurus|\bsteers?\b|\bheifers?\b|\bzebu|\bbovinos?\b|gado de corte|\bnovilh|bovinocultur
+bovinos,pecuaria,PPM 3939,^Bovino,\bcattle\b|\bbeef\b|\bbovines?\b|nell?ore|bos indicus|bos taurus|\bsteers?\b|\bheifers?\b|\bzebu|\bbovinos?\b|gado de corte|\bnovilh|bovinocultur|\bcows?\b|\bvacas?\b|\bbulls?\b|\btouros?\b|\bcalves\b|\bcalf\b|\bbezerr|\bbovine\b|\bbubal|\bbuffal
 leite,pecuaria,PPM 74,^Leite,\bmilk|\bdairy|lactating cows|\bleite\b|\bleiteir|\blact[ea]os?\b|\bqueijos?\b|\bcheeses?\b
 suinos,pecuaria,PPM 3939,^Su[íi]no,\bswine|(?<!guinea )\bpigs?\b|piglets?|\bsows?\b|\bpork\b|\bsu[íi]n|\bleit[õo]es\b|\bporcos?\b
 frango,pecuaria,PPM 3939,^Gal,broilers?|\bchickens?\b|\bpoultry|gallus gallus|\bfrangos?\b|\bgalinhas?\b|avicultur|aves de corte
 ovos,pecuaria,PPM 74,^Ovos de galinha,laying hens|layer hens|commercial layers|table eggs|egg production|egg quality|eggshell|\bpoedeiras?\b|produ[çc][ãa]o de ovos|qualidade (dos|de) ovos
 ovinos,pecuaria,PPM 3939,^Ovino,\bsheep\b|\bovines?\b|ovis aries|\blambs?\b|\bewes?\b|\bovinos?\b|\bcordeir|\bovelhas?\b|ovinocultur
 caprinos,pecuaria,PPM 3939,^Caprino,\bgoats?\b|\bcaprines?\b|capra hircus|\bcaprinos?\b|\bcabras?\b|caprinocultur
-mel,pecuaria,PPM 74,^Mel,\bhoney\b|apis mellifera|beekeeping|apicultur|\bmel\b
-aquicultura,aquicultura,PPM 3940,,tilapia|til[áa]pia|oreochromis|tambaqui|colossoma macropomum|aquaculture|aq[üu]icultura|piscicultura|fish farming|shrimp farming|litopenaeus|carcinicultura
+mel,pecuaria,PPM 74,^Mel,\bhoney\b|apis mellifera|beekeeping|apicultur|\bmel\b|apicult|meliponicult|africani[sz]ed (honey ?)?bees?|abelhas? africanizadas?|\bapi[áa]rios?\b
+aquicultura,aquicultura,PPM 3940,,tilapia|til[áa]pia|oreochromis|tambaqui|colossoma macropomum|aquaculture|aq[üu]icultura|piscicultura|fish farming|shrimp farming|litopenaeus|carcinicultura|fish farms?|fish culture|cultivo de peixes|cria[çc][ãa]o de peixes|tanques?-rede|net ?cages?|aquaponi|recirculating aquaculture|\bpacu\b|\btambacu|\bpirarucu|arapaima gigas|\bshrimp culture
 eucalipto,silvicultura,PEVS 291,Eucalipto,eucalyptus|eucalipto|corymbia
 pinus,silvicultura,PEVS 291,Pinus,\bpinus\b|pine plantations?
 castanha-do-para,extrativismo,PEVS 289,^Castanha-do-par,brazil ?nuts?|bertholletia excelsa|castanha-do-par[áa]|castanha-do-brasil|castanha do brasil
