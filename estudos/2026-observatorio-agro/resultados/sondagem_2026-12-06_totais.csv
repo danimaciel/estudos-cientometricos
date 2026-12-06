@@ -1,0 +1,9 @@
+recorte,filtro,periodo,registros
+mundo_article_review,"primary_topic.field.id:11,type:article|review",2014-2025,3735757
+mundo_article_review_com_resumo,"primary_topic.field.id:11,type:article|review,has_abstract:true",2014-2025,2829990
+mundo_article_review_sem_pais,"primary_topic.field.id:11,type:article|review,authorships.institutions.country_code:null",2014-2025,1110849
+mundo_article_review_com_pais_e_resumo,"primary_topic.field.id:11,type:article|review,has_abstract:true,authorships.institutions.country_code:!null",2014-2025,2162532
+br_article_review,"primary_topic.field.id:11,type:article|review,authorships.institutions.country_code:BR",2014-2025,205294
+br_article_review_com_resumo,"primary_topic.field.id:11,type:article|review,has_abstract:true,authorships.institutions.country_code:BR",2014-2025,171507
+br_article_review_2026_parcial,"primary_topic.field.id:11,type:article|review,authorships.institutions.country_code:BR",2026,18156
+sobre_brasil_com_afiliacao_nao_br,"primary_topic.field.id:11,type:article|review,authorships.institutions.country_code:!BR,title_and_abstract.search:Brazil|Brasil",2014-2025,17733
