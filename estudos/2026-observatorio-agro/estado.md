@@ -19,3 +19,7 @@
     os campi).
   - Categorias com mais artigos: Criações (19.626), Cereais (11.681), Frutas (9.241), Produtos de origem animal
     (8.588), Oleaginosas (8.125).
+- Repositório tornado público pela Daniela; o site fica nele (pasta `site/`), em vez de um repositório separado.
+- Protótipo do site (`site/`): filtros de categoria, produto e período; números-resumo; artigos por ano; ranking por
+  categoria, produto ou periódico; mapa em grade das UFs (origem e aplicação); busca por palavra no título. Consultas
+  no navegador com DuckDB-WASM sobre o Parquet. Publicação pelo workflow `.github/workflows/site.yml`.
