@@ -1,4 +1,4 @@
-# Observatório da ciência agrícola (nome provisório)
+# Atlas da Ciência Agrícola
 
 Ambiente simples de consulta à produção científica agrícola do Brasil, com o mundo como referência, feito só com
 dados abertos da OpenAlex (CC0) e publicado no GitHub Pages. Reaproveita `comum/` (coleta OpenAlex, dicionário
