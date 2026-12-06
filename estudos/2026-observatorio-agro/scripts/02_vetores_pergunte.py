@@ -49,6 +49,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--amostra", type=int, default=0, help="só mede o tempo com N artigos")
     ap.add_argument("--lote", type=int, default=64)
+    ap.add_argument("--tokens", type=int, default=128, help="tamanho máximo do texto em tokens")
     a = ap.parse_args()
 
     from sentence_transformers import SentenceTransformer
@@ -56,7 +57,7 @@ def main():
     d = textos()
     print(f"{len(d)} artigos", flush=True)
     modelo = SentenceTransformer(MODELO, device="cpu")
-    modelo.max_seq_length = 256
+    modelo.max_seq_length = a.tokens
 
     if a.amostra:
         t0 = time.time()
@@ -91,7 +92,7 @@ def main():
     info = {"n": int(len(v)), "dim": int(v.shape[1]), "bloco": BLOCO, "escala": escala,
             "media": [round(float(x), 6) for x in media], "modelo": MODELO,
             "consulta": "Xenova/multilingual-e5-base (q8), prefixo 'query: '",
-            "texto": "passage: título. resumo (até 1.500 caracteres)",
+            "texto": f"passage: título. resumo, até {a.tokens} tokens",
             "primeiro_id": d["id"].iloc[0], "ultimo_id": d["id"].iloc[-1]}
     (SAIDA / "info.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
     print(f"pronto: {len(v)} vetores, {(time.time() - t0) / 60:.0f} min")
