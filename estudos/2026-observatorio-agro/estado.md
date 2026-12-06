@@ -10,3 +10,12 @@
 - Decisões: site num repositório público próprio (`atlas-ciencia-agricola`), só com base enxuta e agregados;
   nome Atlas da Ciência Agrícola; 18 categorias de produto (14 do Censo Agro 2017 e 4 pela CPC 2.1 para
   criações, produtos de origem animal, aquicultura e silvicultura), em `comum/produtos/`.
+- Base do Brasil para o site (`scripts/01_base_site_brasil.py`, saída em `dados/site/brasil/`), a partir da base de
+  trabalho e dos derivados do estudo 2026-producao-cientifica-agro, sem coleta nova:
+  - `artigos.parquet` (13,9 MB): 205.577 article/review, sem resumo; listas de produtos e categorias (só produto
+    no título: 73.625 artigos), UF de origem (203.376), UF de aplicação explícita (52.498), região e bioma.
+  - `artigo_instituicao.parquet` (3,0 MB): 388.429 pares artigo x instituição brasileira, com cidade e UF da
+    sede (instituições multicampi ficam na UF da sede; a UF de origem do artigo, em `artigos.parquet`, já trata
+    os campi).
+  - Categorias com mais artigos: Criações (19.626), Cereais (11.681), Frutas (9.241), Produtos de origem animal
+    (8.588), Oleaginosas (8.125).
