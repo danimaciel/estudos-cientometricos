@@ -30,10 +30,21 @@ jobs:
       - name: Montar o site
         run: |
           mkdir -p _site/dados/brasil
-          cp site/*.html site/*.js site/*.css _site/
+          cp site/*.html site/*.js site/*.css site/*.txt _site/
           cp estudos/2026-observatorio-agro/dados/site/brasil/artigos.parquet _site/dados/brasil/
           cp comum/produtos/produto_categoria.csv _site/dados/brasil/
           touch _site/.nojekyll
+      - name: Vetores do Pergunte ao Atlas (Release pergunte-vetores)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _site/dados/pergunte
+          if gh release view pergunte-vetores >/dev/null 2>&1; then
+            gh release download pergunte-vetores -p 'pergunte.tar.gz' -O - | tar -xz -C _site/dados/pergunte
+            ls -la _site/dados/pergunte
+          else
+            echo "Release pergunte-vetores ainda não existe; o site mostra a seção como indisponível."
+          fi
           ls -la _site _site/dados/brasil
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

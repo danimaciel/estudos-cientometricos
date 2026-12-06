@@ -1,4 +1,5 @@
 import * as duckdb from "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm";
+import { iniciarPergunte } from "./pergunte.js";
 
 const NOMES = {
   "soja": "Soja", "milho": "Milho", "cana-de-acucar": "Cana-de-açúcar", "algodao": "Algodão", "arroz": "Arroz",
@@ -47,7 +48,7 @@ async function iniciar() {
   const base = new URL("dados/brasil/", location.href).href;
   await conn.query(`create view artigos as select * from read_parquet('${base}artigos.parquet')`);
   await conn.query(`create table pc as select * from read_csv('${base}produto_categoria.csv')`);
-  await conn.query(`create table a as select id, doi, ano, titulo, fonte, is_oa, internacional, citacoes,
+  await conn.query(`create table a as select linha, id, doi, ano, titulo, fonte, is_oa, internacional, citacoes,
                     produtos, categorias, uf_origem, uf_aplicacao from artigos`);
 
   for (const r of await linhas("select categoria, produto from pc order by categoria, produto")) {
@@ -79,6 +80,16 @@ async function iniciar() {
   addEventListener("resize", () => Object.values(graficos).forEach((g) => g.resize()));
   $("status").textContent = "";
   await atualizar();
+  window.atlasArtigos = async (ls) => {
+    if (!ls.length) return [];
+    const rs = await linhas(`select linha::int linha, id, doi, ano::int ano, titulo, fonte, uf_origem from a where linha in (${ls.map(Number).join(",")})`);
+    const porLinha = Object.fromEntries(rs.map((r) => [r.linha, { ...r, uf_origem: r.uf_origem?.toArray?.() ?? r.uf_origem }]));
+    return ls.map((l) => porLinha[l]).filter(Boolean);
+  };
+  iniciarPergunte(async () => {
+    const t = await conn.query(`select linha::int linha from a ${onde()}`);
+    return Int32Array.from(t.getChildAt(0).toArray());
+  }).catch((e) => { console.error(e); document.getElementById("p-estado").textContent = "Não foi possível preparar a busca. Recarregue a página."; });
 }
 
 function preencherProdutos() {
