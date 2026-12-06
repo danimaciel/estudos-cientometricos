@@ -16,3 +16,6 @@ __pycache__/
 .ipynb_checkpoints/
 ~$*
 .~lock.*
+
+# vetores do Pergunte ao Atlas (vão para uma Release)
+estudos/2026-observatorio-agro/dados/pergunte/
