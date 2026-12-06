@@ -1,0 +1,19 @@
+categoria,definicao,cpc_2_1,origem
+Cereais,Grãos de gramíneas e pseudocereais colhidos secos,011 Cereais,Censo Agro 2017
+Leguminosas,"Feijões, fava e ervilha, secos ou verdes",017 Leguminosas secas,Censo Agro 2017
+Oleaginosas,Culturas cultivadas principalmente para óleo,014 Oleaginosas,Censo Agro 2017
+Raízes e tubérculos,"Mandioca, batatas e afins",015 Raízes e tubérculos,Censo Agro 2017
+Hortaliças,"Hortaliças de fruto, bulbo e folha",012 Hortaliças,Censo Agro 2017
+Frutas,Frutas de lavoura permanente e temporária,013 Frutas e castanhas,Censo Agro 2017
+Castanhas e nozes,Frutos secos de casca dura,013 Frutas e castanhas,Censo Agro 2017
+"Café, cacau e chás","Café, cacau, chá-da-índia, erva-mate e guaraná","016 Estimulantes, especiarias e aromáticas",Censo Agro 2017
+Especiarias e condimentos,"Pimenta-do-reino, cravo, urucum e louro","016 Estimulantes, especiarias e aromáticas",Censo Agro 2017
+Fibras,Culturas cultivadas para fibra,"019 Forrageiras, fibras, fumo, borracha e outros",Censo Agro 2017
+Matérias-primas industriais,"Cana-de-açúcar, fumo, borracha e amora para sericultura","018 Sacarinas e 019 (fumo, borracha, amora)",Censo Agro 2017
+Forrageiras,Culturas cultivadas para alimentação animal,"019 Forrageiras, fibras, fumo, borracha e outros",Censo Agro 2017
+Sementes e mudas,Material de propagação produzido para plantio,conforme a cultura de origem,Censo Agro 2017
+Outros,"Itens agregados ""Outros produtos"" do Censo",não se aplica,Censo Agro 2017
+Criações,"Animais criados: bovinos, búfalos, suínos, aves, ovinos, caprinos e outros",021 Animais vivos,extensão pela CPC 2.1
+Produtos de origem animal,"Leite, ovos, mel e outros produtos de animais vivos","022 Leite cru, 023 Ovos, 029 Outros produtos animais",extensão pela CPC 2.1
+Aquicultura,"Peixes, crustáceos e moluscos de cultivo (não inclui pesca de captura)","04 Peixes e outros produtos da pesca, parte de aquicultura",extensão pela CPC 2.1
+Silvicultura,"Florestas plantadas para madeira, celulose e carvão",031 Madeira em tora e 03 Produtos florestais,extensão pela CPC 2.1

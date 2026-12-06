@@ -1,4 +1,4 @@
-# Observatório da ciência agrícola | escopo e arquitetura
+# Atlas da Ciência Agrícola | escopo e arquitetura
 
 Versão 1, 6 de dezembro de 2026. Documento de trabalho: as seções 8 e 9 listam o que ainda falta decidir.
 
@@ -23,7 +23,7 @@ Ponto de partida: o projeto v2.0 (rascunho de 12 páginas, usado só como guia) 
 | Perguntas em linguagem natural | Fase posterior, na linha do iAgro Conversa (Qwen e Gemma). |
 | Ligação com o IBGE | Reaproveitar a produção (PAM, PPM, PEVS) do estudo `2026-producao-cientifica-agro` e a classificação de produtos do Censo Agro 2017. |
 | Site | Repositório público próprio, só com base enxuta e agregados (o de estudos segue privado). |
-| Nome | Em aberto. |
+| Nome | Atlas da Ciência Agrícola; repositório do site `atlas-ciencia-agricola`. |
 
 ## 3. Tamanho da base (sondagem de 06/12/2026)
 
@@ -169,6 +169,6 @@ redes de coautoria e indicadores de emergência temática. Entram depois, se fiz
 
 1. **Onde fica o site.** Decidido em 06/12/2026: repositório público só para o site, que recebe a base enxuta e
    os agregados; `estudos-cientometricos` continua privado. O repositório é criado quando o nome for escolhido.
-2. **Categorias para pecuária, aquicultura e silvicultura** pela CPC 2.1, como na seção 7.
-3. **Nome.** Ideias: Observatório da Ciência Agrícola, Agrociência Aberta, Ciência no Campo, Mapa da Ciência
-   Agrícola.
+2. **Categorias para pecuária, aquicultura e silvicultura.** Decidido em 06/12/2026: quatro categorias pela CPC
+   2.1, em `comum/produtos/categorias.csv`.
+3. **Nome.** Decidido em 06/12/2026: Atlas da Ciência Agrícola.
