@@ -32,6 +32,7 @@ estudos/
 | Pasta | Pergunta | Situação |
 |---|---|---|
 | [`estudos/2026-producao-cientifica-agro`](estudos/2026-producao-cientifica-agro) | A produção científica agrícola se reflete nos produtos de maior produção ou exportação do Brasil? | em andamento |
+| [`estudos/2026-observatorio-agro`](estudos/2026-observatorio-agro) | Ambiente de consulta à ciência agrícola do Brasil e do mundo (OpenAlex, GitHub Pages) | escopo |
 
 ## Projetos relacionados (fora deste repositório)
 
