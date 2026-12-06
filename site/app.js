@@ -239,4 +239,21 @@ async function buscar() {
   tab.hidden = res.length === 0;
 }
 
+function relevo() {
+  const svg = $("relevo");
+  if (!svg) return;
+  let linhasSvg = "";
+  for (let k = 0; k < 14; k++) {
+    const base = 30 + k * 28, amp = 10 + (k % 4) * 6, fase = k * 0.7;
+    let d = `M -20 ${base}`;
+    for (let x = 0; x <= 1200; x += 50) {
+      const y = base + amp * Math.sin(x / 170 + fase) + (amp / 2) * Math.sin(x / 63 + fase * 2);
+      d += ` S ${x - 25} ${y.toFixed(1)} ${x} ${y.toFixed(1)}`;
+    }
+    linhasSvg += `<path d="${d}" fill="none" stroke="#cfe8b0" stroke-width="1.4"/>`;
+  }
+  svg.innerHTML = linhasSvg;
+}
+relevo();
+
 iniciar().catch((e) => { $("status").textContent = "Erro ao carregar a base: " + e.message; console.error(e); });
