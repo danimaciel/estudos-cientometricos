@@ -3,12 +3,13 @@
 // para a busca. Os vetores dos artigos foram calculados antes (scripts/02_vetores_pergunte.py); os resumos dos
 // artigos escolhidos vêm da própria OpenAlex na hora da pergunta.
 
+import { $, html, abrirBase, montarFiltros, linhas, onde, filtro, artigosPorLinha, linhasFiltradas, relevo } from "./base.js";
+import { prepararNumeros, produtosNaPergunta, quadroProduto, quadroProximos } from "./numeros.js";
+
 const MODELOS_MLC = { f16: "-q4f16_1-MLC", f32: "-q4f32_1-MLC" };
-const N_FONTES = 6, CANDIDATOS = 300;
+const N_FONTES = 6, CANDIDATOS = 300, N_PROXIMOS = 50;
 const API = "https://api.openalex.org/works";
 
-const $ = (id) => document.getElementById(id);
-const html = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const POP = new Uint8Array(256).map((_, i) => { let c = 0, x = i; while (x) { c += x & 1; x >>= 1; } return c; });
 
 let info, bits, extrator, motor, motorId, promptBase;
@@ -20,7 +21,7 @@ function estado(texto, pronto = false) {
   el.classList.toggle("pronto", pronto);
 }
 
-export async function iniciarPergunte(linhasFiltradas) {
+async function iniciarPergunte() {
   const sec = $("pergunte");
   try {
     info = await fetch("dados/pergunte/info.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -35,9 +36,9 @@ export async function iniciarPergunte(linhasFiltradas) {
   const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
   env.allowLocalModels = false;
   extrator = await pipeline("feature-extraction", "Xenova/multilingual-e5-base", { dtype: "q8" });
-  estado(`Pronto. A busca cobre ${info.n.toLocaleString("pt-BR")} artigos e respeita os filtros do painel.`, true);
+  estado(`Pronto. A busca cobre ${info.n.toLocaleString("pt-BR")} artigos e respeita o recorte escolhido.`, true);
   $("p-enviar").disabled = false;
-  $("p-form").onsubmit = (e) => { e.preventDefault(); perguntar(linhasFiltradas); };
+  $("p-form").onsubmit = (e) => { e.preventDefault(); perguntar(); };
   if (!navigator.gpu) {
     $("p-modelo").disabled = true;
     $("p-aviso-gpu").hidden = false;
@@ -142,24 +143,31 @@ function citar(texto) {
   return html(texto).replace(/\[(\d+)\]/g, (m, n) => `<a class="cita" href="#fonte-${n}">[${n}]</a>`).replace(/\n/g, "<br>");
 }
 
-async function perguntar(linhasFiltradas) {
+async function perguntar() {
   const q = $("p-texto").value.trim();
   if (!q) return;
   const resp = $("p-resposta"), fontes = $("p-fontes");
   $("p-enviar").disabled = true;
   resp.innerHTML = ""; fontes.innerHTML = "";
+  $("p-numeros").hidden = true;
   $("p-saida").hidden = false;
   try {
+    // Resultados imediatos: contagem exata quando a pergunta cita um produto (ou há produto no filtro).
+    const citados = produtosNaPergunta(q);
+    const produto = citados[0] || filtro.produto;
+    if (produto) await quadroProduto(produto, citados.filter((p) => p !== produto)).catch(console.error);
     estado("Procurando artigos...");
     const linhas = await linhasFiltradas();
     if (!linhas.length) { resp.textContent = "Nenhum artigo passa nos filtros atuais."; return; }
     const notas = await buscar(q, linhas);
-    const artigos = (await window.atlasArtigos(notas.slice(0, N_FONTES).map((x) => x[0])));
+    if (!produto) await quadroProximos(notas.slice(0, N_PROXIMOS).map((x) => x[0])).catch(console.error);
+    const artigos = await artigosPorLinha(notas.slice(0, N_FONTES).map((x) => x[0]));
     await textos(artigos);
     fontes.innerHTML = fontesHtml(artigos);
 
     if (!navigator.gpu) {
       resp.textContent = "Seu navegador não tem WebGPU, então a resposta escrita não está disponível. Estes são os artigos mais próximos da pergunta.";
+      estado("Pronto.", true);
       return;
     }
     const eng = await carregarMotor();
@@ -184,3 +192,20 @@ async function perguntar(linhasFiltradas) {
     $("p-enviar").disabled = false;
   }
 }
+
+async function contarRecorte() {
+  const [{ n }] = await linhas(`select count(*)::int n from a ${onde()}`);
+  $("p-recorte").textContent = `${n.toLocaleString("pt-BR")} artigos no recorte`;
+}
+
+async function iniciarPagina() {
+  relevo();
+  document.querySelectorAll(".sugestoes button").forEach((b) => (b.onclick = () => { $("p-texto").value = b.textContent; $("p-texto").focus(); }));
+  await abrirBase();
+  await prepararNumeros();
+  montarFiltros(contarRecorte);
+  await contarRecorte();
+  await iniciarPergunte();
+}
+
+iniciarPagina().catch((e) => { console.error(e); estado("Não foi possível preparar a busca. Recarregue a página."); });

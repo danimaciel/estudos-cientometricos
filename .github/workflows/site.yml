@@ -7,6 +7,7 @@ on:
       - "site/**"
       - "estudos/2026-observatorio-agro/dados/site/**"
       - "comum/produtos/produto_categoria.csv"
+      - "comum/produtos/produtos.csv"
       - ".github/workflows/site.yml"
   workflow_dispatch:
 
@@ -32,7 +33,8 @@ jobs:
           mkdir -p _site/dados/brasil
           cp site/*.html site/*.js site/*.css site/*.txt _site/
           cp estudos/2026-observatorio-agro/dados/site/brasil/artigos.parquet _site/dados/brasil/
-          cp comum/produtos/produto_categoria.csv _site/dados/brasil/
+          cp estudos/2026-observatorio-agro/dados/site/brasil/artigo_instituicao.parquet _site/dados/brasil/
+          cp comum/produtos/produto_categoria.csv comum/produtos/produtos.csv _site/dados/brasil/
           touch _site/.nojekyll
       - name: Vetores do Pergunte ao Atlas (Release pergunte-vetores)
         env:

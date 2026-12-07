@@ -59,7 +59,7 @@ h2 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 20px; m
 
 .filtros { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin-bottom: 16px; }
 .filtros label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); gap: 4px; }
-select, input[type="search"], button {
+select, input[type="search"], input[type="text"], button {
   font: inherit; color: var(--text-primary); background: var(--surface-1);
   border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px;
 }
@@ -120,6 +120,7 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
 .p-config label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); gap: 4px; }
 .p-estado { font-size: 13px; color: var(--text-secondary); }
 .p-estado.pronto { color: var(--green-700); }
+.hero-estado.pronto { color: #d9f0b8; }
 #p-enviar { background: var(--green-700); color: #fff; border-color: var(--green-700); }
 #p-enviar:disabled { opacity: .5; cursor: default; }
 .p-resposta { margin: 16px 0; padding: 14px 16px; background: #e9f1e3; border-radius: 12px; line-height: 1.6; min-height: 24px; }
@@ -129,3 +130,62 @@ h3 { font-size: 14px; margin: 12px 0 6px; color: var(--text-secondary); }
 .p-fontes li { display: grid; grid-template-columns: 26px 1fr; column-gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--grid); }
 .p-fontes .n { grid-row: span 2; font-weight: 600; color: var(--green-700); }
 .p-fontes .meta { font-size: 12px; color: var(--text-secondary); }
+
+.abas { display: flex; gap: 6px; background: #00000033; border: 1px solid #ffffff33; border-radius: 999px; padding: 4px; }
+.abas a { color: var(--hero-ink); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 18px; border-radius: 999px; }
+.abas a span { display: inline-block; width: 1.1em; text-align: center; opacity: .8; }
+.abas a:hover { background: #ffffff1f; }
+.abas a[aria-current="page"] { background: var(--leaf); color: var(--green-900); font-weight: 600; }
+.botao-perguntar { margin-left: auto; align-self: flex-end; background: var(--green-700); color: #fff; text-decoration: none;
+  border-radius: 8px; padding: 8px 14px; font-size: 14px; }
+.botao-perguntar:hover { background: var(--green-900); }
+.filtros .status { margin-left: 0; }
+.conversa { max-width: 900px; }
+.p-filtros { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--grid); }
+.p-filtros select { min-width: 130px; }
+.sugestoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sugestoes button { font-size: 13px; background: #e9f1e3; border-color: #d3e4c4; color: var(--green-900); border-radius: 999px; padding: 6px 12px; }
+.sugestoes button:hover { background: #dcebc9; }
+
+.hero-config { margin: 18px 0 14px; max-width: 720px; background: #ffffff12; border: 1px solid #ffffff2e; border-radius: 14px; padding: 14px 16px; }
+.hero-config label { display: block; font-size: 13px; font-weight: 600; color: var(--leaf); margin-bottom: 6px; }
+.hero-config select { width: 100%; max-width: 560px; }
+.hero-config ul { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: #f3f1e6d9; }
+.hero-estado { margin: 10px 0 0; font-size: 13px; color: var(--leaf); }
+.hero-aviso { margin: 8px 0 0; font-size: 13px; color: #f6d48c; }
+
+/* Quadro "Em números" da página de perguntas */
+.p-numeros { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin: 4px 0 20px; background: var(--surface-1); }
+.p-numeros h3 { font-family: Fraunces, Georgia, serif; font-size: 22px; margin: 0; }
+.num-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.num-cab > div { flex: 1 1 380px; }
+.num-total { margin: 4px 0 0; font-size: 16px; color: var(--text-secondary); }
+.num-total b { font-family: Fraunces, Georgia, serif; font-size: 40px; font-weight: 650; color: var(--green-700); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.tambem { font-size: 13px; color: var(--text-secondary); margin: 10px 0 0; }
+.tambem button { padding: 3px 10px; border-radius: 999px; font-size: 13px; }
+.num-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
+.num-tiles > div { display: flex; flex-direction: column; padding: 10px 12px; background: var(--bg); border-radius: 10px; }
+.num-tiles .tile-num { font-size: 26px; }
+.num-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 860px) { .num-grade { grid-template-columns: 1fr; } }
+.num-grade figure, .mais-citados { margin: 0; }
+.num-grade figcaption, .mais-citados figcaption { font-size: 14px; font-family: Inter, sans-serif; font-weight: 600; margin-bottom: 6px; }
+.linha-tempo { width: 100%; height: auto; overflow: visible; }
+.linha-tempo path { fill: none; stroke: var(--green-700); stroke-width: 2; stroke-linejoin: round; }
+.linha-tempo .base { stroke: var(--grid); stroke-width: 1; }
+.linha-tempo circle { fill: var(--green-700); stroke: var(--surface-1); stroke-width: 2; opacity: 0; }
+.linha-tempo .ponto:hover circle { opacity: 1; }
+.linha-tempo text { font-size: 10px; fill: var(--text-secondary); }
+.linha-tempo .rot-pico { fill: var(--text-primary); font-weight: 600; }
+.mapa-top { display: flex; gap: 12px; align-items: flex-start; }
+.mapinha { display: grid; grid-template-columns: repeat(7, 20px); grid-auto-rows: 20px; gap: 2px; flex: none; }
+.uf-mini { border-radius: 3px; font-size: 7px; font-weight: 600; display: flex; align-items: center; justify-content: center; cursor: default; }
+.uf-mini:hover { outline: 2px solid var(--text-primary); }
+ol.top { list-style: none; padding: 0; margin: 0; font-size: 13px; flex: 1; min-width: 0; }
+ol.top li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--grid); }
+ol.top li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ol.top li b { font-variant-numeric: tabular-nums; font-weight: 600; }
+.mais-citados { margin-top: 16px; }
+.mais-citados ol { margin: 0; padding-left: 20px; font-size: 13px; }
+.mais-citados li { margin-bottom: 4px; }
+.mais-citados .meta { color: var(--text-secondary); }

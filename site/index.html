@@ -13,7 +13,7 @@
 <header class="hero">
   <svg class="relevo" id="relevo" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <div class="hero-wrap">
-    <div class="marca"><span class="selo">Atlas</span><span class="etiqueta">Protótipo · dados abertos</span></div>
+    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="./" aria-current="page"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="pergunte.html" data-leva-filtros="pergunte.html"><span aria-hidden="true">?</span> Pergunte ao Atlas</a></nav><span class="etiqueta">Protótipo · dados abertos</span></div>
     <h1>Atlas da <em>Ciência Agrícola</em>.</h1>
     <p class="sub">O que a pesquisa agrícola com autoria brasileira estudou entre 2014 e 2025: sobre quais produtos, de onde e para onde.</p>
     <p class="fonte">Dados: <a href="https://openalex.org">OpenAlex</a> (CC0), artigos e revisões do campo Agricultural and Biological Sciences com ao menos uma afiliação no Brasil.</p>
@@ -33,6 +33,7 @@
   <label>Até
     <select id="f-ano-fim"></select>
   </label>
+  <a class="botao-perguntar" href="pergunte.html" data-leva-filtros="pergunte.html">Perguntar sobre este recorte →</a>
   <span id="status" class="status">Carregando a base...</span>
 </section>
 
@@ -68,36 +69,6 @@
     <div id="mapa-legenda" class="legenda"></div>
   </div>
   <p class="nota" id="nota-mapa">Contagem inteira: um artigo conta em cada UF das suas instituições.</p>
-</section>
-
-<section class="cartao" id="pergunte">
-  <h2>Pergunte ao Atlas</h2>
-  <p class="nota" id="p-indisponivel" hidden>A busca por perguntas ainda está sendo preparada.</p>
-  <div class="p-corpo">
-    <p class="p-intro">Faça uma pergunta sobre o que a pesquisa estudou. Eu procuro os artigos mais próximos, respeitando os filtros do painel, e um modelo de linguagem que roda no seu navegador escreve a resposta citando os artigos.</p>
-    <div class="p-config">
-      <label>Modelo para escrever a resposta
-        <select id="p-modelo">
-          <option value="gemma-2-2b-it">Recomendado · Gemma 2 2B (cerca de 1,5 GB)</option>
-          <option value="gemma3-1b-it">Leve, para celular · Gemma 3 1B (cerca de 700 MB)</option>
-          <option value="Qwen2.5-3B-Instruct">Mais cauteloso · Qwen 2.5 3B (cerca de 2 GB)</option>
-          <option value="Qwen2.5-7B-Instruct">Mais completo · Qwen 2.5 7B (cerca de 4,5 GB; precisa de placa de vídeo boa)</option>
-        </select>
-      </label>
-      <span id="p-estado" class="p-estado">Carregando...</span>
-    </div>
-    <p class="nota" id="p-aviso-gpu" hidden>Este navegador não tem WebGPU: mostro os artigos mais próximos, sem a resposta escrita. Use Chrome ou Edge atualizados para ter a resposta.</p>
-    <form id="p-form" class="busca">
-      <input id="p-texto" type="text" placeholder="Ex.: o que se pesquisou sobre ferrugem do café no Cerrado?" aria-label="Sua pergunta">
-      <button id="p-enviar" type="submit" disabled>Perguntar</button>
-    </form>
-    <div id="p-saida" hidden>
-      <div id="p-resposta" class="p-resposta" aria-live="polite"></div>
-      <h3>Artigos usados</h3>
-      <ol id="p-fontes" class="p-fontes"></ol>
-      <p class="nota">Resposta escrita por um modelo de linguagem a partir dos títulos e resumos acima. Pode conter erros: confira sempre nos artigos.</p>
-    </div>
-  </div>
 </section>
 
 <section class="cartao">
