@@ -120,6 +120,7 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
 .p-config label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); gap: 4px; }
 .p-estado { font-size: 13px; color: var(--text-secondary); }
 .p-estado.pronto { color: var(--green-700); }
+.hero-estado.pronto { color: #d9f0b8; }
 #p-enviar { background: var(--green-700); color: #fff; border-color: var(--green-700); }
 #p-enviar:disabled { opacity: .5; cursor: default; }
 .p-resposta { margin: 16px 0; padding: 14px 16px; background: #e9f1e3; border-radius: 12px; line-height: 1.6; min-height: 24px; }
@@ -130,8 +131,9 @@ h3 { font-size: 14px; margin: 12px 0 6px; color: var(--text-secondary); }
 .p-fontes .n { grid-row: span 2; font-weight: 600; color: var(--green-700); }
 .p-fontes .meta { font-size: 12px; color: var(--text-secondary); }
 
-.abas { display: flex; gap: 4px; background: #ffffff14; border: 1px solid #ffffff26; border-radius: 999px; padding: 3px; }
-.abas a { color: var(--hero-ink); text-decoration: none; font-size: 14px; padding: 5px 14px; border-radius: 999px; }
+.abas { display: flex; gap: 6px; background: #00000033; border: 1px solid #ffffff33; border-radius: 999px; padding: 4px; }
+.abas a { color: var(--hero-ink); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 18px; border-radius: 999px; }
+.abas a span { display: inline-block; width: 1.1em; text-align: center; opacity: .8; }
 .abas a:hover { background: #ffffff1f; }
 .abas a[aria-current="page"] { background: var(--leaf); color: var(--green-900); font-weight: 600; }
 .botao-perguntar { margin-left: auto; align-self: flex-end; background: var(--green-700); color: #fff; text-decoration: none;
@@ -144,3 +146,10 @@ h3 { font-size: 14px; margin: 12px 0 6px; color: var(--text-secondary); }
 .sugestoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .sugestoes button { font-size: 13px; background: #e9f1e3; border-color: #d3e4c4; color: var(--green-900); border-radius: 999px; padding: 6px 12px; }
 .sugestoes button:hover { background: #dcebc9; }
+
+.hero-config { margin: 18px 0 14px; max-width: 720px; background: #ffffff12; border: 1px solid #ffffff2e; border-radius: 14px; padding: 14px 16px; }
+.hero-config label { display: block; font-size: 13px; font-weight: 600; color: var(--leaf); margin-bottom: 6px; }
+.hero-config select { width: 100%; max-width: 560px; }
+.hero-config ul { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: #f3f1e6d9; }
+.hero-estado { margin: 10px 0 0; font-size: 13px; color: var(--leaf); }
+.hero-aviso { margin: 8px 0 0; font-size: 13px; color: #f6d48c; }

@@ -13,9 +13,24 @@
 <header class="hero">
   <svg class="relevo" id="relevo" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <div class="hero-wrap">
-    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="./" data-leva-filtros="./">Indicadores</a><a href="pergunte.html" aria-current="page">Pergunte</a></nav><span class="etiqueta">Protótipo · dados abertos</span></div>
+    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="./" data-leva-filtros="./"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="pergunte.html" aria-current="page"><span aria-hidden="true">?</span> Pergunte ao Atlas</a></nav><span class="etiqueta">Protótipo · dados abertos</span></div>
     <h1>Pergunte ao <em>Atlas</em>.</h1>
     <p class="sub">Faça uma pergunta sobre o que a pesquisa agrícola com autoria brasileira estudou entre 2014 e 2025. Eu procuro os artigos mais próximos no recorte escolhido, e um modelo de linguagem que roda no seu navegador escreve a resposta citando os artigos.</p>
+    <div class="hero-config">
+      <label for="p-modelo">Modelo de linguagem que escreve a resposta</label>
+      <select id="p-modelo">
+        <option value="gemma-2-2b-it">Recomendado · Gemma 2 2B (cerca de 1,5 GB)</option>
+        <option value="gemma3-1b-it">Leve, para celular · Gemma 3 1B (cerca de 700 MB)</option>
+        <option value="Qwen2.5-3B-Instruct">Mais cauteloso · Qwen 2.5 3B (cerca de 2 GB)</option>
+        <option value="Qwen2.5-7B-Instruct">Mais completo · Qwen 2.5 7B (cerca de 4,5 GB; precisa de placa de vídeo boa)</option>
+      </select>
+      <ul>
+        <li>O modelo roda no seu próprio navegador: é baixado na primeira pergunta e fica guardado para as próximas.</li>
+        <li>Ele escreve a resposta só com os artigos encontrados e cita cada um, como [1].</li>
+      </ul>
+      <p class="hero-estado" id="p-estado">Preparando a busca...</p>
+      <p class="hero-aviso" id="p-aviso-gpu" hidden>Este navegador não tem WebGPU: mostro os artigos mais próximos, sem a resposta escrita. Use Chrome ou Edge atualizados para ter a resposta.</p>
+    </div>
     <p class="fonte">Busca em 205 mil artigos e revisões da <a href="https://openalex.org">OpenAlex</a> (CC0). Nada do que você escreve sai do seu computador, exceto a consulta dos resumos dos artigos escolhidos na OpenAlex.</p>
   </div>
 </header>
@@ -30,18 +45,6 @@
       <label>Até <select id="f-ano-fim"></select></label>
       <span id="p-recorte" class="status">Carregando a base...</span>
     </section>
-    <div class="p-config">
-      <label>Modelo para escrever a resposta
-        <select id="p-modelo">
-          <option value="gemma-2-2b-it">Recomendado · Gemma 2 2B (cerca de 1,5 GB)</option>
-          <option value="gemma3-1b-it">Leve, para celular · Gemma 3 1B (cerca de 700 MB)</option>
-          <option value="Qwen2.5-3B-Instruct">Mais cauteloso · Qwen 2.5 3B (cerca de 2 GB)</option>
-          <option value="Qwen2.5-7B-Instruct">Mais completo · Qwen 2.5 7B (cerca de 4,5 GB; precisa de placa de vídeo boa)</option>
-        </select>
-      </label>
-      <span id="p-estado" class="p-estado">Carregando...</span>
-    </div>
-    <p class="nota" id="p-aviso-gpu" hidden>Este navegador não tem WebGPU: mostro os artigos mais próximos, sem a resposta escrita. Use Chrome ou Edge atualizados para ter a resposta.</p>
     <form id="p-form" class="busca">
       <input id="p-texto" type="text" placeholder="Ex.: o que se pesquisou sobre ferrugem do café no Cerrado?" aria-label="Sua pergunta">
       <button id="p-enviar" type="submit" disabled>Perguntar</button>
