@@ -1,20 +1,7 @@
-import * as duckdb from "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm";
-import { iniciarPergunte } from "./pergunte.js";
+import { $, nome, esc, html, linhas, abrirBase, montarFiltros, onde, filtro as estado, relevo } from "./base.js";
 
-const NOMES = {
-  "soja": "Soja", "milho": "Milho", "cana-de-acucar": "Cana-de-açúcar", "algodao": "Algodão", "arroz": "Arroz",
-  "feijao": "Feijão", "mandioca": "Mandioca", "trigo": "Trigo", "fumo": "Fumo", "sorgo": "Sorgo", "aveia": "Aveia",
-  "cevada": "Cevada", "amendoim": "Amendoim", "girassol": "Girassol", "tomate": "Tomate", "batata": "Batata-inglesa",
-  "batata-doce": "Batata-doce", "cebola": "Cebola", "alho": "Alho", "melancia": "Melancia", "melao": "Melão",
-  "abacaxi": "Abacaxi", "cafe": "Café", "citros": "Citros", "banana": "Banana", "uva": "Uva", "cacau": "Cacau",
-  "maca": "Maçã", "mamao": "Mamão", "manga": "Manga", "maracuja": "Maracujá", "coco": "Coco",
-  "pimenta-do-reino": "Pimenta-do-reino", "borracha": "Borracha", "dende": "Dendê", "erva-mate": "Erva-mate",
-  "guarana": "Guaraná", "caju": "Caju", "acai": "Açaí", "bovinos": "Bovinos", "leite": "Leite", "suinos": "Suínos",
-  "frango": "Frango", "ovos": "Ovos", "ovinos": "Ovinos", "caprinos": "Caprinos", "mel": "Mel",
-  "aquicultura": "Aquicultura", "eucalipto": "Eucalipto", "pinus": "Pinus", "castanha-do-para": "Castanha-do-pará",
-  "babacu": "Babaçu",
-};
-const nome = (p) => NOMES[p] || p;
+relevo();
+
 
 // Grade de UFs: [coluna, linha]
 const GRADE = {
@@ -27,47 +14,18 @@ const GRADE = {
   PR: [3, 6], SC: [3, 7], RS: [3, 8],
 };
 
-const $ = (id) => document.getElementById(id);
 const fmt = new Intl.NumberFormat("pt-BR");
 const pct = (x) => (x * 100).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "%";
 const css = (v) => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(v).trim();
-const esc = (s) => String(s).replace(/'/g, "''");
-const html = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-const estado = { categoria: "", produto: "", anoIni: 2014, anoFim: 2025, papel: "origem" };
-let conn, catProdutos = {};
+let papel = "origem";
 const graficos = {};
 
 async function iniciar() {
-  const bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles());
-  const workerUrl = URL.createObjectURL(new Blob([`importScripts("${bundle.mainWorker}");`], { type: "text/javascript" }));
-  const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), new Worker(workerUrl));
-  await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
-  URL.revokeObjectURL(workerUrl);
-  conn = await db.connect();
-  const base = new URL("dados/brasil/", location.href).href;
-  await conn.query(`create view artigos as select * from read_parquet('${base}artigos.parquet')`);
-  await conn.query(`create table pc as select * from read_csv('${base}produto_categoria.csv')`);
-  await conn.query(`create table a as select linha, id, doi, ano, titulo, fonte, is_oa, internacional, citacoes,
-                    produtos, categorias, uf_origem, uf_aplicacao from artigos`);
-
-  for (const r of await linhas("select categoria, produto from pc order by categoria, produto")) {
-    (catProdutos[r.categoria] ||= []).push(r.produto);
-  }
-  const selCat = $("f-categoria");
-  for (const c of Object.keys(catProdutos).sort((x, y) => x.localeCompare(y, "pt"))) selCat.add(new Option(c, c));
-  preencherProdutos();
-  for (const id of ["f-ano-ini", "f-ano-fim"]) {
-    for (let y = 2014; y <= 2025; y++) $(id).add(new Option(y, y));
-  }
-  $("f-ano-ini").value = 2014; $("f-ano-fim").value = 2025;
-
-  selCat.onchange = () => { estado.categoria = selCat.value; estado.produto = ""; preencherProdutos(); atualizar(); };
-  $("f-produto").onchange = (e) => { estado.produto = e.target.value; atualizar(); };
-  $("f-ano-ini").onchange = (e) => { estado.anoIni = +e.target.value; atualizar(); };
-  $("f-ano-fim").onchange = (e) => { estado.anoFim = +e.target.value; atualizar(); };
+  await abrirBase();
+  montarFiltros(atualizar);
   document.querySelectorAll(".alternar button").forEach((b) => b.onclick = () => {
-    estado.papel = b.dataset.papel;
+    papel = b.dataset.papel;
     document.querySelectorAll(".alternar button").forEach((x) => {
       x.classList.toggle("ativo", x === b); x.setAttribute("aria-pressed", x === b);
     });
@@ -80,40 +38,9 @@ async function iniciar() {
   addEventListener("resize", () => Object.values(graficos).forEach((g) => g.resize()));
   $("status").textContent = "";
   await atualizar();
-  window.atlasArtigos = async (ls) => {
-    if (!ls.length) return [];
-    const rs = await linhas(`select linha::int linha, id, doi, ano::int ano, titulo, fonte, uf_origem from a where linha in (${ls.map(Number).join(",")})`);
-    const porLinha = Object.fromEntries(rs.map((r) => [r.linha, { ...r, uf_origem: r.uf_origem?.toArray?.() ?? r.uf_origem }]));
-    return ls.map((l) => porLinha[l]).filter(Boolean);
-  };
-  iniciarPergunte(async () => {
-    const t = await conn.query(`select linha::int linha from a ${onde()}`);
-    return Int32Array.from(t.getChildAt(0).toArray());
-  }).catch((e) => { console.error(e); document.getElementById("p-estado").textContent = "Não foi possível preparar a busca. Recarregue a página."; });
-}
-
-function preencherProdutos() {
-  const sel = $("f-produto");
-  sel.length = 1;
-  const lista = estado.categoria ? catProdutos[estado.categoria] : Object.values(catProdutos).flat();
-  for (const p of [...lista].sort((x, y) => nome(x).localeCompare(nome(y), "pt"))) sel.add(new Option(nome(p), p));
-  sel.value = estado.produto;
-}
-
-async function linhas(sql) {
-  const t = await conn.query(sql);
-  return t.toArray().map((r) => r.toJSON());
-}
-
-function onde() {
-  const w = [`ano between ${estado.anoIni} and ${estado.anoFim}`];
-  if (estado.produto) w.push(`list_contains(produtos, '${esc(estado.produto)}')`);
-  else if (estado.categoria) w.push(`list_contains(categorias, '${esc(estado.categoria)}')`);
-  return "where " + w.join(" and ");
 }
 
 async function atualizar() {
-  if (estado.anoIni > estado.anoFim) [estado.anoIni, estado.anoFim] = [estado.anoFim, estado.anoIni];
   $("status").textContent = "Atualizando...";
   const w = onde();
   const [k] = await linhas(`select count(*)::int n, avg(is_oa::int) oa, avg(internacional::int) inter,
@@ -190,7 +117,7 @@ function desenharRanking(dados) {
 }
 
 async function desenharMapa() {
-  const col = estado.papel === "origem" ? "uf_origem" : "uf_aplicacao";
+  const col = papel === "origem" ? "uf_origem" : "uf_aplicacao";
   const dados = await linhas(`select uf, count(*)::int n from (select unnest(${col}) uf from a ${onde()}) group by uf`);
   const [{ total }] = await linhas(`select count(*)::int total from a ${onde()} and ${col} is not null`);
   const porUf = Object.fromEntries(dados.map((d) => [d.uf, d.n]));
@@ -219,7 +146,7 @@ async function desenharMapa() {
     <div class="barra">${passos.map((p) => `<span style="background:${p}"></span>`).join("")}</div>
     <div class="extremos"><span>poucos</span><span>${fmt.format(max)}</span></div>
     <div class="top-ufs">${fmt.format(total)} artigos com UF identificada<ol>${top.map((t) => `<li>${t.uf}: ${fmt.format(t.n)}</li>`).join("")}</ol></div>`;
-  $("nota-mapa").textContent = estado.papel === "origem"
+  $("nota-mapa").textContent = papel === "origem"
     ? "Origem: UF das instituições dos autores. Contagem inteira: um artigo conta em cada UF das suas instituições."
     : "Aplicação: UF, município ou \"Cidade, UF\" citados no título ou no resumo. Só cerca de um quarto dos artigos cita o lugar.";
 }
@@ -249,22 +176,5 @@ async function buscar() {
   }).join("");
   tab.hidden = res.length === 0;
 }
-
-function relevo() {
-  const svg = $("relevo");
-  if (!svg) return;
-  let linhasSvg = "";
-  for (let k = 0; k < 14; k++) {
-    const base = 30 + k * 28, amp = 10 + (k % 4) * 6, fase = k * 0.7;
-    let d = `M -20 ${base}`;
-    for (let x = 0; x <= 1200; x += 50) {
-      const y = base + amp * Math.sin(x / 170 + fase) + (amp / 2) * Math.sin(x / 63 + fase * 2);
-      d += ` S ${x - 25} ${y.toFixed(1)} ${x} ${y.toFixed(1)}`;
-    }
-    linhasSvg += `<path d="${d}" fill="none" stroke="#cfe8b0" stroke-width="1.4"/>`;
-  }
-  svg.innerHTML = linhasSvg;
-}
-relevo();
 
 iniciar().catch((e) => { $("status").textContent = "Erro ao carregar a base: " + e.message; console.error(e); });

@@ -59,7 +59,7 @@ h2 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 20px; m
 
 .filtros { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin-bottom: 16px; }
 .filtros label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); gap: 4px; }
-select, input[type="search"], button {
+select, input[type="search"], input[type="text"], button {
   font: inherit; color: var(--text-primary); background: var(--surface-1);
   border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px;
 }
@@ -129,3 +129,18 @@ h3 { font-size: 14px; margin: 12px 0 6px; color: var(--text-secondary); }
 .p-fontes li { display: grid; grid-template-columns: 26px 1fr; column-gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--grid); }
 .p-fontes .n { grid-row: span 2; font-weight: 600; color: var(--green-700); }
 .p-fontes .meta { font-size: 12px; color: var(--text-secondary); }
+
+.abas { display: flex; gap: 4px; background: #ffffff14; border: 1px solid #ffffff26; border-radius: 999px; padding: 3px; }
+.abas a { color: var(--hero-ink); text-decoration: none; font-size: 14px; padding: 5px 14px; border-radius: 999px; }
+.abas a:hover { background: #ffffff1f; }
+.abas a[aria-current="page"] { background: var(--leaf); color: var(--green-900); font-weight: 600; }
+.botao-perguntar { margin-left: auto; align-self: flex-end; background: var(--green-700); color: #fff; text-decoration: none;
+  border-radius: 8px; padding: 8px 14px; font-size: 14px; }
+.botao-perguntar:hover { background: var(--green-900); }
+.filtros .status { margin-left: 0; }
+.conversa { max-width: 900px; }
+.p-filtros { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--grid); }
+.p-filtros select { min-width: 130px; }
+.sugestoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sugestoes button { font-size: 13px; background: #e9f1e3; border-color: #d3e4c4; color: var(--green-900); border-radius: 999px; padding: 6px 12px; }
+.sugestoes button:hover { background: #dcebc9; }

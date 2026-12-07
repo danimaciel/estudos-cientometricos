@@ -30,3 +30,5 @@
   resumos dos 6 artigos escolhidos vêm da API da OpenAlex na hora; a resposta é escrita no navegador pela WebLLM
   (Gemma 2 2B, Gemma 3 1B, Qwen 2.5 3B ou 7B) citando os artigos. Os vetores ficam na Release `pergunte-vetores`
   (`pergunte.tar.gz`), baixada pelo workflow do site. `artigos.parquet` ganhou a coluna `linha` (posição do vetor).
+- Site separado em duas páginas (pedido da Daniela): Indicadores (`index.html`) e Pergunte (`pergunte.html`), com abas
+  no cabeçalho e os filtros levados pelo endereço; o painel deixou de baixar os vetores e o modelo de busca.
