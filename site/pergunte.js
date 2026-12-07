@@ -3,10 +3,11 @@
 // para a busca. Os vetores dos artigos foram calculados antes (scripts/02_vetores_pergunte.py); os resumos dos
 // artigos escolhidos vêm da própria OpenAlex na hora da pergunta.
 
-import { $, html, abrirBase, montarFiltros, linhas, onde, artigosPorLinha, linhasFiltradas, relevo } from "./base.js";
+import { $, html, abrirBase, montarFiltros, linhas, onde, filtro, artigosPorLinha, linhasFiltradas, relevo } from "./base.js";
+import { prepararNumeros, produtosNaPergunta, quadroProduto, quadroProximos } from "./numeros.js";
 
 const MODELOS_MLC = { f16: "-q4f16_1-MLC", f32: "-q4f32_1-MLC" };
-const N_FONTES = 6, CANDIDATOS = 300;
+const N_FONTES = 6, CANDIDATOS = 300, N_PROXIMOS = 50;
 const API = "https://api.openalex.org/works";
 
 const POP = new Uint8Array(256).map((_, i) => { let c = 0, x = i; while (x) { c += x & 1; x >>= 1; } return c; });
@@ -148,12 +149,18 @@ async function perguntar() {
   const resp = $("p-resposta"), fontes = $("p-fontes");
   $("p-enviar").disabled = true;
   resp.innerHTML = ""; fontes.innerHTML = "";
+  $("p-numeros").hidden = true;
   $("p-saida").hidden = false;
   try {
+    // Resultados imediatos: contagem exata quando a pergunta cita um produto (ou há produto no filtro).
+    const citados = produtosNaPergunta(q);
+    const produto = citados[0] || filtro.produto;
+    if (produto) await quadroProduto(produto, citados.filter((p) => p !== produto)).catch(console.error);
     estado("Procurando artigos...");
     const linhas = await linhasFiltradas();
     if (!linhas.length) { resp.textContent = "Nenhum artigo passa nos filtros atuais."; return; }
     const notas = await buscar(q, linhas);
+    if (!produto) await quadroProximos(notas.slice(0, N_PROXIMOS).map((x) => x[0])).catch(console.error);
     const artigos = await artigosPorLinha(notas.slice(0, N_FONTES).map((x) => x[0]));
     await textos(artigos);
     fontes.innerHTML = fontesHtml(artigos);
@@ -195,6 +202,7 @@ async function iniciarPagina() {
   relevo();
   document.querySelectorAll(".sugestoes button").forEach((b) => (b.onclick = () => { $("p-texto").value = b.textContent; $("p-texto").focus(); }));
   await abrirBase();
+  await prepararNumeros();
   montarFiltros(contarRecorte);
   await contarRecorte();
   await iniciarPergunte();

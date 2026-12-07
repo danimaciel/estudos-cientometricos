@@ -56,6 +56,8 @@
       <button type="button">Que pesquisas tratam de bem-estar de bovinos leiteiros?</button>
     </div>
     <div id="p-saida" hidden>
+      <section id="p-numeros" class="p-numeros" aria-label="Em números" hidden></section>
+      <h3>Resposta</h3>
       <div id="p-resposta" class="p-resposta" aria-live="polite"></div>
       <h3>Artigos usados</h3>
       <ol id="p-fontes" class="p-fontes"></ol>
@@ -65,7 +67,7 @@
 </section>
 
 <footer>
-  <p>Como funciona: a pergunta vira um vetor (modelo multilingual-e5-base) e é comparada com os vetores dos títulos e resumos; os 6 artigos mais próximos vão para o modelo de linguagem (Gemma ou Qwen, via WebLLM), que escreve a resposta só com eles. O modelo é baixado uma vez e fica guardado no navegador. Resposta automática: confira sempre nos artigos.</p>
+  <p>Como funciona: se a pergunta cita um produto do dicionário (como café ou soja), os números aparecem na hora, contados na base com o mesmo critério da página de indicadores. Depois a pergunta vira um vetor (modelo multilingual-e5-base) e é comparada com os vetores dos títulos e resumos; os 6 artigos mais próximos vão para o modelo de linguagem (Gemma ou Qwen, via WebLLM), que escreve a resposta só com eles. O modelo é baixado uma vez e fica guardado no navegador. Resposta automática: confira sempre nos artigos.</p>
 </footer>
 </div>
 <script type="module" src="pergunte.js"></script>

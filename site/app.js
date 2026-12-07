@@ -1,18 +1,8 @@
-import { $, nome, esc, html, linhas, abrirBase, montarFiltros, onde, filtro as estado, relevo } from "./base.js";
+import { $, nome, esc, html, linhas, abrirBase, montarFiltros, onde, filtro as estado, relevo, GRADE } from "./base.js";
 
 relevo();
 
 
-// Grade de UFs: [coluna, linha]
-const GRADE = {
-  RR: [2, 0], AP: [4, 0],
-  AM: [1, 1], PA: [3, 1], MA: [4, 1], CE: [5, 1], RN: [6, 1],
-  AC: [0, 2], RO: [1, 2], TO: [3, 2], PI: [4, 2], PE: [5, 2], PB: [6, 2],
-  MT: [2, 3], GO: [3, 3], BA: [4, 3], SE: [5, 3], AL: [6, 3],
-  MS: [2, 4], DF: [3, 4], MG: [4, 4], ES: [5, 4],
-  SP: [3, 5], RJ: [4, 5],
-  PR: [3, 6], SC: [3, 7], RS: [3, 8],
-};
 
 const fmt = new Intl.NumberFormat("pt-BR");
 const pct = (x) => (x * 100).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "%";
