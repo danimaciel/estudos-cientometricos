@@ -35,7 +35,7 @@ async function iniciarPergunte() {
   const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
   env.allowLocalModels = false;
   extrator = await pipeline("feature-extraction", "Xenova/multilingual-e5-base", { dtype: "q8" });
-  estado(`Pronto. A busca cobre ${info.n.toLocaleString("pt-BR")} artigos e respeita os filtros do painel.`, true);
+  estado(`Pronto. A busca cobre ${info.n.toLocaleString("pt-BR")} artigos e respeita o recorte escolhido.`, true);
   $("p-enviar").disabled = false;
   $("p-form").onsubmit = (e) => { e.preventDefault(); perguntar(); };
   if (!navigator.gpu) {
