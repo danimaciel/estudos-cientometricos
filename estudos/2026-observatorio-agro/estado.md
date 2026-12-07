@@ -23,3 +23,10 @@
 - Protótipo do site (`site/`): filtros de categoria, produto e período; números-resumo; artigos por ano; ranking por
   categoria, produto ou periódico; mapa em grade das UFs (origem e aplicação); busca por palavra no título. Consultas
   no navegador com DuckDB-WASM sobre o Parquet. Publicação pelo workflow `.github/workflows/site.yml`.
+- Visual na linha do iAgro Conversa (cabeçalho verde, Fraunces e Inter, paleta verde).
+- "Pergunte ao Atlas" (`site/pergunte.js`), mesmo motor do iAgro Conversa: busca semântica com multilingual-e5-base
+  (vetores dos artigos calculados no PC por `scripts/02_vetores_pergunte.py`; a pergunta é codificada no navegador
+  pelo transformers.js), triagem por bits e reordenação pelos vetores int8, respeitando os filtros do painel; os
+  resumos dos 6 artigos escolhidos vêm da API da OpenAlex na hora; a resposta é escrita no navegador pela WebLLM
+  (Gemma 2 2B, Gemma 3 1B, Qwen 2.5 3B ou 7B) citando os artigos. Os vetores ficam na Release `pergunte-vetores`
+  (`pergunte.tar.gz`), baixada pelo workflow do site. `artigos.parquet` ganhou a coluna `linha` (posição do vetor).

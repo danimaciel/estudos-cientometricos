@@ -113,3 +113,19 @@ th { color: var(--text-secondary); font-weight: 600; }
 .tooltip { position: fixed; pointer-events: none; z-index: 10; background: #fff; color: #17251d;
   border: 1px solid #d0d0d0; border-radius: 8px; padding: 6px 10px; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
+
+#pergunte { border-top: 4px solid var(--green-700); }
+.p-intro { margin: 0 0 12px; max-width: 760px; }
+.p-config { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; margin-bottom: 12px; }
+.p-config label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); gap: 4px; }
+.p-estado { font-size: 13px; color: var(--text-secondary); }
+.p-estado.pronto { color: var(--green-700); }
+#p-enviar { background: var(--green-700); color: #fff; border-color: var(--green-700); }
+#p-enviar:disabled { opacity: .5; cursor: default; }
+.p-resposta { margin: 16px 0; padding: 14px 16px; background: #e9f1e3; border-radius: 12px; line-height: 1.6; min-height: 24px; }
+.p-resposta .cita { text-decoration: none; font-weight: 600; }
+h3 { font-size: 14px; margin: 12px 0 6px; color: var(--text-secondary); }
+.p-fontes { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+.p-fontes li { display: grid; grid-template-columns: 26px 1fr; column-gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--grid); }
+.p-fontes .n { grid-row: span 2; font-weight: 600; color: var(--green-700); }
+.p-fontes .meta { font-size: 12px; color: var(--text-secondary); }

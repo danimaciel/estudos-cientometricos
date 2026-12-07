@@ -52,7 +52,7 @@ select id, list(distinct bioma order by bioma) as biomas
 from read_csv('{ESTUDO}/derivados/artigo_bioma.csv.gz') group by id;
 
 create table site as
-select a.*, prod.produtos, prod.categorias, origem.uf_origem, aplic.uf_aplicacao,
+select (row_number() over (order by a.ano, a.id) - 1)::int as linha, a.*, prod.produtos, prod.categorias, origem.uf_origem, aplic.uf_aplicacao,
        regiao.regiao_aplicacao, bioma.biomas
 from artigos a
 left join prod using (id) left join origem using (id) left join aplic using (id)
