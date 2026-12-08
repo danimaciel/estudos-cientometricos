@@ -3,16 +3,17 @@
 // para a busca. Os vetores dos artigos foram calculados antes (scripts/02_vetores_pergunte.py); os resumos dos
 // artigos escolhidos vêm da própria OpenAlex na hora da pergunta.
 
-import { $, html, abrirBase, montarFiltros, linhas, onde, filtro, artigosPorLinha, linhasFiltradas, relevo } from "./base.js";
+import { $, html, abrirBase, montarFiltros, linhas, onde, filtro, parametros, artigosPorLinha, linhasFiltradas, relevo } from "./base.js";
 import { prepararNumeros, produtosNaPergunta, quadroProduto, quadroProximos } from "./numeros.js";
 
 const MODELOS_MLC = { f16: "-q4f16_1-MLC", f32: "-q4f32_1-MLC" };
-const N_FONTES = 6, CANDIDATOS = 300, N_PROXIMOS = 50;
+const N_FONTES = 6, CANDIDATOS = 300, N_PROXIMOS = 50, N_MAIS = 20;
 const API = "https://api.openalex.org/works";
 
 const POP = new Uint8Array(256).map((_, i) => { let c = 0, x = i; while (x) { c += x & 1; x >>= 1; } return c; });
 
 let info, bits, extrator, motor, motorId, promptBase;
+let restantes = [], mostrados = 0;
 const blocos = new Map();
 
 function estado(texto, pronto = false) {
@@ -130,17 +131,42 @@ async function carregarMotor() {
   return motor;
 }
 
-function fontesHtml(artigos) {
+function fontesHtml(artigos, inicio = 0) {
   return artigos.map((a, i) => {
     const link = a.doi ? `https://doi.org/${a.doi}` : `https://openalex.org/${a.id}`;
     const onde = a.uf_origem?.length ? ` · ${a.uf_origem.join(", ")}` : "";
-    return `<li id="fonte-${i + 1}"><span class="n">${i + 1}</span><a href="${html(link)}" target="_blank" rel="noopener">${html(a.titulo)}</a>
+    const n = inicio + i + 1;
+    return `<li${inicio ? "" : ` id="fonte-${n}"`}><span class="n">${n}</span><a href="${html(link)}" target="_blank" rel="noopener">${html(a.titulo)}</a>
             <span class="meta">${a.ano}${html(onde)}${a.fonte ? " · " + html(a.fonte) : ""}</span></li>`;
   }).join("");
 }
 
 function citar(texto) {
   return html(texto).replace(/\[(\d+)\]/g, (m, n) => `<a class="cita" href="#fonte-${n}">[${n}]</a>`).replace(/\n/g, "<br>");
+}
+
+// Os demais artigos da busca (além dos usados na resposta), em páginas de N_MAIS.
+function prepararMais(notas, produto) {
+  restantes = notas.slice(N_FONTES).map((x) => x[0]);
+  mostrados = 0;
+  $("p-mais-lista").innerHTML = "";
+  $("p-mais").hidden = !restantes.length;
+  const ind = $("p-mais-indicadores");
+  ind.href = "indicadores.html" + parametros();
+  ind.hidden = false;
+  $("p-mais-info").textContent = `A busca separa os ${notas.length.toLocaleString("pt-BR")} artigos mais parecidos com a pergunta, dentro do recorte escolhido, em ordem de proximidade. Os ${N_FONTES} primeiros foram usados na resposta; estes são os seguintes.`;
+  return mostrarMais();
+}
+
+async function mostrarMais() {
+  const lote = restantes.slice(mostrados, mostrados + N_MAIS);
+  const artigos = await artigosPorLinha(lote);
+  $("p-mais-lista").insertAdjacentHTML("beforeend", fontesHtml(artigos, N_FONTES + mostrados));
+  mostrados += lote.length;
+  const botao = $("p-mais-botao");
+  const falta = restantes.length - mostrados;
+  botao.hidden = falta <= 0;
+  botao.textContent = `Mostrar mais ${Math.min(N_MAIS, falta)}`;
 }
 
 async function perguntar() {
@@ -150,6 +176,7 @@ async function perguntar() {
   $("p-enviar").disabled = true;
   resp.innerHTML = ""; fontes.innerHTML = "";
   $("p-numeros").hidden = true;
+  $("p-mais").hidden = true;
   $("p-saida").hidden = false;
   try {
     // Resultados imediatos: contagem exata quando a pergunta cita um produto (ou há produto no filtro).
@@ -164,6 +191,7 @@ async function perguntar() {
     const artigos = await artigosPorLinha(notas.slice(0, N_FONTES).map((x) => x[0]));
     await textos(artigos);
     fontes.innerHTML = fontesHtml(artigos);
+    await prepararMais(notas, produto).catch(console.error);
 
     if (!navigator.gpu) {
       resp.textContent = "Seu navegador não tem WebGPU, então a resposta escrita não está disponível. Estes são os artigos mais próximos da pergunta.";
@@ -200,6 +228,7 @@ async function contarRecorte() {
 
 async function iniciarPagina() {
   relevo();
+  $("p-mais-botao").onclick = () => mostrarMais().catch(console.error);
   document.querySelectorAll(".sugestoes button").forEach((b) => (b.onclick = () => { $("p-texto").value = b.textContent; $("p-texto").focus(); }));
   await abrirBase();
   await prepararNumeros();

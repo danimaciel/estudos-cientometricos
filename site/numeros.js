@@ -110,7 +110,7 @@ export async function quadroProduto(produto, outros) {
       <div><h3>${html(nome(produto))} em números</h3>
         <p class="num-total"><b>${fmt.format(k.n)}</b> artigos ${periodoTxt}</p>
         <p class="nota">${(k.n / Math.max(1, total) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% dos artigos agrícolas com autoria brasileira no período. Conta os artigos com o produto no título, como na página de indicadores.</p></div>
-      <a class="botao-perguntar" href="./?${p}">Ver tudo nos indicadores →</a>
+      <a class="botao-perguntar" href="indicadores.html?${p}">Ver tudo nos indicadores →</a>
     </div>${chips}
     <div class="num-tiles">
       <div><span class="tile-num">${k.n ? pct(k.oa) : "-"}</span><span class="tile-rot">em acesso aberto</span></div>
