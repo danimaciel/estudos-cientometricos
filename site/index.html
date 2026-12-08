@@ -20,16 +20,16 @@
       <label for="p-modelo">Modelo de linguagem que escreve a resposta</label>
       <select id="p-modelo">
         <option value="gemma-2-2b-it">Recomendado · Gemma 2 2B (cerca de 1,5 GB)</option>
-        <option value="gemma3-1b-it">Leve, para celular · Gemma 3 1B (cerca de 700 MB)</option>
+        <option value="Llama-3.2-1B-Instruct">Leve, para celular · Llama 3.2 1B (cerca de 900 MB)</option>
         <option value="Qwen2.5-3B-Instruct">Mais cauteloso · Qwen 2.5 3B (cerca de 2 GB)</option>
         <option value="Qwen2.5-7B-Instruct">Mais completo · Qwen 2.5 7B (cerca de 4,5 GB; precisa de placa de vídeo boa)</option>
       </select>
       <ul>
-        <li>O modelo roda no seu próprio navegador: é baixado na primeira pergunta e fica guardado para as próximas.</li>
-        <li>Ele escreve a resposta só com os artigos encontrados e cita cada um, como [1].</li>
+        <li>Toda pergunta recebe na hora uma resposta rápida, com as frases dos resumos dos artigos mais próximos.</li>
+        <li>O modelo escreve um texto só quando você pede, em cada resposta. Ele roda no seu navegador: é baixado na primeira vez e fica guardado para as próximas.</li>
       </ul>
       <p class="hero-estado" id="p-estado">Preparando a busca...</p>
-      <p class="hero-aviso" id="p-aviso-gpu" hidden>Este navegador não tem WebGPU: mostro os artigos mais próximos, sem a resposta escrita. Use Chrome ou Edge atualizados para ter a resposta.</p>
+      <p class="hero-aviso" id="p-aviso-gpu" hidden>Este navegador não tem WebGPU: você recebe a resposta rápida e os artigos, mas o modelo não consegue escrever o texto. Use Chrome ou Edge atualizados para ter também a resposta escrita.</p>
     </div>
     <p class="fonte">Busca em 205 mil artigos e revisões da <a href="https://openalex.org">OpenAlex</a> (CC0). Nada do que você escreve sai do seu computador, exceto a consulta dos resumos dos artigos escolhidos na OpenAlex.</p>
   </div>
@@ -47,6 +47,7 @@
     </section>
     <form id="p-form" class="busca">
       <input id="p-texto" type="text" placeholder="Ex.: o que se pesquisou sobre ferrugem do café no Cerrado?" aria-label="Sua pergunta">
+      <button id="p-nova" type="button" class="sec" hidden title="Apaga a resposta e começa de novo (o modelo continua carregado)">Nova pergunta</button>
       <button id="p-enviar" type="submit" disabled>Perguntar</button>
     </form>
     <div class="sugestoes" aria-label="Sugestões de pergunta">
@@ -59,9 +60,8 @@
       <section id="p-numeros" class="p-numeros" aria-label="Em números" hidden></section>
       <h3>Resposta</h3>
       <div id="p-resposta" class="p-resposta" aria-live="polite"></div>
-      <h3>Artigos usados</h3>
+      <h3>Artigos usados na resposta</h3>
       <ol id="p-fontes" class="p-fontes"></ol>
-      <p class="nota">Resposta escrita por um modelo de linguagem a partir dos títulos e resumos acima. Pode conter erros: confira sempre nos artigos.</p>
       <section id="p-mais" class="p-mais" aria-labelledby="p-mais-titulo" hidden>
         <h3 id="p-mais-titulo">Outros artigos próximos da pergunta</h3>
         <p class="nota" id="p-mais-info"></p>
@@ -75,8 +75,19 @@
   </div>
 </section>
 
+<div class="selecao" id="selecao" hidden>
+  <span><b id="n-sel">0</b> selecionado(s)</span>
+  <div class="acoes">
+    <button type="button" class="forte" id="sel-copiar">Copiar</button>
+    <a id="sel-email" href="#">E-mail</a>
+    <a id="sel-whats" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" id="sel-compartilhar" hidden>Compartilhar</button>
+    <button type="button" id="sel-limpar">Limpar seleção</button>
+  </div>
+</div>
+
 <footer>
-  <p>Como funciona: se a pergunta cita um produto do dicionário (como café ou soja), os números aparecem na hora, contados na base com o mesmo critério da página de indicadores. Depois a pergunta vira um vetor (modelo multilingual-e5-base) e é comparada com os vetores dos títulos e resumos; os 6 artigos mais próximos vão para o modelo de linguagem (Gemma ou Qwen, via WebLLM), que escreve a resposta só com eles. O modelo é baixado uma vez e fica guardado no navegador. Resposta automática: confira sempre nos artigos.</p>
+  <p>Como funciona: se a pergunta cita um produto do dicionário (como café ou soja), os números aparecem na hora, contados na base com o mesmo critério da página de indicadores. Depois a pergunta vira um vetor (modelo multilingual-e5-base) e é comparada com os vetores dos títulos e resumos. Dos 6 artigos mais próximos, a resposta rápida traz as frases dos resumos mais parecidas com a pergunta. Se você pedir, um modelo de linguagem (Gemma ou Qwen, via WebLLM) lê esses resumos e escreve um texto citando os artigos; ele é baixado uma vez e fica guardado no navegador. Confira sempre nos artigos.</p>
 </footer>
 </div>
 <script type="module" src="pergunte.js"></script>

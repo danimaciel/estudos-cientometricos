@@ -195,3 +195,31 @@ ol.top li b { font-variant-numeric: tabular-nums; font-weight: 600; }
 .p-mais-acoes button { min-height: 40px; padding: 0 16px; border-color: var(--green-700); color: var(--green-700); font-weight: 600; }
 .p-mais-acoes button:hover { background: #e9f1e3; }
 .p-mais-link { font-weight: 600; }
+
+.rotulo { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 6px; }
+.rapida { margin: 0 0 10px; padding-left: 18px; }
+.rapida li { margin: 0 0 6px; }
+.p-resposta p { margin: 0 0 8px; }
+.p-resposta .cita { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px;
+  background: #fff; color: var(--green-700); font-size: 12px; font-weight: 600; text-decoration: none; vertical-align: 1px; }
+.texto-ia:not(:empty) { margin: 12px 0; padding-top: 10px; border-top: 1px solid #cfe0c0; }
+.espera { color: var(--text-secondary); font-style: italic; }
+.p-acoes-resp { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 8px; }
+.escrever-ia { font-weight: 600; background: #e0a33a; border-color: #e0a33a; color: #1b1206; min-height: 40px; }
+.escrever-ia:hover:not(:disabled) { background: #cf912a; }
+.escrever-ia:disabled { opacity: .6; cursor: default; }
+.medida { font-size: 12px; color: var(--text-secondary); margin: 6px 0 0; }
+.sel { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--text-secondary); cursor: pointer; user-select: none; }
+.sel input { accent-color: var(--green-700); width: 15px; height: 15px; cursor: pointer; }
+.p-fontes .meta .sel { margin-left: 8px; font-size: 12px; }
+.busca .sec { background: var(--surface-1); color: var(--text-secondary); }
+.selecao { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20; width: min(860px, calc(100% - 24px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: #fff;
+  border: 1px solid var(--green-500); box-shadow: 0 6px 24px #0d3b2a33; font-size: 14px; }
+.selecao b { color: var(--green-700); }
+.selecao .acoes { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.selecao button, .selecao a { font: 500 13px Inter, sans-serif; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  border-radius: 8px; padding: 6px 10px; cursor: pointer; text-decoration: none; }
+.selecao button.forte { background: var(--green-700); border-color: var(--green-700); color: #fff; }
+.selecao[hidden] { display: none; }
+body.com-selecao { padding-bottom: 80px; }
