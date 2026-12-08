@@ -111,7 +111,7 @@ async function textos(artigos) {
     const r = await fetch(`${API}?filter=openalex:${ids}&select=id,abstract_inverted_index&per_page=${artigos.length}`);
     const j = await r.json();
     const mapa = Object.fromEntries(j.results.map((w) => [w.id.split("/").pop(), resumo(w.abstract_inverted_index)]));
-    artigos.forEach((a) => (a.resumo = (mapa[a.id] || "").slice(0, 1000)));
+    artigos.forEach((a) => (a.resumo = (mapa[a.id] || "").slice(0, 700)));
   } catch (e) {
     artigos.forEach((a) => (a.resumo = ""));
   }
@@ -127,10 +127,12 @@ async function carregarMotor() {
   const appConfig = { ...webllm.prebuiltAppConfig, useIndexedDBCache: true };
   try { await navigator.storage?.persist?.(); } catch (e) { /* sem armazenamento persistente */ }
   const acao = motor ? "Trocando o modelo" : "Baixando o modelo (só na primeira vez)";
-  if (motor) await motor.unload();
+  if (motor) { try { await motor.unload(); } catch (e) { /* segue */ } motor = null; motorId = null; }
+  // Janela de contexto menor, para usar menos memória de vídeo.
   motor = await webllm.CreateWebWorkerMLCEngine(
     new Worker(new URL("llm-worker.js", import.meta.url), { type: "module" }), id,
-    { appConfig, initProgressCallback: (p) => estado(`${acao}: ${Math.round((p.progress || 0) * 100)}%`) });
+    { appConfig, initProgressCallback: (p) => estado(`${acao}: ${Math.round((p.progress || 0) * 100)}%`) },
+    { context_window_size: 2048 });
   motorId = id;
   return motor;
 }
