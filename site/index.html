@@ -26,7 +26,7 @@
       </select>
       <ul>
         <li>O modelo roda no seu próprio navegador: é baixado na primeira pergunta e fica guardado para as próximas.</li>
-        <li>Ele escreve a resposta só com os artigos encontrados e cita cada um, como [1].</li>
+        <li>Toda pergunta recebe na hora uma resposta rápida, com as frases dos artigos. A IA escreve um texto só quando você pede, e cita cada artigo, como [1].</li>
       </ul>
       <p class="hero-estado" id="p-estado">Preparando a busca...</p>
       <p class="hero-aviso" id="p-aviso-gpu" hidden>Este navegador não tem WebGPU: mostro os artigos mais próximos, sem a resposta escrita. Use Chrome ou Edge atualizados para ter a resposta.</p>
@@ -56,9 +56,24 @@
       <button type="button">Que pesquisas tratam de bem-estar de bovinos leiteiros?</button>
     </div>
     <div id="p-saida" hidden>
+      <p class="pergunta-eco" id="p-pergunta-eco"></p>
       <section id="p-numeros" class="p-numeros" aria-label="Em números" hidden></section>
-      <h3>Resposta</h3>
-      <div id="p-resposta" class="p-resposta" aria-live="polite"></div>
+      <section class="p-bloco-resposta" aria-live="polite">
+        <p class="rotulo-rapida">Resposta rápida · frases dos artigos mais próximos da sua pergunta</p>
+        <ul id="p-rapida" class="p-rapida"></ul>
+        <div id="p-resposta" class="p-resposta" hidden></div>
+        <div class="p-acoes">
+          <button type="button" id="p-ia-botao" class="botao-ia" hidden>Escrever resposta com IA</button>
+          <span id="p-ia-aviso" class="nota" hidden>A resposta escrita precisa de WebGPU (Chrome ou Edge atualizados).</span>
+        </div>
+      </section>
+      <div id="p-compartilhar" class="p-compartilhar" hidden>
+        <span>Compartilhar esta resposta</span>
+        <button type="button" id="p-copiar">Copiar</button>
+        <button type="button" id="p-email">E-mail</button>
+        <button type="button" id="p-whatsapp">WhatsApp</button>
+        <button type="button" id="p-nova" class="nova">Nova pergunta</button>
+      </div>
       <h3>Artigos usados</h3>
       <ol id="p-fontes" class="p-fontes"></ol>
       <div id="p-mais-bloco" hidden>
@@ -66,13 +81,13 @@
         <ol id="p-mais" class="p-fontes p-mais"></ol>
         <button type="button" id="p-mais-botao" class="mais">Mostrar mais 20 artigos próximos</button>
       </div>
-      <p class="nota">Resposta escrita por um modelo de linguagem a partir dos títulos e resumos acima. Pode conter erros: confira sempre nos artigos.</p>
+      <p class="nota">A resposta rápida reúne frases dos títulos e resumos dos artigos, sem reescrever. A resposta com IA é escrita por um modelo de linguagem a partir desses mesmos artigos e pode conter erros: confira sempre nos artigos.</p>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>Como funciona: se a pergunta cita um produto do dicionário (como café ou soja), os números aparecem na hora, contados na base com o mesmo critério da página de indicadores. Depois a pergunta vira um vetor (modelo multilingual-e5-base) e é comparada com os vetores dos títulos e resumos; os 6 artigos mais próximos vão para o modelo de linguagem (Gemma ou Qwen, via WebLLM), que escreve a resposta só com eles. O modelo é baixado uma vez e fica guardado no navegador. Resposta automática: confira sempre nos artigos.</p>
+  <p>Como funciona: se a pergunta cita um produto do dicionário (como café ou soja), os números aparecem na hora, contados na base com o mesmo critério da página de indicadores. Depois a pergunta vira um vetor (modelo multilingual-e5-base) e é comparada com os vetores dos títulos e resumos; a resposta rápida mostra as frases dos títulos e resumos desses artigos mais parecidas com a pergunta. Se você pedir, os 6 artigos mais próximos vão para o modelo de linguagem (Gemma ou Qwen, via WebLLM), que escreve a resposta só com eles. O modelo é baixado uma vez e fica guardado no navegador. Resposta automática: confira sempre nos artigos.</p>
 </footer>
 </div>
 <script type="module" src="pergunte.js"></script>
