@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas da Ciência Agrícola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="hero">
+  <svg class="relevo" id="relevo" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="hero-wrap">
+    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="./" data-leva-filtros="./"><span aria-hidden="true">?</span> Pergunte ao Atlas</a><a href="indicadores.html" aria-current="page"><span aria-hidden="true">▦</span> Indicadores e mapa</a></nav><span class="etiqueta">Protótipo · dados abertos</span></div>
+    <h1>Atlas da <em>Ciência Agrícola</em>.</h1>
+    <p class="sub">O que a pesquisa agrícola com autoria brasileira estudou entre 2014 e 2025: sobre quais produtos, de onde e para onde.</p>
+    <p class="fonte">Dados: <a href="https://openalex.org">OpenAlex</a> (CC0), artigos e revisões do campo Agricultural and Biological Sciences com ao menos uma afiliação no Brasil.</p>
+  </div>
+</header>
+<div class="viz-root">
+<section class="filtros" aria-label="Filtros">
+  <label>Categoria
+    <select id="f-categoria"><option value="">Todas</option></select>
+  </label>
+  <label>Produto
+    <select id="f-produto"><option value="">Todos</option></select>
+  </label>
+  <label>De
+    <select id="f-ano-ini"></select>
+  </label>
+  <label>Até
+    <select id="f-ano-fim"></select>
+  </label>
+  <a class="botao-perguntar" href="./" data-leva-filtros="./">Perguntar sobre este recorte →</a>
+  <span id="status" class="status">Carregando a base...</span>
+</section>
+
+<section class="tiles" aria-label="Resumo">
+  <div class="tile"><span class="tile-num" id="k-artigos">-</span><span class="tile-rot">artigos</span></div>
+  <div class="tile"><span class="tile-num" id="k-oa">-</span><span class="tile-rot">em acesso aberto</span></div>
+  <div class="tile"><span class="tile-num" id="k-int">-</span><span class="tile-rot">com coautoria estrangeira</span></div>
+  <div class="tile"><span class="tile-num" id="k-aplic">-</span><span class="tile-rot">citam a UF onde o estudo se aplica</span></div>
+</section>
+
+<section class="grade">
+  <figure class="cartao">
+    <figcaption>Artigos por ano</figcaption>
+    <div id="g-anos" class="grafico"></div>
+  </figure>
+  <figure class="cartao">
+    <figcaption id="t-ranking">Artigos por categoria de produto</figcaption>
+    <div id="g-ranking" class="grafico alto"></div>
+    <p class="nota">Produto conta só quando está no título. Um artigo pode ter mais de um produto.</p>
+  </figure>
+</section>
+
+<section class="cartao">
+  <div class="cab-mapa">
+    <h2>Onde</h2>
+    <div class="alternar" role="radiogroup" aria-label="Papel territorial">
+      <button type="button" data-papel="origem" class="ativo" aria-pressed="true">Origem (afiliação)</button>
+      <button type="button" data-papel="aplicacao" aria-pressed="false">Aplicação (citada no título ou resumo)</button>
+    </div>
+  </div>
+  <div class="mapa-wrap">
+    <div id="mapa" class="mapa" aria-label="Artigos por UF"></div>
+    <div id="mapa-legenda" class="legenda"></div>
+  </div>
+  <p class="nota" id="nota-mapa">Contagem inteira: um artigo conta em cada UF das suas instituições.</p>
+</section>
+
+<section class="cartao" id="artigos">
+  <h2>Artigos do recorte</h2>
+  <form id="busca" class="busca">
+    <input id="q" type="search" placeholder="Palavra no título (opcional), por exemplo: ferrugem, irrigação, Meloidogyne" aria-label="Buscar no título">
+    <button type="submit">Listar artigos</button>
+  </form>
+  <p class="nota" id="busca-info">Lista os artigos do recorte escolhido nos filtros acima, os mais citados primeiro. Deixe o campo vazio para ver todos, ou escreva uma palavra para buscar no título.</p>
+  <div class="tabela-wrap"><table id="resultados" hidden>
+    <thead><tr><th>Ano</th><th>Título</th><th>Produtos</th><th>UF de origem</th><th class="num">Citações</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <button type="button" id="mais-artigos" class="mais" hidden>Mostrar mais 100</button>
+</section>
+
+<footer>
+  <p>Protótipo. Produtos identificados por dicionário no título; UF de origem pela afiliação (OpenAlex e ROR); UF de aplicação por menção explícita no título ou resumo. Ausência de registro não significa ausência de pesquisa.</p>
+</footer>
+</div>
+<div id="tooltip" class="tooltip" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

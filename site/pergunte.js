@@ -13,6 +13,8 @@ const API = "https://api.openalex.org/works";
 const POP = new Uint8Array(256).map((_, i) => { let c = 0, x = i; while (x) { c += x & 1; x >>= 1; } return c; });
 
 let info, bits, extrator, motor, motorId, promptBase;
+let ultimas = [], mostradas = 0;
+const PASSO_MAIS = 20;
 const blocos = new Map();
 
 function estado(texto, pronto = false) {
@@ -130,11 +132,11 @@ async function carregarMotor() {
   return motor;
 }
 
-function fontesHtml(artigos) {
+function fontesHtml(artigos, desde = 0) {
   return artigos.map((a, i) => {
     const link = a.doi ? `https://doi.org/${a.doi}` : `https://openalex.org/${a.id}`;
     const onde = a.uf_origem?.length ? ` · ${a.uf_origem.join(", ")}` : "";
-    return `<li id="fonte-${i + 1}"><span class="n">${i + 1}</span><a href="${html(link)}" target="_blank" rel="noopener">${html(a.titulo)}</a>
+    return `<li${desde ? "" : ` id="fonte-${i + 1}"`}><span class="n">${i + 1 + desde}</span><a href="${html(link)}" target="_blank" rel="noopener">${html(a.titulo)}</a>
             <span class="meta">${a.ano}${html(onde)}${a.fonte ? " · " + html(a.fonte) : ""}</span></li>`;
   }).join("");
 }
@@ -149,6 +151,7 @@ async function perguntar() {
   const resp = $("p-resposta"), fontes = $("p-fontes");
   $("p-enviar").disabled = true;
   resp.innerHTML = ""; fontes.innerHTML = "";
+  $("p-mais-bloco").hidden = true;
   $("p-numeros").hidden = true;
   $("p-saida").hidden = false;
   try {
@@ -164,6 +167,9 @@ async function perguntar() {
     const artigos = await artigosPorLinha(notas.slice(0, N_FONTES).map((x) => x[0]));
     await textos(artigos);
     fontes.innerHTML = fontesHtml(artigos);
+    ultimas = notas; mostradas = N_FONTES;
+    $("p-mais").innerHTML = ""; $("p-mais-bloco").hidden = notas.length <= N_FONTES;
+    $("p-mais-botao").hidden = false;
 
     if (!navigator.gpu) {
       resp.textContent = "Seu navegador não tem WebGPU, então a resposta escrita não está disponível. Estes são os artigos mais próximos da pergunta.";
@@ -193,6 +199,18 @@ async function perguntar() {
   }
 }
 
+// Mais artigos próximos da pergunta, além dos usados na resposta (sem resumo, só a lista).
+async function mostrarMais() {
+  const proximas = ultimas.slice(mostradas, mostradas + PASSO_MAIS).map((x) => x[0]);
+  const artigos = await artigosPorLinha(proximas);
+  const ol = $("p-mais");
+  ol.insertAdjacentHTML("beforeend", fontesHtml(artigos, mostradas));
+  mostradas += proximas.length;
+  $("p-mais-titulo").hidden = false;
+  $("p-mais-botao").hidden = mostradas >= ultimas.length;
+  $("p-mais-botao").textContent = "Mostrar mais " + Math.min(PASSO_MAIS, ultimas.length - mostradas) + " artigos próximos";
+}
+
 async function contarRecorte() {
   const [{ n }] = await linhas(`select count(*)::int n from a ${onde()}`);
   $("p-recorte").textContent = `${n.toLocaleString("pt-BR")} artigos no recorte`;
@@ -200,6 +218,7 @@ async function contarRecorte() {
 
 async function iniciarPagina() {
   relevo();
+  $("p-mais-botao").onclick = () => mostrarMais().catch(console.error);
   document.querySelectorAll(".sugestoes button").forEach((b) => (b.onclick = () => { $("p-texto").value = b.textContent; $("p-texto").focus(); }));
   await abrirBase();
   await prepararNumeros();
