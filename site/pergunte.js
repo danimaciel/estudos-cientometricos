@@ -13,6 +13,10 @@ const API = "https://api.openalex.org/works";
 const POP = new Uint8Array(256).map((_, i) => { let c = 0, x = i; while (x) { c += x & 1; x >>= 1; } return c; });
 
 let info, bits, extrator, motor, motorId, promptBase;
+let ultimas = [], mostradas = 0;
+let vetorUltima, atual = null;
+const N_FRASES = 4;
+const PASSO_MAIS = 20;
 const blocos = new Map();
 
 function estado(texto, pronto = false) {
@@ -60,6 +64,7 @@ async function bloco(b) {
 
 async function buscar(q, linhas) {
   const v = await vetorPergunta(q);
+  vetorUltima = v;
   const dim = info.dim, nb = dim / 8;
   const qb = new Uint8Array(nb);
   for (let i = 0; i < dim; i++) if (v[i] - info.media[i] > 0) qb[i >> 3] |= 128 >> (i & 7);
@@ -130,11 +135,11 @@ async function carregarMotor() {
   return motor;
 }
 
-function fontesHtml(artigos) {
+function fontesHtml(artigos, desde = 0) {
   return artigos.map((a, i) => {
     const link = a.doi ? `https://doi.org/${a.doi}` : `https://openalex.org/${a.id}`;
     const onde = a.uf_origem?.length ? ` · ${a.uf_origem.join(", ")}` : "";
-    return `<li id="fonte-${i + 1}"><span class="n">${i + 1}</span><a href="${html(link)}" target="_blank" rel="noopener">${html(a.titulo)}</a>
+    return `<li${desde ? "" : ` id="fonte-${i + 1}"`}><span class="n">${i + 1 + desde}</span><a href="${html(link)}" target="_blank" rel="noopener">${html(a.titulo)}</a>
             <span class="meta">${a.ano}${html(onde)}${a.fonte ? " · " + html(a.fonte) : ""}</span></li>`;
   }).join("");
 }
@@ -143,33 +148,105 @@ function citar(texto) {
   return html(texto).replace(/\[(\d+)\]/g, (m, n) => `<a class="cita" href="#fonte-${n}">[${n}]</a>`).replace(/\n/g, "<br>");
 }
 
+// Resposta rápida: as frases dos títulos e resumos dos artigos encontrados mais parecidas com a pergunta.
+function frasesDe(a, n) {
+  const texto = (a.resumo || "").replace(/\s+/g, " ").trim();
+  const frases = texto ? texto.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ú0-9(])/) : [];
+  return [a.titulo, ...frases]
+    .map((f) => f.trim()).filter((f) => f.length >= 40 && f.length <= 450 && !/^(abstract|resumo)\b/i.test(f))
+    .slice(0, 14).map((f) => ({ f, n }));
+}
+
+async function respostaRapida(artigos) {
+  const cands = artigos.flatMap((a, i) => frasesDe(a, i + 1));
+  if (!cands.length) return [];
+  const t = await extrator(cands.map((c) => "passage: " + c.f), { pooling: "mean", normalize: true });
+  const dim = t.dims[1];
+  cands.forEach((c, k) => {
+    let s = 0;
+    for (let d = 0; d < dim; d++) s += t.data[k * dim + d] * vetorUltima[d];
+    c.nota = s;
+  });
+  const escolhidas = [], porArtigo = {}, vistas = new Set();
+  for (const c of cands.sort((a, b) => b.nota - a.nota)) {
+    const chave = c.f.toLowerCase();
+    if ((porArtigo[c.n] || 0) >= 2 || vistas.has(chave)) continue;
+    vistas.add(chave);
+    porArtigo[c.n] = (porArtigo[c.n] || 0) + 1;
+    escolhidas.push(c);
+    if (escolhidas.length === N_FRASES) break;
+  }
+  return escolhidas;
+}
+
+function rapidaHtml(frases) {
+  return frases.map((c) => `<li>${html(c.f)} <a class="cita" href="#fonte-${c.n}">${c.n}</a></li>`).join("");
+}
+
+function limparSaida() {
+  $("p-saida").hidden = true;
+  $("p-rapida").innerHTML = ""; $("p-resposta").innerHTML = ""; $("p-resposta").hidden = true;
+  $("p-fontes").innerHTML = ""; $("p-mais").innerHTML = "";
+  $("p-numeros").hidden = true; $("p-mais-bloco").hidden = true;
+  $("p-ia-botao").hidden = true; $("p-ia-aviso").hidden = true;
+  $("p-compartilhar").hidden = true;
+  atual = null;
+}
+
 async function perguntar() {
   const q = $("p-texto").value.trim();
   if (!q) return;
-  const resp = $("p-resposta"), fontes = $("p-fontes");
+  limparSaida();
   $("p-enviar").disabled = true;
-  resp.innerHTML = ""; fontes.innerHTML = "";
-  $("p-numeros").hidden = true;
+  $("p-pergunta-eco").textContent = q;
   $("p-saida").hidden = false;
+  const rapida = $("p-rapida");
   try {
     // Resultados imediatos: contagem exata quando a pergunta cita um produto (ou há produto no filtro).
     const citados = produtosNaPergunta(q);
     const produto = citados[0] || filtro.produto;
     if (produto) await quadroProduto(produto, citados.filter((p) => p !== produto)).catch(console.error);
     estado("Procurando artigos...");
+    rapida.innerHTML = `<li class="carregando">Procurando os artigos mais próximos...</li>`;
     const linhas = await linhasFiltradas();
-    if (!linhas.length) { resp.textContent = "Nenhum artigo passa nos filtros atuais."; return; }
+    if (!linhas.length) { rapida.innerHTML = `<li>Nenhum artigo passa nos filtros atuais.</li>`; return; }
     const notas = await buscar(q, linhas);
     if (!produto) await quadroProximos(notas.slice(0, N_PROXIMOS).map((x) => x[0])).catch(console.error);
     const artigos = await artigosPorLinha(notas.slice(0, N_FONTES).map((x) => x[0]));
-    await textos(artigos);
-    fontes.innerHTML = fontesHtml(artigos);
+    $("p-fontes").innerHTML = fontesHtml(artigos);
+    ultimas = notas.slice(0, 100); mostradas = N_FONTES;
+    $("p-mais-bloco").hidden = notas.length <= N_FONTES;
+    $("p-mais-botao").hidden = false;
+    $("p-mais-titulo").hidden = true;
+    $("p-mais-botao").textContent = `Mostrar mais ${PASSO_MAIS} artigos próximos`;
 
-    if (!navigator.gpu) {
-      resp.textContent = "Seu navegador não tem WebGPU, então a resposta escrita não está disponível. Estes são os artigos mais próximos da pergunta.";
-      estado("Pronto.", true);
-      return;
-    }
+    estado("Lendo os resumos...");
+    await textos(artigos);
+    const frases = await respostaRapida(artigos);
+    rapida.innerHTML = frases.length ? rapidaHtml(frases) : `<li>Os artigos encontrados não têm resumo disponível. Veja a lista abaixo.</li>`;
+    atual = { q, artigos, frases, ia: "" };
+    $("p-compartilhar").hidden = false;
+    $("p-ia-botao").hidden = false;
+    $("p-ia-botao").disabled = !navigator.gpu;
+    $("p-ia-aviso").hidden = !!navigator.gpu;
+    estado("Pronto. Confira sempre nos artigos citados.", true);
+  } catch (e) {
+    console.error(e);
+    rapida.innerHTML = `<li>Não consegui responder agora: ${html(e.message)}</li>`;
+    estado("Algo deu errado. Recarregue a página e tente de novo.");
+  } finally {
+    $("p-enviar").disabled = false;
+  }
+}
+
+// Resposta escrita pelo modelo de linguagem, só quando a pessoa pede.
+async function escreverComIA() {
+  if (!atual) return;
+  const { q, artigos } = atual;
+  const resp = $("p-resposta"), botao = $("p-ia-botao");
+  botao.disabled = true; $("p-enviar").disabled = true;
+  resp.hidden = false; resp.innerHTML = "";
+  try {
     const eng = await carregarMotor();
     estado("Escrevendo a resposta...");
     const trechos = artigos.map((a, i) => `[${i + 1}] ${a.titulo} (${a.ano}). ${a.resumo || "(sem resumo)"}`).join("\n\n");
@@ -183,14 +260,53 @@ async function perguntar() {
       texto += parte.choices[0]?.delta?.content || "";
       resp.innerHTML = citar(texto);
     }
+    if (atual?.q === q) atual.ia = texto;
+    botao.hidden = true;
     estado("Pronto. Confira sempre nos artigos citados.", true);
   } catch (e) {
     console.error(e);
-    resp.textContent = "Não consegui responder agora: " + e.message;
-    estado("Algo deu errado. Recarregue a página e tente de novo.");
+    resp.textContent = "Não consegui escrever a resposta: " + e.message;
+    estado("O modelo não carregou. Tente um modelo mais leve ou outro navegador.");
+    botao.disabled = false;
   } finally {
     $("p-enviar").disabled = false;
   }
+}
+
+function textoParaCompartilhar() {
+  const { q, artigos, frases, ia } = atual;
+  const ref = (a) => (a.doi ? `https://doi.org/${a.doi}` : `https://openalex.org/${a.id}`);
+  let t = `Pergunta: ${q}\n\n`;
+  if (ia) t += `Resposta:\n${ia.trim()}\n\n`;
+  if (frases.length) t += `Frases dos artigos mais próximos:\n${frases.map((c) => `- ${c.f} [${c.n}]`).join("\n")}\n\n`;
+  t += `Artigos:\n${artigos.map((a, i) => `[${i + 1}] ${a.titulo} (${a.ano}). ${ref(a)}`).join("\n")}\n\n`;
+  return t + `Atlas da Ciência Agrícola: ${location.origin + location.pathname}`;
+}
+
+function compartilhar(como) {
+  if (!atual) return;
+  const t = textoParaCompartilhar();
+  if (como === "copiar") {
+    navigator.clipboard.writeText(t).then(() => {
+      const b = $("p-copiar"); b.textContent = "Copiado!"; setTimeout(() => (b.textContent = "Copiar"), 1500);
+    });
+  } else if (como === "email") {
+    location.href = `mailto:?subject=${encodeURIComponent("Atlas da Ciência Agrícola: " + atual.q)}&body=${encodeURIComponent(t)}`;
+  } else if (como === "whatsapp") {
+    window.open(`https://wa.me/?text=${encodeURIComponent(t)}`, "_blank", "noopener");
+  }
+}
+
+// Mais artigos próximos da pergunta, além dos usados na resposta (sem resumo, só a lista).
+async function mostrarMais() {
+  const proximas = ultimas.slice(mostradas, mostradas + PASSO_MAIS).map((x) => x[0]);
+  const artigos = await artigosPorLinha(proximas);
+  const ol = $("p-mais");
+  ol.insertAdjacentHTML("beforeend", fontesHtml(artigos, mostradas));
+  mostradas += proximas.length;
+  $("p-mais-titulo").hidden = false;
+  $("p-mais-botao").hidden = mostradas >= ultimas.length;
+  $("p-mais-botao").textContent = "Mostrar mais " + Math.min(PASSO_MAIS, ultimas.length - mostradas) + " artigos próximos";
 }
 
 async function contarRecorte() {
@@ -200,6 +316,12 @@ async function contarRecorte() {
 
 async function iniciarPagina() {
   relevo();
+  $("p-mais-botao").onclick = () => mostrarMais().catch(console.error);
+  $("p-ia-botao").onclick = () => escreverComIA();
+  $("p-copiar").onclick = () => compartilhar("copiar");
+  $("p-email").onclick = () => compartilhar("email");
+  $("p-whatsapp").onclick = () => compartilhar("whatsapp");
+  $("p-nova").onclick = () => { limparSaida(); $("p-texto").value = ""; $("p-texto").focus(); };
   document.querySelectorAll(".sugestoes button").forEach((b) => (b.onclick = () => { $("p-texto").value = b.textContent; $("p-texto").focus(); }));
   await abrirBase();
   await prepararNumeros();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas da Ciência Agrícola</title>
+<title>Pergunte ao Atlas da Ciência Agrícola</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,83 +13,83 @@
 <header class="hero">
   <svg class="relevo" id="relevo" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <div class="hero-wrap">
-    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="./" aria-current="page"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="pergunte.html" data-leva-filtros="pergunte.html"><span aria-hidden="true">?</span> Pergunte ao Atlas</a></nav><span class="etiqueta">Protótipo · dados abertos</span></div>
-    <h1>Atlas da <em>Ciência Agrícola</em>.</h1>
-    <p class="sub">O que a pesquisa agrícola com autoria brasileira estudou entre 2014 e 2025: sobre quais produtos, de onde e para onde.</p>
-    <p class="fonte">Dados: <a href="https://openalex.org">OpenAlex</a> (CC0), artigos e revisões do campo Agricultural and Biological Sciences com ao menos uma afiliação no Brasil.</p>
+    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="./" aria-current="page"><span aria-hidden="true">?</span> Pergunte ao Atlas</a><a href="indicadores.html" data-leva-filtros="indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a></nav><span class="etiqueta">Protótipo · dados abertos</span></div>
+    <h1>Pergunte ao <em>Atlas</em>.</h1>
+    <p class="sub">Faça uma pergunta sobre o que a pesquisa agrícola com autoria brasileira estudou entre 2014 e 2025. Eu procuro os artigos mais próximos no recorte escolhido, e um modelo de linguagem que roda no seu navegador escreve a resposta citando os artigos.</p>
+    <div class="hero-config">
+      <label for="p-modelo">Modelo de linguagem que escreve a resposta</label>
+      <select id="p-modelo">
+        <option value="gemma-2-2b-it">Recomendado · Gemma 2 2B (cerca de 1,5 GB)</option>
+        <option value="gemma3-1b-it">Leve, para celular · Gemma 3 1B (cerca de 700 MB)</option>
+        <option value="Qwen2.5-3B-Instruct">Mais cauteloso · Qwen 2.5 3B (cerca de 2 GB)</option>
+        <option value="Qwen2.5-7B-Instruct">Mais completo · Qwen 2.5 7B (cerca de 4,5 GB; precisa de placa de vídeo boa)</option>
+      </select>
+      <ul>
+        <li>O modelo roda no seu próprio navegador: é baixado na primeira pergunta e fica guardado para as próximas.</li>
+        <li>Toda pergunta recebe na hora uma resposta rápida, com as frases dos artigos. A IA escreve um texto só quando você pede, e cita cada artigo, como [1].</li>
+      </ul>
+      <p class="hero-estado" id="p-estado">Preparando a busca...</p>
+      <p class="hero-aviso" id="p-aviso-gpu" hidden>Este navegador não tem WebGPU: mostro os artigos mais próximos, sem a resposta escrita. Use Chrome ou Edge atualizados para ter a resposta.</p>
+    </div>
+    <p class="fonte">Busca em 205 mil artigos e revisões da <a href="https://openalex.org">OpenAlex</a> (CC0). Nada do que você escreve sai do seu computador, exceto a consulta dos resumos dos artigos escolhidos na OpenAlex.</p>
   </div>
 </header>
-<div class="viz-root">
-<section class="filtros" aria-label="Filtros">
-  <label>Categoria
-    <select id="f-categoria"><option value="">Todas</option></select>
-  </label>
-  <label>Produto
-    <select id="f-produto"><option value="">Todos</option></select>
-  </label>
-  <label>De
-    <select id="f-ano-ini"></select>
-  </label>
-  <label>Até
-    <select id="f-ano-fim"></select>
-  </label>
-  <a class="botao-perguntar" href="pergunte.html" data-leva-filtros="pergunte.html">Perguntar sobre este recorte →</a>
-  <span id="status" class="status">Carregando a base...</span>
-</section>
-
-<section class="tiles" aria-label="Resumo">
-  <div class="tile"><span class="tile-num" id="k-artigos">-</span><span class="tile-rot">artigos</span></div>
-  <div class="tile"><span class="tile-num" id="k-oa">-</span><span class="tile-rot">em acesso aberto</span></div>
-  <div class="tile"><span class="tile-num" id="k-int">-</span><span class="tile-rot">com coautoria estrangeira</span></div>
-  <div class="tile"><span class="tile-num" id="k-aplic">-</span><span class="tile-rot">citam a UF onde o estudo se aplica</span></div>
-</section>
-
-<section class="grade">
-  <figure class="cartao">
-    <figcaption>Artigos por ano</figcaption>
-    <div id="g-anos" class="grafico"></div>
-  </figure>
-  <figure class="cartao">
-    <figcaption id="t-ranking">Artigos por categoria de produto</figcaption>
-    <div id="g-ranking" class="grafico alto"></div>
-    <p class="nota">Produto conta só quando está no título. Um artigo pode ter mais de um produto.</p>
-  </figure>
-</section>
-
-<section class="cartao">
-  <div class="cab-mapa">
-    <h2>Onde</h2>
-    <div class="alternar" role="radiogroup" aria-label="Papel territorial">
-      <button type="button" data-papel="origem" class="ativo" aria-pressed="true">Origem (afiliação)</button>
-      <button type="button" data-papel="aplicacao" aria-pressed="false">Aplicação (citada no título ou resumo)</button>
+<div class="viz-root conversa">
+<section class="cartao" id="pergunte">
+  <p class="nota" id="p-indisponivel" hidden>A busca por perguntas ainda está sendo preparada.</p>
+  <div class="p-corpo">
+    <section class="filtros p-filtros" aria-label="Recorte da busca">
+      <label>Categoria <select id="f-categoria"><option value="">Todas</option></select></label>
+      <label>Produto <select id="f-produto"><option value="">Todos</option></select></label>
+      <label>De <select id="f-ano-ini"></select></label>
+      <label>Até <select id="f-ano-fim"></select></label>
+      <span id="p-recorte" class="status">Carregando a base...</span>
+    </section>
+    <form id="p-form" class="busca">
+      <input id="p-texto" type="text" placeholder="Ex.: o que se pesquisou sobre ferrugem do café no Cerrado?" aria-label="Sua pergunta">
+      <button id="p-enviar" type="submit" disabled>Perguntar</button>
+    </form>
+    <div class="sugestoes" aria-label="Sugestões de pergunta">
+      <button type="button">Quais métodos foram usados para controlar a ferrugem do café?</button>
+      <button type="button">O que se estudou sobre integração lavoura-pecuária no Cerrado?</button>
+      <button type="button">Como a seca afeta a produtividade da soja?</button>
+      <button type="button">Que pesquisas tratam de bem-estar de bovinos leiteiros?</button>
+    </div>
+    <div id="p-saida" hidden>
+      <p class="pergunta-eco" id="p-pergunta-eco"></p>
+      <section id="p-numeros" class="p-numeros" aria-label="Em números" hidden></section>
+      <section class="p-bloco-resposta" aria-live="polite">
+        <p class="rotulo-rapida">Resposta rápida · frases dos artigos mais próximos da sua pergunta</p>
+        <ul id="p-rapida" class="p-rapida"></ul>
+        <div id="p-resposta" class="p-resposta" hidden></div>
+        <div class="p-acoes">
+          <button type="button" id="p-ia-botao" class="botao-ia" hidden>Escrever resposta com IA</button>
+          <span id="p-ia-aviso" class="nota" hidden>A resposta escrita precisa de WebGPU (Chrome ou Edge atualizados).</span>
+        </div>
+      </section>
+      <div id="p-compartilhar" class="p-compartilhar" hidden>
+        <span>Compartilhar esta resposta</span>
+        <button type="button" id="p-copiar">Copiar</button>
+        <button type="button" id="p-email">E-mail</button>
+        <button type="button" id="p-whatsapp">WhatsApp</button>
+        <button type="button" id="p-nova" class="nova">Nova pergunta</button>
+      </div>
+      <h3>Artigos usados</h3>
+      <ol id="p-fontes" class="p-fontes"></ol>
+      <div id="p-mais-bloco" hidden>
+        <h3 id="p-mais-titulo" hidden>Outros artigos próximos da pergunta</h3>
+        <ol id="p-mais" class="p-fontes p-mais"></ol>
+        <button type="button" id="p-mais-botao" class="mais">Mostrar mais 20 artigos próximos</button>
+      </div>
+      <p class="nota">A resposta rápida reúne frases dos títulos e resumos dos artigos, sem reescrever. A resposta com IA é escrita por um modelo de linguagem a partir desses mesmos artigos e pode conter erros: confira sempre nos artigos.</p>
     </div>
   </div>
-  <div class="mapa-wrap">
-    <div id="mapa" class="mapa" aria-label="Artigos por UF"></div>
-    <div id="mapa-legenda" class="legenda"></div>
-  </div>
-  <p class="nota" id="nota-mapa">Contagem inteira: um artigo conta em cada UF das suas instituições.</p>
-</section>
-
-<section class="cartao">
-  <h2>Buscar artigos</h2>
-  <form id="busca" class="busca">
-    <input id="q" type="search" placeholder="Palavra no título, por exemplo: ferrugem, irrigação, Meloidogyne" aria-label="Buscar no título">
-    <button type="submit">Buscar</button>
-  </form>
-  <p class="nota" id="busca-info">A busca respeita os filtros acima e mostra até 100 artigos, os mais citados primeiro.</p>
-  <div class="tabela-wrap"><table id="resultados" hidden>
-    <thead><tr><th>Ano</th><th>Título</th><th>Produtos</th><th>UF de origem</th><th class="num">Citações</th></tr></thead>
-    <tbody></tbody>
-  </table></div>
 </section>
 
 <footer>
-  <p>Protótipo. Produtos identificados por dicionário no título; UF de origem pela afiliação (OpenAlex e ROR); UF de aplicação por menção explícita no título ou resumo. Ausência de registro não significa ausência de pesquisa.</p>
+  <p>Como funciona: se a pergunta cita um produto do dicionário (como café ou soja), os números aparecem na hora, contados na base com o mesmo critério da página de indicadores. Depois a pergunta vira um vetor (modelo multilingual-e5-base) e é comparada com os vetores dos títulos e resumos; a resposta rápida mostra as frases dos títulos e resumos desses artigos mais parecidas com a pergunta. Se você pedir, os 6 artigos mais próximos vão para o modelo de linguagem (Gemma ou Qwen, via WebLLM), que escreve a resposta só com eles. O modelo é baixado uma vez e fica guardado no navegador. Resposta automática: confira sempre nos artigos.</p>
 </footer>
 </div>
-<div id="tooltip" class="tooltip" hidden></div>
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
-<script type="module" src="app.js"></script>
+<script type="module" src="pergunte.js"></script>
 </body>
 </html>

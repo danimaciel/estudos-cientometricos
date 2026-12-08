@@ -22,12 +22,14 @@ async function iniciar() {
     desenharMapa();
   });
   $("busca").onsubmit = (e) => { e.preventDefault(); buscar(); };
+  $("mais-artigos").onclick = () => buscar(true);
 
   graficos.anos = echarts.init($("g-anos"));
   graficos.ranking = echarts.init($("g-ranking"));
   addEventListener("resize", () => Object.values(graficos).forEach((g) => g.resize()));
   $("status").textContent = "";
   await atualizar();
+  if (location.hash === "#artigos") { await buscar(); $("artigos").scrollIntoView(); }
 }
 
 async function atualizar() {
@@ -61,7 +63,7 @@ async function atualizar() {
   desenharRanking(rank);
   await desenharMapa();
   $("status").textContent = "";
-  if ($("q").value.trim()) buscar();
+  if (!$("resultados").hidden || $("q").value.trim()) await buscar();
 }
 
 function eixoBase() {
@@ -147,24 +149,29 @@ function dica(ev, conteudo) {
   t.style.left = ev.clientX + 14 + "px"; t.style.top = ev.clientY + 14 + "px";
 }
 
-async function buscar() {
+let pagina = 0;
+async function buscar(mais = false) {
   const q = $("q").value.trim();
   const tab = $("resultados");
-  if (!q) { tab.hidden = true; return; }
-  const termos = q.split(/\s+/).filter(Boolean).map((t) => `titulo ilike '%${esc(t)}%'`).join(" and ");
-  const w = `${onde()} and ${termos}`;
+  pagina = mais ? pagina + 1 : 0;
+  const termos = q.split(/\s+/).filter(Boolean).map((t) => `and titulo ilike '%${esc(t)}%'`).join(" ");
+  const w = `${onde()} ${termos}`;
   const [{ n }] = await linhas(`select count(*)::int n from a ${w}`);
   const res = await linhas(`select ano::int ano, titulo, doi, id, produtos, uf_origem, citacoes::int citacoes
-                            from a ${w} order by citacoes desc nulls last limit 100`);
-  $("busca-info").textContent = `${fmt.format(n)} artigos com "${q}" no título${n > 100 ? "; mostrando os 100 mais citados" : ""}.`;
-  tab.querySelector("tbody").innerHTML = res.map((r) => {
+                            from a ${w} order by citacoes desc nulls last, ano desc limit 100 offset ${pagina * 100}`);
+  const mostrados = Math.min(n, (pagina + 1) * 100);
+  $("busca-info").textContent = `${fmt.format(n)} artigos${q ? ` com "${q}" no título` : " no recorte"}; mostrando ${fmt.format(mostrados)}, os mais citados primeiro.`;
+  const corpo = res.map((r) => {
     const link = r.doi ? `https://doi.org/${r.doi}` : `https://openalex.org/${r.id}`;
     const prods = (r.produtos?.toArray?.() ?? r.produtos ?? []).map(nome).join(", ");
     const ufs = (r.uf_origem?.toArray?.() ?? r.uf_origem ?? []).join(", ");
     return `<tr><td>${r.ano}</td><td><a href="${html(link)}" target="_blank" rel="noopener">${html(r.titulo)}</a></td>
             <td>${html(prods)}</td><td>${html(ufs)}</td><td class="num">${fmt.format(r.citacoes ?? 0)}</td></tr>`;
   }).join("");
-  tab.hidden = res.length === 0;
+  const tbody = tab.querySelector("tbody");
+  tbody.innerHTML = mais ? tbody.innerHTML + corpo : corpo;
+  tab.hidden = n === 0;
+  $("mais-artigos").hidden = mostrados >= n;
 }
 
 iniciar().catch((e) => { $("status").textContent = "Erro ao carregar a base: " + e.message; console.error(e); });
