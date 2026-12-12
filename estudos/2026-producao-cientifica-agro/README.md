@@ -14,7 +14,7 @@ Onde a agricultura nacional tem destaque é justamente onde a PD&I agrícola mai
 |---|---|---|
 | OpenAlex | `primary_topic.field.id:11` (Agricultural and Biological Sciences), afiliação BR, 2014-2025 | produção científica por produto, origem e aplicação |
 | apc_agro | mesmo filtro, 2014-2024, 193.202 artigos (coleta de 2026) | reaproveitado só para leitura |
-| IBGE/SIDRA | PAM 5457, PPM 3939 e 74, PEVS 289 e 291; Brasil e UF, mesmos anos das publicações | produção (quantidade e valor) |
+| IBGE/SIDRA | PAM 5457, PPM 74, 3940 e 3939, PEVS 289 e 291; Brasil, regiões e UF, 2014-2025 | valor da produção (efetivo nos rebanhos) |
 | Comex Stat (MDIC) | exportação por NCM, mesmos anos | exportação (a confirmar se entra) |
 
 ## Método
@@ -26,7 +26,7 @@ Onde a agricultura nacional tem destaque é justamente onde a PD&I agrícola mai
 3. **Origem territorial.** UF/região das instituições dos autores (afiliação), pelo método do apc_agro
    (OpenAlex > ROR > UF). Ver `comum/territorio/`.
 4. **Aplicação territorial.** Para onde o estudo é: menções a UF, bioma, região ou município no título e resumo.
-5. **Produção (IBGE).** Quantidade e valor por produto, UF e ano.
+5. **Produção (IBGE).** Valor da produção por produto, UF e ano (`scripts/06` a `08`); rebanhos só com efetivo.
 6. **Cruzamento e visualizações.** Artigos por produto x produção/valor/exportação; por UF (origem e
    aplicação); evolução 2014-2025.
 7. **Regressão.** Unidade: produto x UF x ano (ou produto x ano). Variável de controle a decidir.

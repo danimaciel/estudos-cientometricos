@@ -7,6 +7,7 @@ Coleta no SIDRA (`https://apisidra.ibge.gov.br/values/...`), segundo a skill `ib
 | 5457 | PAM | área plantada/colhida, quantidade e valor da produção, lavouras | c782 |
 | 3939 | PPM | efetivo dos rebanhos | c79 |
 | 74 | PPM | produção de origem animal (leite, ovos, mel) | c80 |
+| 3940 | PPM | aquicultura, quantidade e valor | c654 |
 | 289 | PEVS | extração vegetal | c193 |
 | 291 | PEVS | silvicultura | c194 |
 
@@ -19,3 +20,6 @@ Exportação não está no IBGE: vem do Comex Stat (MDIC), por NCM/SH4, e entra 
 estudo precisar.
 
 A coleta roda localmente ou no GitHub Actions; alguns ambientes de nuvem não alcançam o IBGE.
+
+Acesso à API em `sidra.py` (função `coletar`), com novas tentativas para 5xx e queda de conexão e conversão
+dos símbolos (`X`, `-`, `..`).
