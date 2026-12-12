@@ -68,7 +68,36 @@ function mapinha(porUf) {
     return `<div class="uf-mini" style="grid-column:${c + 1};grid-row:${l + 1};background:${cor(n)};color:${escuro ? "#fff" : "var(--text-primary)"}"
       title="${uf}: ${fmt.format(n)} artigos">${uf}</div>`;
   }).join("");
-  return `<div class="mapinha" role="img" aria-label="Artigos por UF de origem">${celulas}</div>`;
+  return `<div class="mapinha" role="img" aria-label="Artigos por UF de origem" data-uf='${JSON.stringify(porUf)}'>${celulas}</div>`;
+}
+
+// Mapa pequeno com a malha das UFs (ECharts); sem a malha, fica a grade de quadrados.
+let malha;
+function carregarMalha() {
+  malha ||= (window.echarts ? fetch("dados/brasil/uf.geojson").then((r) => (r.ok ? r.json() : null))
+    .then((g) => { if (g) echarts.registerMap("BR", g); return !!g; }).catch(() => false) : Promise.resolve(false));
+  return malha;
+}
+
+async function desenharMapinhas(el) {
+  if (!(await carregarMalha())) return;
+  el.querySelectorAll(".mapinha").forEach((div) => {
+    const porUf = JSON.parse(div.dataset.uf);
+    const max = Math.max(1, ...Object.values(porUf));
+    const passos = [1, 2, 3, 4, 5, 6, 7].map((i) => css(`--seq-${i}`));
+    const cor = (n) => (!n ? css("--seq-0") : passos[Math.min(6, Math.floor(Math.sqrt(n / max) * 7))]);
+    div.innerHTML = ""; div.className = "mapinha-geo";
+    const g = echarts.init(div);
+    g.setOption({
+      tooltip: { trigger: "item", formatter: (p) => `<b>${p.name}</b>: ${fmt.format(porUf[p.name] || 0)} artigos` },
+      series: [{ type: "map", map: "BR", nameProperty: "sigla", roam: false, aspectScale: 0.95, selectedMode: false,
+        layoutCenter: ["50%", "50%"], layoutSize: "100%", label: { show: false },
+        itemStyle: { borderColor: "#ffffff", borderWidth: 0.6 },
+        emphasis: { label: { show: false }, itemStyle: { borderColor: css("--text-primary"), borderWidth: 1.5 } },
+        data: Object.keys(GRADE).map((uf) => ({ name: uf, value: porUf[uf] || 0, itemStyle: { areaColor: cor(porUf[uf] || 0) },
+          emphasis: { itemStyle: { areaColor: cor(porUf[uf] || 0) } } })) }],
+    });
+  });
 }
 
 function topLista(itens, rotulo) {
@@ -124,6 +153,7 @@ export async function quadroProduto(produto, outros) {
       <figure><figcaption>Instituições que mais publicam</figcaption><div id="p-inst"><p class="nota">Carregando...</p></div></figure>
     </div>`;
   el.hidden = false;
+  desenharMapinhas(el);
   el.querySelectorAll(".tambem button").forEach((b) => (b.onclick = () =>
     quadroProduto(b.dataset.produto, [produto, ...outros.filter((o) => o !== b.dataset.produto)])));
   instituicoes(`select id from a ${where}`);
@@ -133,9 +163,21 @@ async function instituicoes(sub) {
   const alvo = $("p-inst");
   const ok = await abrirInstituicoes();
   if (ok === null) { alvo.innerHTML = `<p class="nota">Lista de instituições indisponível.</p>`; return; }
-  const r = await linhas(`select instituicao, count(distinct id)::int n from inst where id in (${sub})
-                          and instituicao is not null group by instituicao order by n desc limit 5`);
-  if ($("p-inst") === alvo) alvo.innerHTML = topLista(r, "instituicao");
+  // A OpenAlex registra a sede e cada unidade da Embrapa como instituições separadas: somamos em "Embrapa"
+  // (cada artigo conta uma vez) e as unidades abrem logo abaixo.
+  const r = await linhas(`select case when instituicao ilike 'embrapa%' then 'Embrapa' else instituicao end inst,
+                          count(distinct id)::int n from inst where id in (${sub}) and instituicao is not null
+                          group by 1 order by n desc limit 5`);
+  const unidades = await linhas(`select instituicao, count(distinct id)::int n from inst where id in (${sub})
+                                 and instituicao ilike 'embrapa%' group by 1 order by n desc`);
+  if ($("p-inst") !== alvo) return;
+  if (!r.length) { alvo.innerHTML = `<p class="nota">Sem dados.</p>`; return; }
+  const nomeUnidade = (u) => (u === "Embrapa" ? "Embrapa (sem unidade informada)" : u.replace(/^Embrapa /, ""));
+  alvo.innerHTML = `<ol class="top">${r.map((t) => t.inst === "Embrapa" && unidades.length > 1
+    ? `<li class="embrapa"><details><summary><span>Embrapa <small>(${unidades.length} unidades)</small></span><b>${fmt.format(t.n)}</b></summary>
+        <ul>${unidades.map((u) => `<li><span>${html(nomeUnidade(u.instituicao))}</span><b>${fmt.format(u.n)}</b></li>`).join("")}</ul></details></li>`
+    : `<li><span>${html(t.inst)}</span><b>${fmt.format(t.n)}</b></li>`).join("")}</ol>
+    <p class="nota">Embrapa somada: sede e unidades, cada artigo conta uma vez.</p>`;
 }
 
 export async function quadroProximos(ls) {
@@ -161,4 +203,5 @@ export async function quadroProximos(ls) {
       return `<li><a href="${html(link)}" target="_blank" rel="noopener">${html(a.titulo)}</a> <span class="meta">${a.ano} · ${fmt.format(cit[a.linha] ?? 0)} citações</span></li>`;
     }).join("")}</ol></figure>`;
   el.hidden = false;
+  desenharMapinhas(el);
 }
