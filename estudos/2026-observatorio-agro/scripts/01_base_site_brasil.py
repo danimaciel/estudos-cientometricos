@@ -6,7 +6,10 @@ Produtos contam como foco só no título (mesma regra do estudo). Uso, da raiz d
 
     python -I estudos/2026-observatorio-agro/scripts/01_base_site_brasil.py
 """
+import csv
 import json
+import re
+import unicodedata
 from pathlib import Path
 
 import duckdb
@@ -18,7 +21,46 @@ TERRIT = RAIZ / "comum/territorio"
 SAIDA = RAIZ / "estudos/2026-observatorio-agro/dados/site/brasil"
 SAIDA.mkdir(parents=True, exist_ok=True)
 
+EMBRAPA_GENERICA = "I199691007"
+
+
+def sem_acento(t):
+    return "".join(ch for ch in unicodedata.normalize("NFD", t) if unicodedata.category(ch) != "Mn").lower()
+
+
+def unidades_embrapa(con):
+    """Unidade da Embrapa quando a OpenAlex registra só "Embrapa": procura no texto bruto da afiliação o nome da
+    unidade (em português, inglês ou sigla antiga) e, sem isso, a cidade-sede de uma unidade única. Cidade com
+    várias unidades (Brasília, Campinas, São Carlos, Rio de Janeiro) dá só a UF. Sem pista, fica sem unidade e
+    sem UF, em vez de cair na sede (DF)."""
+    tab = list(csv.DictReader((TERRIT / "embrapa_unidades_uf.csv").open(encoding="utf-8")))
+    regras = [(u, re.compile(u["regex_texto"])) for u in tab]
+    por_cidade = {}
+    for u in tab:
+        por_cidade.setdefault(sem_acento(u["cidade_sede"]), []).append(u)
+    cidades = [(re.compile(r"\b" + re.escape(k) + r"\b"), v) for k, v in por_cidade.items()]
+    pares = con.execute(f"""select id, afiliacao_texto from read_csv('{ESTUDO}/base/artigo_instituicao_*.csv.gz',
+                            union_by_name = true) where instituicao_id = '{EMBRAPA_GENERICA}'""").fetchall()
+    saida = []
+    for wid, texto in pares:
+        t = sem_acento(texto or "")
+        achado = next((u for u, rx in regras if rx.search(t)), None)
+        if achado:
+            saida.append((wid, "Embrapa " + achado["unidade"], achado["cidade_sede"], achado["uf"], "nome"))
+            continue
+        uni = next((v for rx, v in cidades if rx.search(t)), None)
+        if uni and len(uni) == 1:
+            saida.append((wid, "Embrapa " + uni[0]["unidade"], uni[0]["cidade_sede"], uni[0]["uf"], "cidade"))
+        elif uni:
+            saida.append((wid, "Embrapa", uni[0]["cidade_sede"], uni[0]["uf"], "cidade_varias_unidades"))
+        else:
+            saida.append((wid, "Embrapa", None, None, "sem_pista"))
+    con.execute("create table emb (id varchar, instituicao varchar, cidade varchar, uf varchar, via varchar)")
+    con.executemany("insert into emb values (?, ?, ?, ?, ?)", saida)
+
+
 c = duckdb.connect()
+unidades_embrapa(c)
 c.execute(f"""
 create table artigos as
 select id, doi, ano, tipo, idioma, titulo, fonte, fonte_issn_l, oa_status, is_oa, citacoes, fwci,
@@ -60,9 +102,14 @@ left join regiao using (id) left join bioma using (id)
 order by ano, id;
 
 create table inst as
-select ai.id, ai.ano, ai.instituicao_id, ai.ror, ai.instituicao, ai.tipo_instituicao, ib.cidade, ib.uf
+select ai.id, ai.ano, ai.instituicao_id, ai.ror,
+       case when ai.instituicao_id = '{EMBRAPA_GENERICA}' then e.instituicao else ai.instituicao end as instituicao,
+       ai.tipo_instituicao,
+       case when ai.instituicao_id = '{EMBRAPA_GENERICA}' then e.cidade else ib.cidade end as cidade,
+       case when ai.instituicao_id = '{EMBRAPA_GENERICA}' then e.uf else ib.uf end as uf
 from read_csv('{ESTUDO}/base/artigo_instituicao_*.csv.gz', union_by_name = true) ai
 left join read_csv('{TERRIT}/instituicoes_br.csv') ib using (instituicao_id)
+left join (select distinct * exclude (via) from emb) e on ai.instituicao_id = '{EMBRAPA_GENERICA}' and e.id = ai.id
 where ai.pais = 'BR' and ai.id in (select id from artigos)
 order by ai.ano, ai.id;
 """)
@@ -76,6 +123,7 @@ resumo = {
     "com_uf_origem": c.execute("select count(*) from site where uf_origem is not null").fetchone()[0],
     "com_uf_aplicacao": c.execute("select count(*) from site where uf_aplicacao is not null").fetchone()[0],
     "pares_artigo_instituicao_br": c.execute("select count(*) from inst").fetchone()[0],
+    "embrapa_generica_por_via": dict(c.execute("select via, count(*) from emb group by via order by 2 desc").fetchall()),
     "mb_artigos": round((SAIDA / "artigos.parquet").stat().st_size / 1e6, 1),
     "mb_artigo_instituicao": round((SAIDA / "artigo_instituicao.parquet").stat().st_size / 1e6, 1),
 }
