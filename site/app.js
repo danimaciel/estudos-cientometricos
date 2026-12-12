@@ -9,7 +9,20 @@ const pct = (x) => (x * 100).toLocaleString("pt-BR", { maximumFractionDigits: 0 
 const css = (v) => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(v).trim();
 
 let papel = "origem";
+let temMalha = false;
 const graficos = {};
+
+// Mapa de verdade com a malha das UFs do IBGE; sem a malha, fica o mapa em grade.
+async function carregarMalha() {
+  try {
+    const r = await fetch("dados/brasil/uf.geojson");
+    if (!r.ok) return;
+    echarts.registerMap("BR", await r.json());
+    $("mapa").className = "mapa-geo";
+    graficos.mapa = echarts.init($("mapa"));
+    temMalha = true;
+  } catch (e) { console.warn("Malha das UFs indisponível; usando a grade.", e); }
+}
 
 async function iniciar() {
   await abrirBase();
@@ -24,6 +37,8 @@ async function iniciar() {
   $("busca").onsubmit = (e) => { e.preventDefault(); buscar(); };
   $("mais-artigos").onclick = () => buscar(true);
 
+  await carregarMalha();
+  await carregarProducao();
   graficos.anos = echarts.init($("g-anos"));
   graficos.ranking = echarts.init($("g-ranking"));
   addEventListener("resize", () => Object.values(graficos).forEach((g) => g.resize()));
@@ -108,39 +123,131 @@ function desenharRanking(dados) {
   }, true);
 }
 
+// Produção do IBGE (PAM, PPM, PEVS) por produto, UF e ano; só aparece no mapa quando há produto escolhido.
+let temProducao = false;
+const produtosComProducao = new Set();
+
+async function carregarProducao() {
+  try {
+    const base = new URL("dados/brasil/", location.href).href;
+    await linhas(`create table prod as select * from read_csv('${base}producao_uf.csv',
+                  types={'valor_mil_reais':'DOUBLE','efetivo_cabecas':'DOUBLE','ano':'INTEGER'})`);
+    for (const r of await linhas("select distinct produto from prod")) produtosComProducao.add(r.produto);
+    temProducao = produtosComProducao.size > 0;
+  } catch (e) { console.warn("Produção do IBGE indisponível.", e); }
+}
+
+function ajustarBotaoProducao() {
+  const b = document.querySelector('.alternar button[data-papel="producao"]');
+  if (!b) return;
+  const pode = temProducao && estado.produto && produtosComProducao.has(estado.produto);
+  b.hidden = !pode;
+  if (!pode && papel === "producao") {
+    papel = "origem";
+    document.querySelectorAll(".alternar button").forEach((x) => {
+      const on = x.dataset.papel === "origem";
+      x.classList.toggle("ativo", on); x.setAttribute("aria-pressed", on);
+    });
+  }
+}
+
+const fmt1 = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+function valorTxt(n, rebanho) {
+  if (rebanho) return n >= 1e6 ? `${fmt1.format(n / 1e6)} mi de cabeças` : `${fmt.format(Math.round(n))} cabeças`;
+  const reais = n * 1000;
+  return reais >= 1e9 ? `R$ ${fmt1.format(reais / 1e9)} bi` : reais >= 1e6 ? `R$ ${fmt1.format(reais / 1e6)} mi` : `R$ ${fmt.format(Math.round(reais))}`;
+}
+
 async function desenharMapa() {
-  const col = papel === "origem" ? "uf_origem" : "uf_aplicacao";
-  const dados = await linhas(`select uf, count(*)::int n from (select unnest(${col}) uf from a ${onde()}) group by uf`);
-  const [{ total }] = await linhas(`select count(*)::int total from a ${onde()} and ${col} is not null`);
+  ajustarBotaoProducao();
+  const producao = papel === "producao";
+  let dados, total, rotuloN, legenda, nota, artPorUf = {}, totalArt = 0, rebanho = false;
+  if (producao) {
+    const p = esc(estado.produto);
+    const [{ v }] = await linhas(`select count(valor_mil_reais)::int v from prod where produto = '${p}'`);
+    rebanho = v === 0;
+    const medida = rebanho ? "avg(efetivo_cabecas)" : "sum(valor_mil_reais)";
+    const [{ fim }] = await linhas(`select max(ano)::int fim from prod where produto = '${p}'`);
+    const anoFim = Math.min(estado.anoFim, fim);
+    dados = (await linhas(`select uf, ${medida}::double n from prod where produto = '${p}' and ano between ${estado.anoIni} and ${anoFim}
+                           group by uf having n > 0`));
+    total = dados.reduce((s, d) => s + d.n, 0);
+    const art = await linhas(`select uf, count(*)::int n from (select unnest(uf_origem) uf from a ${onde()}) group by uf`);
+    artPorUf = Object.fromEntries(art.map((d) => [d.uf, d.n]));
+    const [{ t }] = await linhas(`select count(*)::int t from a ${onde()} and uf_origem is not null`);
+    totalArt = t;
+    const periodo = estado.anoIni === anoFim ? `${anoFim}` : `${estado.anoIni} a ${anoFim}`;
+    const fonte = rebanho ? "efetivo médio de cabeças, IBGE (PPM)" : "valor da produção somado, IBGE (PAM, PPM ou PEVS)";
+    legenda = `${rebanho ? "Rebanho" : "Valor da produção"} de ${html(nome(estado.produto).toLowerCase())} por UF, ${periodo} (escala de raiz quadrada)`;
+    rotuloN = (n) => valorTxt(n, rebanho);
+    nota = `Produção: ${fonte}, em reais correntes. A lista compara a participação de cada UF na produção com a participação nos artigos (UF de origem dos autores).`;
+  } else {
+    const col = papel === "origem" ? "uf_origem" : "uf_aplicacao";
+    dados = await linhas(`select uf, count(*)::int n from (select unnest(${col}) uf from a ${onde()}) group by uf`);
+    [{ total }] = await linhas(`select count(*)::int total from a ${onde()} and ${col} is not null`);
+    legenda = "Artigos por UF (escala de raiz quadrada)";
+    rotuloN = (n) => `${fmt.format(n)} artigos`;
+    nota = papel === "origem"
+      ? "Origem: UF das instituições dos autores. Contagem inteira: um artigo conta em cada UF das suas instituições."
+      : "Aplicação: UF, município ou \"Cidade, UF\" citados no título ou no resumo. Só cerca de um quarto dos artigos cita o lugar.";
+  }
   const porUf = Object.fromEntries(dados.map((d) => [d.uf, d.n]));
   const max = Math.max(1, ...dados.map((d) => d.n));
   const passos = [1, 2, 3, 4, 5, 6, 7].map((i) => css(`--seq-${i}`));
   const cor = (n) => !n ? css("--seq-0") : passos[Math.min(6, Math.floor(Math.sqrt(n / max) * 7))];
   const claro = (n) => n && Math.sqrt(n / max) * 7 >= 3.5;
-
-  const mapa = $("mapa");
-  mapa.innerHTML = "";
-  for (const [uf, [c, l]] of Object.entries(GRADE)) {
+  const partes = (uf) => {
     const n = porUf[uf] || 0;
-    const el = document.createElement("div");
-    el.className = "uf";
-    el.style.gridColumn = c + 1; el.style.gridRow = l + 1;
-    el.style.background = cor(n);
-    el.style.color = claro(n) ? "#ffffff" : css("--text-primary");
-    el.innerHTML = `${uf}<small>${fmt.format(n)}</small>`;
-    el.setAttribute("aria-label", `${uf}: ${fmt.format(n)} artigos`);
-    el.onmousemove = (ev) => dica(ev, `<b>${uf}</b><br>${fmt.format(n)} artigos`);
-    el.onmouseleave = () => ($("tooltip").hidden = true);
-    mapa.appendChild(el);
+    let t = rotuloN(n);
+    if (producao) t += ` (${pct(n / Math.max(1, total))} do Brasil)<br>${fmt.format(artPorUf[uf] || 0)} artigos (${pct((artPorUf[uf] || 0) / Math.max(1, totalArt))})`;
+    return t;
+  };
+
+  if (temMalha) {
+    const nomes = Object.fromEntries(echarts.getMap("BR").geoJSON.features.map((f) => [f.properties.sigla, f.properties.nome]));
+    graficos.mapa.setOption({
+      tooltip: { trigger: "item", formatter: (p) => `<b>${html(nomes[p.name] || p.name)}</b><br>${partes(p.name)}` },
+      series: [{
+        type: "map", map: "BR", nameProperty: "sigla", roam: false, aspectScale: 0.95, layoutCenter: ["50%", "50%"], layoutSize: "98%",
+        selectedMode: false,
+        itemStyle: { borderColor: "#ffffff", borderWidth: 1 },
+        label: { show: true, fontSize: 10, fontWeight: 600, formatter: (p) => p.name },
+        labelLayout: { hideOverlap: true },
+        emphasis: { itemStyle: { borderColor: css("--text-primary"), borderWidth: 2 }, label: { show: true } },
+        data: Object.keys(GRADE).map((uf) => {
+          const n = porUf[uf] || 0;
+          const tinta = claro(n) ? "#ffffff" : css("--text-primary");
+          return { name: uf, value: n, itemStyle: { areaColor: cor(n) }, label: { color: tinta },
+                   emphasis: { itemStyle: { areaColor: cor(n) }, label: { color: tinta } } };
+        }),
+      }],
+    }, true);
+  } else {
+    const mapa = $("mapa");
+    mapa.innerHTML = "";
+    for (const [uf, [c, l]] of Object.entries(GRADE)) {
+      const n = porUf[uf] || 0;
+      const el = document.createElement("div");
+      el.className = "uf";
+      el.style.gridColumn = c + 1; el.style.gridRow = l + 1;
+      el.style.background = cor(n);
+      el.style.color = claro(n) ? "#ffffff" : css("--text-primary");
+      el.innerHTML = `${uf}<small>${producao ? pct(n / Math.max(1, total)) : fmt.format(n)}</small>`;
+      el.setAttribute("aria-label", `${uf}: ${rotuloN(n)}`);
+      el.onmousemove = (ev) => dica(ev, `<b>${uf}</b><br>${partes(uf)}`);
+      el.onmouseleave = () => ($("tooltip").hidden = true);
+      mapa.appendChild(el);
+    }
   }
-  const top = dados.sort((x, y) => y.n - x.n).slice(0, 5);
-  $("mapa-legenda").innerHTML = `Artigos por UF (escala de raiz quadrada)
+  const top = [...dados].sort((x, y) => y.n - x.n).slice(0, 5);
+  const resumo = producao
+    ? `Participação na produção e nos artigos<ol>${top.map((t) => `<li>${t.uf}: ${pct(t.n / Math.max(1, total))} da produção · ${pct((artPorUf[t.uf] || 0) / Math.max(1, totalArt))} dos artigos</li>`).join("")}</ol>`
+    : `${fmt.format(total)} artigos com UF identificada<ol>${top.map((t) => `<li>${t.uf}: ${fmt.format(t.n)}</li>`).join("")}</ol>`;
+  $("mapa-legenda").innerHTML = `${legenda}
     <div class="barra">${passos.map((p) => `<span style="background:${p}"></span>`).join("")}</div>
-    <div class="extremos"><span>poucos</span><span>${fmt.format(max)}</span></div>
-    <div class="top-ufs">${fmt.format(total)} artigos com UF identificada<ol>${top.map((t) => `<li>${t.uf}: ${fmt.format(t.n)}</li>`).join("")}</ol></div>`;
-  $("nota-mapa").textContent = papel === "origem"
-    ? "Origem: UF das instituições dos autores. Contagem inteira: um artigo conta em cada UF das suas instituições."
-    : "Aplicação: UF, município ou \"Cidade, UF\" citados no título ou no resumo. Só cerca de um quarto dos artigos cita o lugar.";
+    <div class="extremos"><span>${producao ? "pouco" : "poucos"}</span><span>${producao ? rotuloN(max) : fmt.format(max)}</span></div>
+    <div class="top-ufs">${resumo}</div>`;
+  $("nota-mapa").textContent = nota;
 }
 
 function dica(ev, conteudo) {
