@@ -215,3 +215,7 @@ button.mais:hover { border-color: var(--green-700); color: var(--green-700); }
 .p-compartilhar button { padding: 5px 12px; font-size: 13px; }
 #p-copiar { background: var(--green-700); color: #fff; border-color: var(--green-700); font-weight: 600; }
 .p-compartilhar .nova { font-weight: 600; }
+
+.unidades { margin-top: 8px; font-size: 13px; }
+.unidades summary { cursor: pointer; color: var(--green-700); font-weight: 600; }
+.unidades ol.top { margin-top: 4px; max-height: 220px; overflow-y: auto; }

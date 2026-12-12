@@ -129,13 +129,25 @@ export async function quadroProduto(produto, outros) {
   instituicoes(`select id from a ${where}`);
 }
 
+// A OpenAlex trata cada unidade da Embrapa como uma instituição. No ranking, a Embrapa aparece somada (cada
+// artigo conta uma vez), com as unidades abrindo abaixo.
+const GRUPO = `case when instituicao like 'Embrapa%' then 'Embrapa' else instituicao end`;
+
 async function instituicoes(sub) {
   const alvo = $("p-inst");
   const ok = await abrirInstituicoes();
   if (ok === null) { alvo.innerHTML = `<p class="nota">Lista de instituições indisponível.</p>`; return; }
-  const r = await linhas(`select instituicao, count(distinct id)::int n from inst where id in (${sub})
-                          and instituicao is not null group by instituicao order by n desc limit 5`);
-  if ($("p-inst") === alvo) alvo.innerHTML = topLista(r, "instituicao");
+  const r = await linhas(`select ${GRUPO} instituicao, count(distinct id)::int n from inst where id in (${sub})
+                          and instituicao is not null group by 1 order by n desc limit 5`);
+  let unidades = "";
+  if (r.some((t) => t.instituicao === "Embrapa")) {
+    const u = await linhas(`select case when instituicao = 'Embrapa' then 'Embrapa (sem unidade informada)' else instituicao end instituicao,
+                            count(distinct id)::int n from inst where id in (${sub}) and instituicao like 'Embrapa%'
+                            group by 1 order by n desc`);
+    unidades = `<details class="unidades"><summary>Embrapa por unidade (${u.length})</summary>${topLista(u, "instituicao")}
+      <p class="nota">Um artigo com autores de duas unidades conta em cada uma, mas só uma vez na Embrapa somada.</p></details>`;
+  }
+  if ($("p-inst") === alvo) alvo.innerHTML = topLista(r, "instituicao") + unidades;
 }
 
 export async function quadroProximos(ls) {
