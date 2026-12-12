@@ -4,6 +4,12 @@
   "com_uf_origem": 203376,
   "com_uf_aplicacao": 52498,
   "pares_artigo_instituicao_br": 388429,
+  "embrapa_generica_por_via": {
+    "nome": 6913,
+    "sem_pista": 2224,
+    "cidade": 1133,
+    "cidade_varias_unidades": 402
+  },
   "mb_artigos": 14.4,
   "mb_artigo_instituicao": 3.0
 }
