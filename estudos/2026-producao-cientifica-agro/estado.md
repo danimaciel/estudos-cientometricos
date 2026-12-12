@@ -67,8 +67,8 @@
 
 ## Próximos passos
 
-1. Coletar a produção no IBGE (PAM, PPM, PEVS) por UF e ano, 2014-2024 (2025 ainda não publicado), e
-   decidir se entra exportação (Comex Stat).
+1. ~~Coletar a produção no IBGE (PAM, PPM, PEVS) por UF e ano~~ (feito em 05/12, 2014-2025). Decidir se entra
+   exportação (Comex Stat) e como tratar os rebanhos, que não têm valor no IBGE.
 2. Cruzar produção x artigos por produto e UF, visualizações, e o modelo.
 
 ## 2026-12-04
@@ -96,3 +96,21 @@
 - Recorte article/review: artigos com produto no título passam de 71.919 para 73.625. Bovinos 6.449 -> 9.565,
   mel 1.285 -> 1.401, aquicultura 2.226 -> 2.606; demais produtos sem mudança. Amostras lidas: 12 de 12 em
   bovinos, 12 de 12 em aquicultura, 19 de 20 em mel corretos.
+
+- **Produção do IBGE coletada** (`scripts/06_coleta_ibge.py`, `07_producao_produto_uf.py`, `08_conferencia_ibge.py`),
+  no PC da Daniela às 19h16 (Brasília). PAM 2025 já está publicada, então a série vai de 2014 a 2025, igual à dos
+  artigos. Tabelas: PAM 5457, PPM 74 (leite, ovos, mel), PPM 3940 (aquicultura), PPM 3939 (rebanhos), PEVS 289
+  (extração vegetal) e 291 (silvicultura). Brasil, Grandes Regiões e UFs, já agregados pelo IBGE.
+  - Brutos em `dados/ibge/sidra_*.csv.gz` (1,7 MB); produto x território x ano em
+    `dados/ibge/producao_produto_territorio_ano.csv.gz` (20.528 linhas, 52 produtos); categorias usadas em
+    `dados/ibge/categorias_por_produto.csv`; mapa produto -> categorias em `config/ibge_produtos.csv`.
+  - **Medida**: valor da produção em mil reais correntes (sem deflacionar). Para as lavouras vão também
+    quantidade e área colhida.
+  - **Rebanhos sem valor**: bovinos, suínos, frango, ovinos e caprinos têm só efetivo em cabeças (PPM 3939); a
+    PPM não publica valor dos rebanhos. Leite, ovos, mel e aquicultura têm valor.
+  - Somas de categorias: café só o total (sem somar arábica e canephora); citros = laranja + limão + tangerina;
+    algodão herbáceo + arbóreo; bovinos + bubalinos; erva-mate, castanha de caju e açaí = cultivo (PAM) +
+    extrativismo (PEVS); eucalipto e pinus = carvão + lenha + tora (eucalipto também folha; resina fica fora).
+  - Quebra de série: a PAM só pesquisa açaí cultivado a partir de 2015; em 2014 o açaí é só o extrativo.
+  - Conferência refeita a partir dos brutos: 20.528 valores batem, nenhum sigilo (X) nos níveis Brasil e UF, e
+    a soma das UFs bate com o Brasil em todos os produtos e anos. Acre não aparece na PEVS 291 (silvicultura).

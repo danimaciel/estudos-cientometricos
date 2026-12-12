@@ -1,0 +1,56 @@
+produto,tabela,regex_categoria,medida,obs
+soja,5457,^Soja,valor,
+milho,5457,^Milho \(em gr,valor,sem milho verde
+cana-de-acucar,5457,^Cana-de-a,valor,sem cana para forragem
+algodao,5457,^Algod,valor,herbáceo e arbóreo somados
+arroz,5457,^Arroz,valor,
+feijao,5457,^Feij,valor,
+mandioca,5457,^Mandioca,valor,
+trigo,5457,^Trigo,valor,
+fumo,5457,^Fumo,valor,
+sorgo,5457,^Sorgo,valor,
+aveia,5457,^Aveia,valor,
+cevada,5457,^Cevada,valor,
+amendoim,5457,^Amendoim,valor,
+girassol,5457,^Girassol,valor,
+tomate,5457,^Tomate,valor,
+batata,5457,^Batata-inglesa,valor,
+batata-doce,5457,^Batata-doce,valor,
+cebola,5457,^Cebola,valor,
+alho,5457,^Alho,valor,
+melancia,5457,^Melancia,valor,
+melao,5457,^Mel[ãa]o,valor,
+abacaxi,5457,^Abacaxi,valor,
+cafe,5457,^Caf[ée] \(em gr[ãa]o\)( Total)?$,valor,só o total (arábica e canephora ficam de fora para não contar duas vezes)
+citros,5457,^(Laranja|Lim[ãa]o|Tangerina)$,valor,laranja + limão + tangerina
+banana,5457,^Banana,valor,
+uva,5457,^Uva,valor,
+cacau,5457,^Cacau,valor,
+maca,5457,^Ma[çc][ãa]$,valor,
+mamao,5457,^Mam[ãa]o,valor,
+manga,5457,^Manga$,valor,
+maracuja,5457,^Maracuj,valor,
+coco,5457,^Coco-da-ba,valor,
+pimenta-do-reino,5457,^Pimenta-do-reino,valor,
+borracha,5457,^Borracha,valor,látex coagulado + líquido (PAM); a extração nativa da PEVS fica de fora
+dende,5457,^Dend,valor,
+erva-mate,5457,^Erva-mate,valor,cultivada
+erva-mate,289,^Erva-mate,valor,extrativa
+guarana,5457,^Guaran,valor,
+caju,5457,^Castanha de caju,valor,cultivada
+caju,289,^Castanha-de-caju,valor,extrativa
+acai,5457,^A[çc]a[íi],valor,cultivado (PAM a partir de 2015)
+acai,289,^A[çc]a[íi],valor,extrativo
+leite,74,^Leite,valor,
+ovos,74,^Ovos de galinha,valor,
+mel,74,^Mel de abelha,valor,
+aquicultura,3940,^Total$,valor,"toda a aquicultura (peixes, camarão, moluscos e outros)"
+bovinos,3939,^(Bovino|Bubalino)$,efetivo,sem valor no IBGE; efetivo em cabeças (bovinos + bubalinos)
+suinos,3939,^Su[íi]no( - total)?$,efetivo,sem valor no IBGE; efetivo em cabeças
+frango,3939,^Galin[áa]ceos - total$,efetivo,sem valor no IBGE; efetivo em cabeças (galinhas + frangos + galos + pintos)
+ovinos,3939,^Ovino$,efetivo,sem valor no IBGE; efetivo em cabeças
+caprinos,3939,^Caprino$,efetivo,sem valor no IBGE; efetivo em cabeças
+eucalipto,291,(de eucalipto|^Eucalipto),valor,carvão + lenha + tora de eucalipto + folha
+pinus,291,de pinus,valor,carvão + lenha + tora de pinus; resina fica de fora (não separa espécie)
+castanha-do-para,289,^Castanha-do-par,valor,
+babacu,289,^Baba[çc]u,valor,

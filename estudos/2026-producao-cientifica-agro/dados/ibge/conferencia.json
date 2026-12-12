@@ -1,0 +1,11 @@
+{
+  "valores_conferidos": 20528,
+  "produtos": 52,
+  "linhas_saida": 20528,
+  "uf_fora_da_tabela_ibge": {
+    "eucalipto: Acre": "2014-2025",
+    "pinus: Acre": "2014-2025"
+  },
+  "erros": 0,
+  "exemplos_erro": []
+}

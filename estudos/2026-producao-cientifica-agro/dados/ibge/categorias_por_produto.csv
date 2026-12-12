@@ -1,0 +1,661 @@
+produto,tabela,ano,categorias
+soja,5457,2014,Soja (em grão)
+soja,5457,2015,Soja (em grão)
+soja,5457,2016,Soja (em grão)
+soja,5457,2017,Soja (em grão)
+soja,5457,2018,Soja (em grão)
+soja,5457,2019,Soja (em grão)
+soja,5457,2020,Soja (em grão)
+soja,5457,2021,Soja (em grão)
+soja,5457,2022,Soja (em grão)
+soja,5457,2023,Soja (em grão)
+soja,5457,2024,Soja (em grão)
+soja,5457,2025,Soja (em grão)
+milho,5457,2014,Milho (em grão)
+milho,5457,2015,Milho (em grão)
+milho,5457,2016,Milho (em grão)
+milho,5457,2017,Milho (em grão)
+milho,5457,2018,Milho (em grão)
+milho,5457,2019,Milho (em grão)
+milho,5457,2020,Milho (em grão)
+milho,5457,2021,Milho (em grão)
+milho,5457,2022,Milho (em grão)
+milho,5457,2023,Milho (em grão)
+milho,5457,2024,Milho (em grão)
+milho,5457,2025,Milho (em grão)
+cana-de-acucar,5457,2014,Cana-de-açúcar
+cana-de-acucar,5457,2015,Cana-de-açúcar
+cana-de-acucar,5457,2016,Cana-de-açúcar
+cana-de-acucar,5457,2017,Cana-de-açúcar
+cana-de-acucar,5457,2018,Cana-de-açúcar
+cana-de-acucar,5457,2019,Cana-de-açúcar
+cana-de-acucar,5457,2020,Cana-de-açúcar
+cana-de-acucar,5457,2021,Cana-de-açúcar
+cana-de-acucar,5457,2022,Cana-de-açúcar
+cana-de-acucar,5457,2023,Cana-de-açúcar
+cana-de-acucar,5457,2024,Cana-de-açúcar
+cana-de-acucar,5457,2025,Cana-de-açúcar
+algodao,5457,2014,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+algodao,5457,2015,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+algodao,5457,2016,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+algodao,5457,2017,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+algodao,5457,2018,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+algodao,5457,2019,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+algodao,5457,2020,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+algodao,5457,2021,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+algodao,5457,2022,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+algodao,5457,2023,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+algodao,5457,2024,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+algodao,5457,2025,Algodão arbóreo (em caroço) | Algodão herbáceo (em caroço)
+arroz,5457,2014,Arroz (em casca)
+arroz,5457,2015,Arroz (em casca)
+arroz,5457,2016,Arroz (em casca)
+arroz,5457,2017,Arroz (em casca)
+arroz,5457,2018,Arroz (em casca)
+arroz,5457,2019,Arroz (em casca)
+arroz,5457,2020,Arroz (em casca)
+arroz,5457,2021,Arroz (em casca)
+arroz,5457,2022,Arroz (em casca)
+arroz,5457,2023,Arroz (em casca)
+arroz,5457,2024,Arroz (em casca)
+arroz,5457,2025,Arroz (em casca)
+feijao,5457,2014,Feijão (em grão)
+feijao,5457,2015,Feijão (em grão)
+feijao,5457,2016,Feijão (em grão)
+feijao,5457,2017,Feijão (em grão)
+feijao,5457,2018,Feijão (em grão)
+feijao,5457,2019,Feijão (em grão)
+feijao,5457,2020,Feijão (em grão)
+feijao,5457,2021,Feijão (em grão)
+feijao,5457,2022,Feijão (em grão)
+feijao,5457,2023,Feijão (em grão)
+feijao,5457,2024,Feijão (em grão)
+feijao,5457,2025,Feijão (em grão)
+mandioca,5457,2014,Mandioca
+mandioca,5457,2015,Mandioca
+mandioca,5457,2016,Mandioca
+mandioca,5457,2017,Mandioca
+mandioca,5457,2018,Mandioca
+mandioca,5457,2019,Mandioca
+mandioca,5457,2020,Mandioca
+mandioca,5457,2021,Mandioca
+mandioca,5457,2022,Mandioca
+mandioca,5457,2023,Mandioca
+mandioca,5457,2024,Mandioca
+mandioca,5457,2025,Mandioca
+trigo,5457,2014,Trigo (em grão)
+trigo,5457,2015,Trigo (em grão)
+trigo,5457,2016,Trigo (em grão)
+trigo,5457,2017,Trigo (em grão)
+trigo,5457,2018,Trigo (em grão)
+trigo,5457,2019,Trigo (em grão)
+trigo,5457,2020,Trigo (em grão)
+trigo,5457,2021,Trigo (em grão)
+trigo,5457,2022,Trigo (em grão)
+trigo,5457,2023,Trigo (em grão)
+trigo,5457,2024,Trigo (em grão)
+trigo,5457,2025,Trigo (em grão)
+fumo,5457,2014,Fumo (em folha)
+fumo,5457,2015,Fumo (em folha)
+fumo,5457,2016,Fumo (em folha)
+fumo,5457,2017,Fumo (em folha)
+fumo,5457,2018,Fumo (em folha)
+fumo,5457,2019,Fumo (em folha)
+fumo,5457,2020,Fumo (em folha)
+fumo,5457,2021,Fumo (em folha)
+fumo,5457,2022,Fumo (em folha)
+fumo,5457,2023,Fumo (em folha)
+fumo,5457,2024,Fumo (em folha)
+fumo,5457,2025,Fumo (em folha)
+sorgo,5457,2014,Sorgo (em grão)
+sorgo,5457,2015,Sorgo (em grão)
+sorgo,5457,2016,Sorgo (em grão)
+sorgo,5457,2017,Sorgo (em grão)
+sorgo,5457,2018,Sorgo (em grão)
+sorgo,5457,2019,Sorgo (em grão)
+sorgo,5457,2020,Sorgo (em grão)
+sorgo,5457,2021,Sorgo (em grão)
+sorgo,5457,2022,Sorgo (em grão)
+sorgo,5457,2023,Sorgo (em grão)
+sorgo,5457,2024,Sorgo (em grão)
+sorgo,5457,2025,Sorgo (em grão)
+aveia,5457,2014,Aveia (em grão)
+aveia,5457,2015,Aveia (em grão)
+aveia,5457,2016,Aveia (em grão)
+aveia,5457,2017,Aveia (em grão)
+aveia,5457,2018,Aveia (em grão)
+aveia,5457,2019,Aveia (em grão)
+aveia,5457,2020,Aveia (em grão)
+aveia,5457,2021,Aveia (em grão)
+aveia,5457,2022,Aveia (em grão)
+aveia,5457,2023,Aveia (em grão)
+aveia,5457,2024,Aveia (em grão)
+aveia,5457,2025,Aveia (em grão)
+cevada,5457,2014,Cevada (em grão)
+cevada,5457,2015,Cevada (em grão)
+cevada,5457,2016,Cevada (em grão)
+cevada,5457,2017,Cevada (em grão)
+cevada,5457,2018,Cevada (em grão)
+cevada,5457,2019,Cevada (em grão)
+cevada,5457,2020,Cevada (em grão)
+cevada,5457,2021,Cevada (em grão)
+cevada,5457,2022,Cevada (em grão)
+cevada,5457,2023,Cevada (em grão)
+cevada,5457,2024,Cevada (em grão)
+cevada,5457,2025,Cevada (em grão)
+amendoim,5457,2014,Amendoim (em casca)
+amendoim,5457,2015,Amendoim (em casca)
+amendoim,5457,2016,Amendoim (em casca)
+amendoim,5457,2017,Amendoim (em casca)
+amendoim,5457,2018,Amendoim (em casca)
+amendoim,5457,2019,Amendoim (em casca)
+amendoim,5457,2020,Amendoim (em casca)
+amendoim,5457,2021,Amendoim (em casca)
+amendoim,5457,2022,Amendoim (em casca)
+amendoim,5457,2023,Amendoim (em casca)
+amendoim,5457,2024,Amendoim (em casca)
+amendoim,5457,2025,Amendoim (em casca)
+girassol,5457,2014,Girassol (em grão)
+girassol,5457,2015,Girassol (em grão)
+girassol,5457,2016,Girassol (em grão)
+girassol,5457,2017,Girassol (em grão)
+girassol,5457,2018,Girassol (em grão)
+girassol,5457,2019,Girassol (em grão)
+girassol,5457,2020,Girassol (em grão)
+girassol,5457,2021,Girassol (em grão)
+girassol,5457,2022,Girassol (em grão)
+girassol,5457,2023,Girassol (em grão)
+girassol,5457,2024,Girassol (em grão)
+girassol,5457,2025,Girassol (em grão)
+tomate,5457,2014,Tomate
+tomate,5457,2015,Tomate
+tomate,5457,2016,Tomate
+tomate,5457,2017,Tomate
+tomate,5457,2018,Tomate
+tomate,5457,2019,Tomate
+tomate,5457,2020,Tomate
+tomate,5457,2021,Tomate
+tomate,5457,2022,Tomate
+tomate,5457,2023,Tomate
+tomate,5457,2024,Tomate
+tomate,5457,2025,Tomate
+batata,5457,2014,Batata-inglesa
+batata,5457,2015,Batata-inglesa
+batata,5457,2016,Batata-inglesa
+batata,5457,2017,Batata-inglesa
+batata,5457,2018,Batata-inglesa
+batata,5457,2019,Batata-inglesa
+batata,5457,2020,Batata-inglesa
+batata,5457,2021,Batata-inglesa
+batata,5457,2022,Batata-inglesa
+batata,5457,2023,Batata-inglesa
+batata,5457,2024,Batata-inglesa
+batata,5457,2025,Batata-inglesa
+batata-doce,5457,2014,Batata-doce
+batata-doce,5457,2015,Batata-doce
+batata-doce,5457,2016,Batata-doce
+batata-doce,5457,2017,Batata-doce
+batata-doce,5457,2018,Batata-doce
+batata-doce,5457,2019,Batata-doce
+batata-doce,5457,2020,Batata-doce
+batata-doce,5457,2021,Batata-doce
+batata-doce,5457,2022,Batata-doce
+batata-doce,5457,2023,Batata-doce
+batata-doce,5457,2024,Batata-doce
+batata-doce,5457,2025,Batata-doce
+cebola,5457,2014,Cebola
+cebola,5457,2015,Cebola
+cebola,5457,2016,Cebola
+cebola,5457,2017,Cebola
+cebola,5457,2018,Cebola
+cebola,5457,2019,Cebola
+cebola,5457,2020,Cebola
+cebola,5457,2021,Cebola
+cebola,5457,2022,Cebola
+cebola,5457,2023,Cebola
+cebola,5457,2024,Cebola
+cebola,5457,2025,Cebola
+alho,5457,2014,Alho
+alho,5457,2015,Alho
+alho,5457,2016,Alho
+alho,5457,2017,Alho
+alho,5457,2018,Alho
+alho,5457,2019,Alho
+alho,5457,2020,Alho
+alho,5457,2021,Alho
+alho,5457,2022,Alho
+alho,5457,2023,Alho
+alho,5457,2024,Alho
+alho,5457,2025,Alho
+melancia,5457,2014,Melancia
+melancia,5457,2015,Melancia
+melancia,5457,2016,Melancia
+melancia,5457,2017,Melancia
+melancia,5457,2018,Melancia
+melancia,5457,2019,Melancia
+melancia,5457,2020,Melancia
+melancia,5457,2021,Melancia
+melancia,5457,2022,Melancia
+melancia,5457,2023,Melancia
+melancia,5457,2024,Melancia
+melancia,5457,2025,Melancia
+melao,5457,2014,Melão
+melao,5457,2015,Melão
+melao,5457,2016,Melão
+melao,5457,2017,Melão
+melao,5457,2018,Melão
+melao,5457,2019,Melão
+melao,5457,2020,Melão
+melao,5457,2021,Melão
+melao,5457,2022,Melão
+melao,5457,2023,Melão
+melao,5457,2024,Melão
+melao,5457,2025,Melão
+abacaxi,5457,2014,Abacaxi*
+abacaxi,5457,2015,Abacaxi*
+abacaxi,5457,2016,Abacaxi*
+abacaxi,5457,2017,Abacaxi*
+abacaxi,5457,2018,Abacaxi*
+abacaxi,5457,2019,Abacaxi*
+abacaxi,5457,2020,Abacaxi*
+abacaxi,5457,2021,Abacaxi*
+abacaxi,5457,2022,Abacaxi*
+abacaxi,5457,2023,Abacaxi*
+abacaxi,5457,2024,Abacaxi*
+abacaxi,5457,2025,Abacaxi*
+cafe,5457,2014,Café (em grão) Total
+cafe,5457,2015,Café (em grão) Total
+cafe,5457,2016,Café (em grão) Total
+cafe,5457,2017,Café (em grão) Total
+cafe,5457,2018,Café (em grão) Total
+cafe,5457,2019,Café (em grão) Total
+cafe,5457,2020,Café (em grão) Total
+cafe,5457,2021,Café (em grão) Total
+cafe,5457,2022,Café (em grão) Total
+cafe,5457,2023,Café (em grão) Total
+cafe,5457,2024,Café (em grão) Total
+cafe,5457,2025,Café (em grão) Total
+citros,5457,2014,Laranja | Limão | Tangerina
+citros,5457,2015,Laranja | Limão | Tangerina
+citros,5457,2016,Laranja | Limão | Tangerina
+citros,5457,2017,Laranja | Limão | Tangerina
+citros,5457,2018,Laranja | Limão | Tangerina
+citros,5457,2019,Laranja | Limão | Tangerina
+citros,5457,2020,Laranja | Limão | Tangerina
+citros,5457,2021,Laranja | Limão | Tangerina
+citros,5457,2022,Laranja | Limão | Tangerina
+citros,5457,2023,Laranja | Limão | Tangerina
+citros,5457,2024,Laranja | Limão | Tangerina
+citros,5457,2025,Laranja | Limão | Tangerina
+banana,5457,2014,Banana (cacho)
+banana,5457,2015,Banana (cacho)
+banana,5457,2016,Banana (cacho)
+banana,5457,2017,Banana (cacho)
+banana,5457,2018,Banana (cacho)
+banana,5457,2019,Banana (cacho)
+banana,5457,2020,Banana (cacho)
+banana,5457,2021,Banana (cacho)
+banana,5457,2022,Banana (cacho)
+banana,5457,2023,Banana (cacho)
+banana,5457,2024,Banana (cacho)
+banana,5457,2025,Banana (cacho)
+uva,5457,2014,Uva
+uva,5457,2015,Uva
+uva,5457,2016,Uva
+uva,5457,2017,Uva
+uva,5457,2018,Uva
+uva,5457,2019,Uva
+uva,5457,2020,Uva
+uva,5457,2021,Uva
+uva,5457,2022,Uva
+uva,5457,2023,Uva
+uva,5457,2024,Uva
+uva,5457,2025,Uva
+cacau,5457,2014,Cacau (em amêndoa)
+cacau,5457,2015,Cacau (em amêndoa)
+cacau,5457,2016,Cacau (em amêndoa)
+cacau,5457,2017,Cacau (em amêndoa)
+cacau,5457,2018,Cacau (em amêndoa)
+cacau,5457,2019,Cacau (em amêndoa)
+cacau,5457,2020,Cacau (em amêndoa)
+cacau,5457,2021,Cacau (em amêndoa)
+cacau,5457,2022,Cacau (em amêndoa)
+cacau,5457,2023,Cacau (em amêndoa)
+cacau,5457,2024,Cacau (em amêndoa)
+cacau,5457,2025,Cacau (em amêndoa)
+maca,5457,2014,Maçã
+maca,5457,2015,Maçã
+maca,5457,2016,Maçã
+maca,5457,2017,Maçã
+maca,5457,2018,Maçã
+maca,5457,2019,Maçã
+maca,5457,2020,Maçã
+maca,5457,2021,Maçã
+maca,5457,2022,Maçã
+maca,5457,2023,Maçã
+maca,5457,2024,Maçã
+maca,5457,2025,Maçã
+mamao,5457,2014,Mamão
+mamao,5457,2015,Mamão
+mamao,5457,2016,Mamão
+mamao,5457,2017,Mamão
+mamao,5457,2018,Mamão
+mamao,5457,2019,Mamão
+mamao,5457,2020,Mamão
+mamao,5457,2021,Mamão
+mamao,5457,2022,Mamão
+mamao,5457,2023,Mamão
+mamao,5457,2024,Mamão
+mamao,5457,2025,Mamão
+manga,5457,2014,Manga
+manga,5457,2015,Manga
+manga,5457,2016,Manga
+manga,5457,2017,Manga
+manga,5457,2018,Manga
+manga,5457,2019,Manga
+manga,5457,2020,Manga
+manga,5457,2021,Manga
+manga,5457,2022,Manga
+manga,5457,2023,Manga
+manga,5457,2024,Manga
+manga,5457,2025,Manga
+maracuja,5457,2014,Maracujá
+maracuja,5457,2015,Maracujá
+maracuja,5457,2016,Maracujá
+maracuja,5457,2017,Maracujá
+maracuja,5457,2018,Maracujá
+maracuja,5457,2019,Maracujá
+maracuja,5457,2020,Maracujá
+maracuja,5457,2021,Maracujá
+maracuja,5457,2022,Maracujá
+maracuja,5457,2023,Maracujá
+maracuja,5457,2024,Maracujá
+maracuja,5457,2025,Maracujá
+coco,5457,2014,Coco-da-baía*
+coco,5457,2015,Coco-da-baía*
+coco,5457,2016,Coco-da-baía*
+coco,5457,2017,Coco-da-baía*
+coco,5457,2018,Coco-da-baía*
+coco,5457,2019,Coco-da-baía*
+coco,5457,2020,Coco-da-baía*
+coco,5457,2021,Coco-da-baía*
+coco,5457,2022,Coco-da-baía*
+coco,5457,2023,Coco-da-baía*
+coco,5457,2024,Coco-da-baía*
+coco,5457,2025,Coco-da-baía*
+pimenta-do-reino,5457,2014,Pimenta-do-reino
+pimenta-do-reino,5457,2015,Pimenta-do-reino
+pimenta-do-reino,5457,2016,Pimenta-do-reino
+pimenta-do-reino,5457,2017,Pimenta-do-reino
+pimenta-do-reino,5457,2018,Pimenta-do-reino
+pimenta-do-reino,5457,2019,Pimenta-do-reino
+pimenta-do-reino,5457,2020,Pimenta-do-reino
+pimenta-do-reino,5457,2021,Pimenta-do-reino
+pimenta-do-reino,5457,2022,Pimenta-do-reino
+pimenta-do-reino,5457,2023,Pimenta-do-reino
+pimenta-do-reino,5457,2024,Pimenta-do-reino
+pimenta-do-reino,5457,2025,Pimenta-do-reino
+borracha,5457,2014,Borracha (látex coagulado) | Borracha (látex líquido)
+borracha,5457,2015,Borracha (látex coagulado) | Borracha (látex líquido)
+borracha,5457,2016,Borracha (látex coagulado) | Borracha (látex líquido)
+borracha,5457,2017,Borracha (látex coagulado) | Borracha (látex líquido)
+borracha,5457,2018,Borracha (látex coagulado) | Borracha (látex líquido)
+borracha,5457,2019,Borracha (látex coagulado) | Borracha (látex líquido)
+borracha,5457,2020,Borracha (látex coagulado) | Borracha (látex líquido)
+borracha,5457,2021,Borracha (látex coagulado) | Borracha (látex líquido)
+borracha,5457,2022,Borracha (látex coagulado) | Borracha (látex líquido)
+borracha,5457,2023,Borracha (látex coagulado) | Borracha (látex líquido)
+borracha,5457,2024,Borracha (látex coagulado) | Borracha (látex líquido)
+borracha,5457,2025,Borracha (látex coagulado) | Borracha (látex líquido)
+dende,5457,2014,Dendê (cacho de coco)
+dende,5457,2015,Dendê (cacho de coco)
+dende,5457,2016,Dendê (cacho de coco)
+dende,5457,2017,Dendê (cacho de coco)
+dende,5457,2018,Dendê (cacho de coco)
+dende,5457,2019,Dendê (cacho de coco)
+dende,5457,2020,Dendê (cacho de coco)
+dende,5457,2021,Dendê (cacho de coco)
+dende,5457,2022,Dendê (cacho de coco)
+dende,5457,2023,Dendê (cacho de coco)
+dende,5457,2024,Dendê (cacho de coco)
+dende,5457,2025,Dendê (cacho de coco)
+erva-mate,5457,2014,Erva-mate (folha verde)
+erva-mate,5457,2015,Erva-mate (folha verde)
+erva-mate,5457,2016,Erva-mate (folha verde)
+erva-mate,5457,2017,Erva-mate (folha verde)
+erva-mate,5457,2018,Erva-mate (folha verde)
+erva-mate,5457,2019,Erva-mate (folha verde)
+erva-mate,5457,2020,Erva-mate (folha verde)
+erva-mate,5457,2021,Erva-mate (folha verde)
+erva-mate,5457,2022,Erva-mate (folha verde)
+erva-mate,5457,2023,Erva-mate (folha verde)
+erva-mate,5457,2024,Erva-mate (folha verde)
+erva-mate,5457,2025,Erva-mate (folha verde)
+erva-mate,289,2014,1.8 - Erva-mate
+erva-mate,289,2015,1.8 - Erva-mate
+erva-mate,289,2016,1.8 - Erva-mate
+erva-mate,289,2017,1.8 - Erva-mate
+erva-mate,289,2018,1.8 - Erva-mate
+erva-mate,289,2019,1.8 - Erva-mate
+erva-mate,289,2020,1.8 - Erva-mate
+erva-mate,289,2021,1.8 - Erva-mate
+erva-mate,289,2022,1.8 - Erva-mate
+erva-mate,289,2023,1.8 - Erva-mate
+erva-mate,289,2024,1.8 - Erva-mate
+erva-mate,289,2025,1.8 - Erva-mate
+guarana,5457,2014,Guaraná (semente)
+guarana,5457,2015,Guaraná (semente)
+guarana,5457,2016,Guaraná (semente)
+guarana,5457,2017,Guaraná (semente)
+guarana,5457,2018,Guaraná (semente)
+guarana,5457,2019,Guaraná (semente)
+guarana,5457,2020,Guaraná (semente)
+guarana,5457,2021,Guaraná (semente)
+guarana,5457,2022,Guaraná (semente)
+guarana,5457,2023,Guaraná (semente)
+guarana,5457,2024,Guaraná (semente)
+guarana,5457,2025,Guaraná (semente)
+caju,5457,2014,Castanha de caju
+caju,5457,2015,Castanha de caju
+caju,5457,2016,Castanha de caju
+caju,5457,2017,Castanha de caju
+caju,5457,2018,Castanha de caju
+caju,5457,2019,Castanha de caju
+caju,5457,2020,Castanha de caju
+caju,5457,2021,Castanha de caju
+caju,5457,2022,Castanha de caju
+caju,5457,2023,Castanha de caju
+caju,5457,2024,Castanha de caju
+caju,5457,2025,Castanha de caju
+caju,289,2014,1.5 - Castanha-de-caju
+caju,289,2015,1.5 - Castanha-de-caju
+caju,289,2016,1.5 - Castanha-de-caju
+caju,289,2017,1.5 - Castanha-de-caju
+caju,289,2018,1.5 - Castanha-de-caju
+caju,289,2019,1.5 - Castanha-de-caju
+caju,289,2020,1.5 - Castanha-de-caju
+caju,289,2021,1.5 - Castanha-de-caju
+caju,289,2022,1.5 - Castanha-de-caju
+caju,289,2023,1.5 - Castanha-de-caju
+caju,289,2024,1.5 - Castanha-de-caju
+caju,289,2025,1.5 - Castanha-de-caju
+acai,5457,2014,Açaí
+acai,5457,2015,Açaí
+acai,5457,2016,Açaí
+acai,5457,2017,Açaí
+acai,5457,2018,Açaí
+acai,5457,2019,Açaí
+acai,5457,2020,Açaí
+acai,5457,2021,Açaí
+acai,5457,2022,Açaí
+acai,5457,2023,Açaí
+acai,5457,2024,Açaí
+acai,5457,2025,Açaí
+acai,289,2014,1.1 - Açaí (fruto)
+acai,289,2015,1.1 - Açaí (fruto)
+acai,289,2016,1.1 - Açaí (fruto)
+acai,289,2017,1.1 - Açaí (fruto)
+acai,289,2018,1.1 - Açaí (fruto)
+acai,289,2019,1.1 - Açaí (fruto)
+acai,289,2020,1.1 - Açaí (fruto)
+acai,289,2021,1.1 - Açaí (fruto)
+acai,289,2022,1.1 - Açaí (fruto)
+acai,289,2023,1.1 - Açaí (fruto)
+acai,289,2024,1.1 - Açaí (fruto)
+acai,289,2025,1.1 - Açaí (fruto)
+leite,74,2014,Leite
+leite,74,2015,Leite
+leite,74,2016,Leite
+leite,74,2017,Leite
+leite,74,2018,Leite
+leite,74,2019,Leite
+leite,74,2020,Leite
+leite,74,2021,Leite
+leite,74,2022,Leite
+leite,74,2023,Leite
+leite,74,2024,Leite
+leite,74,2025,Leite
+ovos,74,2014,Ovos de galinha
+ovos,74,2015,Ovos de galinha
+ovos,74,2016,Ovos de galinha
+ovos,74,2017,Ovos de galinha
+ovos,74,2018,Ovos de galinha
+ovos,74,2019,Ovos de galinha
+ovos,74,2020,Ovos de galinha
+ovos,74,2021,Ovos de galinha
+ovos,74,2022,Ovos de galinha
+ovos,74,2023,Ovos de galinha
+ovos,74,2024,Ovos de galinha
+ovos,74,2025,Ovos de galinha
+mel,74,2014,Mel de abelha
+mel,74,2015,Mel de abelha
+mel,74,2016,Mel de abelha
+mel,74,2017,Mel de abelha
+mel,74,2018,Mel de abelha
+mel,74,2019,Mel de abelha
+mel,74,2020,Mel de abelha
+mel,74,2021,Mel de abelha
+mel,74,2022,Mel de abelha
+mel,74,2023,Mel de abelha
+mel,74,2024,Mel de abelha
+mel,74,2025,Mel de abelha
+aquicultura,3940,2014,Total
+aquicultura,3940,2015,Total
+aquicultura,3940,2016,Total
+aquicultura,3940,2017,Total
+aquicultura,3940,2018,Total
+aquicultura,3940,2019,Total
+aquicultura,3940,2020,Total
+aquicultura,3940,2021,Total
+aquicultura,3940,2022,Total
+aquicultura,3940,2023,Total
+aquicultura,3940,2024,Total
+aquicultura,3940,2025,Total
+bovinos,3939,2014,Bovino | Bubalino
+bovinos,3939,2015,Bovino | Bubalino
+bovinos,3939,2016,Bovino | Bubalino
+bovinos,3939,2017,Bovino | Bubalino
+bovinos,3939,2018,Bovino | Bubalino
+bovinos,3939,2019,Bovino | Bubalino
+bovinos,3939,2020,Bovino | Bubalino
+bovinos,3939,2021,Bovino | Bubalino
+bovinos,3939,2022,Bovino | Bubalino
+bovinos,3939,2023,Bovino | Bubalino
+bovinos,3939,2024,Bovino | Bubalino
+bovinos,3939,2025,Bovino | Bubalino
+suinos,3939,2014,Suíno - total
+suinos,3939,2015,Suíno - total
+suinos,3939,2016,Suíno - total
+suinos,3939,2017,Suíno - total
+suinos,3939,2018,Suíno - total
+suinos,3939,2019,Suíno - total
+suinos,3939,2020,Suíno - total
+suinos,3939,2021,Suíno - total
+suinos,3939,2022,Suíno - total
+suinos,3939,2023,Suíno - total
+suinos,3939,2024,Suíno - total
+suinos,3939,2025,Suíno - total
+frango,3939,2014,Galináceos - total
+frango,3939,2015,Galináceos - total
+frango,3939,2016,Galináceos - total
+frango,3939,2017,Galináceos - total
+frango,3939,2018,Galináceos - total
+frango,3939,2019,Galináceos - total
+frango,3939,2020,Galináceos - total
+frango,3939,2021,Galináceos - total
+frango,3939,2022,Galináceos - total
+frango,3939,2023,Galináceos - total
+frango,3939,2024,Galináceos - total
+frango,3939,2025,Galináceos - total
+ovinos,3939,2014,Ovino
+ovinos,3939,2015,Ovino
+ovinos,3939,2016,Ovino
+ovinos,3939,2017,Ovino
+ovinos,3939,2018,Ovino
+ovinos,3939,2019,Ovino
+ovinos,3939,2020,Ovino
+ovinos,3939,2021,Ovino
+ovinos,3939,2022,Ovino
+ovinos,3939,2023,Ovino
+ovinos,3939,2024,Ovino
+ovinos,3939,2025,Ovino
+caprinos,3939,2014,Caprino
+caprinos,3939,2015,Caprino
+caprinos,3939,2016,Caprino
+caprinos,3939,2017,Caprino
+caprinos,3939,2018,Caprino
+caprinos,3939,2019,Caprino
+caprinos,3939,2020,Caprino
+caprinos,3939,2021,Caprino
+caprinos,3939,2022,Caprino
+caprinos,3939,2023,Caprino
+caprinos,3939,2024,Caprino
+caprinos,3939,2025,Caprino
+eucalipto,291,2014,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+eucalipto,291,2015,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+eucalipto,291,2016,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+eucalipto,291,2017,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+eucalipto,291,2018,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+eucalipto,291,2019,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+eucalipto,291,2020,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+eucalipto,291,2021,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+eucalipto,291,2022,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+eucalipto,291,2023,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+eucalipto,291,2024,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+eucalipto,291,2025,1.1.3 - Carvão vegetal de eucalipto | 1.2.3 - Lenha de eucalipto | 1.3.1.3 - Madeira em tora de eucalipto para papel e celulose | 1.3.2.3 - Madeira em tora de eucalipto para outras finalidades | 2.2 - Eucalipto (folha)
+pinus,291,2014,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+pinus,291,2015,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+pinus,291,2016,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+pinus,291,2017,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+pinus,291,2018,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+pinus,291,2019,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+pinus,291,2020,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+pinus,291,2021,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+pinus,291,2022,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+pinus,291,2023,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+pinus,291,2024,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+pinus,291,2025,1.1.5 - Carvão vegetal de pinus | 1.2.5 - Lenha de pinus | 1.3.1.5 - Madeira em tora de pinus para papel e celulose | 1.3.2.5 - Madeira em tora de pinus para outras finalidades
+castanha-do-para,289,2014,1.6 - Castanha-do-pará
+castanha-do-para,289,2015,1.6 - Castanha-do-pará
+castanha-do-para,289,2016,1.6 - Castanha-do-pará
+castanha-do-para,289,2017,1.6 - Castanha-do-pará
+castanha-do-para,289,2018,1.6 - Castanha-do-pará
+castanha-do-para,289,2019,1.6 - Castanha-do-pará
+castanha-do-para,289,2020,1.6 - Castanha-do-pará
+castanha-do-para,289,2021,1.6 - Castanha-do-pará
+castanha-do-para,289,2022,1.6 - Castanha-do-pará
+castanha-do-para,289,2023,1.6 - Castanha-do-pará
+castanha-do-para,289,2024,1.6 - Castanha-do-pará
+castanha-do-para,289,2025,1.6 - Castanha-do-pará
+babacu,289,2014,8.2 - Babaçu (amêndoa)
+babacu,289,2015,8.2 - Babaçu (amêndoa)
+babacu,289,2016,8.2 - Babaçu (amêndoa)
+babacu,289,2017,8.2 - Babaçu (amêndoa)
+babacu,289,2018,8.2 - Babaçu (amêndoa)
+babacu,289,2019,8.2 - Babaçu (amêndoa)
+babacu,289,2020,8.2 - Babaçu (amêndoa)
+babacu,289,2021,8.2 - Babaçu (amêndoa)
+babacu,289,2022,8.2 - Babaçu (amêndoa)
+babacu,289,2023,8.2 - Babaçu (amêndoa)
+babacu,289,2024,8.2 - Babaçu (amêndoa)
+babacu,289,2025,8.2 - Babaçu (amêndoa)
