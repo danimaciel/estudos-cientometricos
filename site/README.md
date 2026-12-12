@@ -1,6 +1,6 @@
 # site/
 
-Protótipo do Atlas da Ciência Agrícola, publicado no GitHub Pages pelo workflow `.github/workflows/site.yml`
+Versão beta do Atlas da Ciência Agrícola, publicado no GitHub Pages pelo workflow `.github/workflows/site.yml`
 a cada push no `main` que mude o site ou a base.
 
 - Duas páginas: `index.html` (capa: Pergunte ao Atlas, `pergunte.js`, `numeros.js` e `llm-worker.js`) e `indicadores.html` (indicadores, `app.js`), com

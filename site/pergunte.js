@@ -34,19 +34,34 @@ async function iniciarPergunte() {
     $("p-indisponivel").hidden = false;
     return;
   }
-  estado("Preparando a busca (só na primeira visita, cerca de 140 MB)...");
-  promptBase = await fetch("prompt.txt").then((r) => r.text());
-  bits = new Uint8Array(await fetch("dados/pergunte/bits.bin").then((r) => r.arrayBuffer()));
-  const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
-  env.allowLocalModels = false;
-  extrator = await pipeline("feature-extraction", "Xenova/multilingual-e5-base", { dtype: "q8" });
-  estado(`Pronto. A busca cobre ${info.n.toLocaleString("pt-BR")} artigos e respeita o recorte escolhido.`, true);
+  estado(`Pronto. A busca cobre ${info.n.toLocaleString("pt-BR")} artigos e respeita o recorte escolhido. Na primeira pergunta ela é baixada (cerca de 140 MB, uma vez só; prefira Wi-Fi).`, true);
   $("p-enviar").disabled = false;
   $("p-form").onsubmit = (e) => { e.preventDefault(); perguntar(); };
   if (!navigator.gpu) {
     $("p-modelo").disabled = true;
     $("p-aviso-gpu").hidden = false;
   }
+}
+
+// A busca (vetores e modelo de vetores) só é baixada na primeira pergunta, e uma vez só.
+let preparo = null;
+function prepararBusca() {
+  if (!preparo) {
+    preparo = (async () => {
+      estado("Baixando a busca (só na primeira pergunta, cerca de 140 MB)...");
+      const [p, b, mod] = await Promise.all([
+        fetch("prompt.txt").then((r) => r.text()),
+        fetch("dados/pergunte/bits.bin").then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }),
+        import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1"),
+      ]);
+      promptBase = p;
+      bits = new Uint8Array(b);
+      mod.env.allowLocalModels = false;
+      extrator = await mod.pipeline("feature-extraction", "Xenova/multilingual-e5-base", { dtype: "q8" });
+    })();
+    preparo.catch(() => { preparo = null; });
+  }
+  return preparo;
 }
 
 async function vetorPergunta(q) {
@@ -208,8 +223,9 @@ async function perguntar() {
     const citados = produtosNaPergunta(q);
     const produto = citados[0] || filtro.produto;
     if (produto) await quadroProduto(produto, citados.filter((p) => p !== produto)).catch(console.error);
+    rapida.innerHTML = `<li class="carregando">${extrator ? "Procurando os artigos mais próximos..." : "Baixando a busca (só na primeira pergunta) e procurando os artigos mais próximos..."}</li>`;
+    await prepararBusca();
     estado("Procurando artigos...");
-    rapida.innerHTML = `<li class="carregando">Procurando os artigos mais próximos...</li>`;
     const linhas = await linhasFiltradas();
     if (!linhas.length) { rapida.innerHTML = `<li>Nenhum artigo passa nos filtros atuais.</li>`; return; }
     const notas = await buscar(q, linhas);
