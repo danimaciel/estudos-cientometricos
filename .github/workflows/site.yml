@@ -8,6 +8,8 @@ on:
       - "estudos/2026-observatorio-agro/dados/site/**"
       - "comum/produtos/produto_categoria.csv"
       - "comum/produtos/produtos.csv"
+      - "comum/territorio/**"
+      - "estudos/2026-producao-cientifica-agro/dados/ibge/**"
       - ".github/workflows/site.yml"
   workflow_dispatch:
 
@@ -35,6 +37,10 @@ jobs:
           cp estudos/2026-observatorio-agro/dados/site/brasil/artigos.parquet _site/dados/brasil/
           cp estudos/2026-observatorio-agro/dados/site/brasil/artigo_instituicao.parquet _site/dados/brasil/
           cp comum/produtos/produto_categoria.csv comum/produtos/produtos.csv _site/dados/brasil/
+          if [ -f estudos/2026-producao-cientifica-agro/dados/ibge/producao_produto_territorio_ano.csv.gz ]; then
+            python3 estudos/2026-observatorio-agro/scripts/03_producao_site.py _site/dados/brasil/producao_uf.csv
+          fi
+          python3 comum/territorio/malha_uf.py _site/dados/brasil/uf.geojson || echo "Malha do IBGE indisponível; o site usa o mapa em grade."
           touch _site/.nojekyll
       - name: Vetores do Pergunte ao Atlas (Release pergunte-vetores)
         env:

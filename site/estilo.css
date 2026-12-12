@@ -215,3 +215,5 @@ button.mais:hover { border-color: var(--green-700); color: var(--green-700); }
 .p-compartilhar button { padding: 5px 12px; font-size: 13px; }
 #p-copiar { background: var(--green-700); color: #fff; border-color: var(--green-700); font-weight: 600; }
 .p-compartilhar .nova { font-weight: 600; }
+.mapa-geo { width: min(560px, 100%); height: 520px; flex: none; }
+.legenda { max-width: 340px; }
