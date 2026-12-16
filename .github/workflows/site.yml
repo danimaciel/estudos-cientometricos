@@ -46,8 +46,9 @@ jobs:
           touch _site/.nojekyll
       - name: Páginas por produto e por UF, com imagem para redes sociais
         run: |
-          pip install --quiet duckdb pillow
-          python3 -I estudos/2026-observatorio-agro/scripts/04_paginas_em_numeros.py _site
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet duckdb pillow
+          /tmp/venv/bin/python -I estudos/2026-observatorio-agro/scripts/04_paginas_em_numeros.py _site
       - name: Vetores do Pergunte ao Atlas (Release pergunte-vetores)
         env:
           GH_TOKEN: ${{ github.token }}
