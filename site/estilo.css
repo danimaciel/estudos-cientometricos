@@ -225,3 +225,19 @@ ol.top li.embrapa small { color: var(--text-secondary); font-size: 11px; }
 ol.top li.embrapa ul { list-style: none; margin: 4px 0 0; padding: 0 0 0 14px; max-height: 180px; overflow-y: auto; font-size: 12px; }
 ol.top li.embrapa ul li { border-bottom: 0; padding: 2px 0; color: var(--text-secondary); }
 .mapinha-geo { width: 150px; height: 170px; flex: none; }
+
+/* Página Sobre */
+.sobre .cartao { padding: 20px 24px; }
+.sobre .cartao p, .sobre .cartao li { max-width: 820px; line-height: 1.6; }
+.sobre .cartao ul { padding-left: 20px; margin: 0; }
+.sobre .cartao li { margin-bottom: 8px; }
+.sobre .autoria { font-weight: 600; margin-bottom: 0; }
+
+/* Abas no celular */
+.marca { flex-wrap: wrap; gap: 10px; }
+.abas a { white-space: nowrap; }
+@media (max-width: 600px) {
+  .abas { gap: 2px; }
+  .abas a { font-size: 13px; padding: 7px 10px; }
+  .abas a span { display: none; }
+}
