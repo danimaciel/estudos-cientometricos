@@ -47,3 +47,8 @@
   patentes nas páginas em números de produto e de UF.
 - Limites: os pedidos ficam 18 meses em sigilo, então 2024 e 2025 estão incompletos (2025 tem 208 pedidos). O
   produto só aparece quando está no título do pedido, o que é raro em patentes (soja tem 53 pedidos no total).
+- LGPD (pedido da Daniela, mesmo dia): pessoas físicas e firmas individuais saem pelo nome. Além do tipo F do INPI,
+  passam a contar como pessoa física os depositantes marcados como PJ com CPF, os MEI (nome com CPF) e os nomes de
+  firma sem marca de empresa ou instituição. A chave de PJ só usa CNPJ de 14 dígitos (antes, um CPF de PJ mal
+  marcado podia virar chave). 2.171 depositantes PJ pelo nome. Citação "INPI, BADEPI v12, baixada em 16/12/2026" e
+  aviso de que o Atlas não tem endosso do INPI no painel, nas páginas em números e no Sobre.
