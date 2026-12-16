@@ -243,3 +243,58 @@ ol.top li.embrapa ul li { border-bottom: 0; padding: 2px 0; color: var(--text-se
   .abas a { font-size: 13px; padding: 7px 10px; }
   .abas a span { display: none; }
 }
+
+/* Páginas "em números" (produto/<p>/, uf/<uf>/, em-numeros.html) e destaque do mês da capa */
+.trilha { margin: -8px 0 10px; font-size: 13px; color: #f3f1e6b3; }
+.trilha a { color: var(--leaf); }
+.em-numeros .grade { margin-bottom: 16px; }
+.em-numeros > .cartao { margin-bottom: 16px; padding: 16px 18px; }
+.em-numeros figure.cartao { margin: 0; }
+.colunas { width: 100%; height: auto; display: block; }
+.colunas rect { fill: var(--seq-5); }
+.colunas g:hover rect { fill: var(--seq-7); }
+.colunas text { font-size: 11px; text-anchor: middle; fill: var(--text-secondary); }
+.colunas text.v { font-size: 10px; }
+.mapa-lado { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.mapa-lado > ol, .mapa-lado > ul { flex: 1; min-width: 220px; }
+.grade-ufs { display: grid; grid-template-columns: repeat(7, 30px); grid-auto-rows: 30px; gap: 3px; flex: none; }
+.grade-ufs .uf-g { border-radius: 5px; font-size: 10px; font-weight: 600; display: flex; align-items: center;
+  justify-content: center; text-decoration: none; }
+.grade-ufs .uf-g:hover { outline: 2px solid var(--ink); }
+.grade-ufs .uf-g.sel { outline: 3px solid var(--leaf); outline-offset: 1px; background: var(--green-900) !important; color: #fff !important; }
+ol.barras { list-style: none; margin: 0; padding: 0; }
+ol.barras li { display: grid; grid-template-columns: minmax(120px, 1.3fr) 1fr auto; gap: 10px; align-items: center;
+  padding: 4px 0; font-size: 14px; border-bottom: 1px solid var(--grid); }
+ol.barras .rot { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ol.barras .barra { height: 8px; background: var(--seq-0); border-radius: 4px; overflow: hidden; }
+ol.barras .barra i { display: block; height: 100%; background: var(--seq-5); border-radius: 4px; }
+ol.barras b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; min-width: 3.5em; }
+ol.barras small { color: var(--text-secondary); font-weight: 500; }
+ol.citados { margin: 0; padding-left: 20px; }
+ol.citados li { margin-bottom: 10px; }
+ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary); }
+.seguir { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.seguir .nota { flex-basis: 100%; margin: 4px 0 0; }
+.compartilhe { display: grid; grid-template-columns: 1fr minmax(240px, 420px); gap: 20px; align-items: center; }
+.compartilhe img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+.compartilhe .botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.compartilhe .botoes a, .compartilhe .botoes button { font-size: 14px; text-decoration: none; color: var(--green-900);
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }
+.compartilhe .botoes a:hover, .compartilhe .botoes button:hover { background: var(--seq-1); }
+@media (max-width: 760px) { .compartilhe { grid-template-columns: 1fr; } }
+.cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 24px; }
+.cats h3 { font-size: 14px; margin: 10px 0 4px; color: var(--text-secondary); }
+.cats ul, .lista-ufs { list-style: none; margin: 0; padding: 0; }
+.cats li, .lista-ufs li { padding: 2px 0; }
+.cats small, .lista-ufs small { color: var(--text-secondary); }
+.lista-ufs { columns: 3 180px; }
+.destaque { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 20px; align-items: center;
+  padding: 14px 16px; margin-bottom: 16px; text-decoration: none; color: inherit; }
+.destaque img { width: 100%; height: auto; border-radius: 10px; display: block; }
+.destaque .rotulo { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--green-700); font-weight: 600; }
+.destaque h2 { margin: 4px 0 6px; font-size: 26px; }
+.destaque p { margin: 0 0 8px; }
+.destaque .ir { color: var(--accent); font-weight: 600; }
+.destaque:hover h2 { text-decoration: underline; }
+@media (max-width: 640px) { .destaque { grid-template-columns: 1fr; } }
+.destaque[hidden] { display: none; }
