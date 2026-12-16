@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre o Atlas da Ciência Agrícola</title>
+<meta name="description" content="Sobre o Atlas da Ciência Agrícola: projeto independente feito com dados abertos da OpenAlex e do IBGE.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Atlas da Ciência Agrícola">
+<meta property="og:title" content="Sobre o Atlas da Ciência Agrícola">
+<meta property="og:description" content="Projeto independente feito com dados abertos da OpenAlex e do IBGE.">
+<meta property="og:url" content="https://danimaciel.github.io/estudos-cientometricos/sobre.html">
+<meta property="og:image" content="https://danimaciel.github.io/estudos-cientometricos/cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://danimaciel.github.io/estudos-cientometricos/cartao.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-wrap">
+    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="./"><span aria-hidden="true">?</span> Pergunte ao Atlas</a><a href="indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="sobre.html" aria-current="page"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
+    <h1>Atlas da <em>Ciência Agrícola</em></h1>
+    <p class="sub">Sobre o projeto, os dados e os métodos.</p>
+  </div>
+</header>
+<div class="viz-root sobre">
+
+<section class="cartao">
+  <h2>Um projeto independente</h2>
+  <p>O Atlas da Ciência Agrícola é uma iniciativa pessoal, sem vínculo institucional. Mostra o que a pesquisa agrícola com autoria brasileira estudou entre 2014 e 2025: sobre quais produtos, de onde e para onde.</p>
+  <p>Está em versão beta. Sugestões e correções são bem-vindas.</p>
+  <p class="autoria">Feito por Daniela Maciel · <a href="https://www.linkedin.com/in/danimacielp/" rel="me">LinkedIn</a></p>
+</section>
+
+<section class="cartao">
+  <h2>Dados</h2>
+  <ul>
+    <li><b>Artigos: <a href="https://openalex.org">OpenAlex</a>.</b> Os dados são abertos, com licença CC0, e foram coletados pela <a href="https://docs.openalex.org">API da OpenAlex</a>. Entram artigos e revisões do campo Agricultural and Biological Sciences com ao menos uma afiliação no Brasil, publicados de 2014 a 2025.</li>
+    <li><b>Produção agropecuária e mapas: <a href="https://www.ibge.gov.br">IBGE</a>.</b> A produção por produto, UF e ano vem da PAM, da PPM e da PEVS, coletadas pela <a href="https://apisidra.ibge.gov.br">API do SIDRA</a>. A malha das UFs vem da <a href="https://servicodados.ibge.gov.br/api/docs/malhas">API de malhas do IBGE</a>.</li>
+    <li><b>Afiliações:</b> a UF das instituições vem da OpenAlex e do <a href="https://ror.org">ROR</a>.</li>
+  </ul>
+</section>
+
+<section class="cartao">
+  <h2>Como funciona o Pergunte ao Atlas</h2>
+  <p>Se a pergunta cita um produto do dicionário (como café ou soja), os números aparecem na hora, contados na base com o mesmo critério da página de indicadores. Depois a pergunta vira um vetor (modelo multilingual-e5-base) e é comparada com os vetores dos títulos e resumos. A resposta rápida mostra as frases dos títulos e resumos desses artigos mais parecidas com a pergunta.</p>
+  <p>Se você pedir, os 6 artigos mais próximos vão para o modelo de linguagem (Gemma, Llama ou Qwen, via WebLLM), que escreve a resposta só com eles. O modelo é baixado uma vez e fica guardado no navegador. Nada do que você escreve sai do seu computador, exceto a consulta dos resumos dos artigos escolhidos na OpenAlex. A resposta é automática: confira sempre nos artigos.</p>
+</section>
+
+<section class="cartao">
+  <h2>Como os indicadores são contados</h2>
+  <ul>
+    <li>Produtos são identificados por dicionário no título. Um artigo pode ter mais de um produto.</li>
+    <li>A UF de origem é a das instituições dos autores (OpenAlex e ROR). Contagem inteira: um artigo conta em cada UF das suas instituições.</li>
+    <li>A UF de aplicação é a citada de forma explícita no título ou no resumo.</li>
+    <li>Ausência de registro não significa ausência de pesquisa.</li>
+  </ul>
+</section>
+
+<footer>
+  <p class="pessoal">Site estático: tudo roda no seu navegador, sem servidor. Código no <a href="https://github.com/danimaciel/estudos-cientometricos">GitHub</a>.</p>
+</footer>
+</div>
+</body>
+</html>
