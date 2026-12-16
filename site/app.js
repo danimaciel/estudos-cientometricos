@@ -39,8 +39,14 @@ async function iniciar() {
 
   await carregarMalha();
   await carregarProducao();
+  await carregarPatentes();
   graficos.anos = echarts.init($("g-anos"));
   graficos.ranking = echarts.init($("g-ranking"));
+  if (temPatentes) {
+    graficos.patAnos = echarts.init($("g-pat-anos"));
+    graficos.patAreas = echarts.init($("g-pat-areas"));
+    $("mais-patentes").onclick = () => listarPatentes(true);
+  }
   addEventListener("resize", () => Object.values(graficos).forEach((g) => g.resize()));
   $("status").textContent = "";
   await atualizar();
@@ -77,6 +83,7 @@ async function atualizar() {
   $("t-ranking").textContent = titulo;
   desenharRanking(rank);
   await desenharMapa();
+  if (temPatentes) await atualizarPatentes(anos);
   $("status").textContent = "";
   if (!$("resultados").hidden || $("q").value.trim()) await buscar();
 }
@@ -142,7 +149,9 @@ function ajustarBotaoProducao() {
   if (!b) return;
   const pode = temProducao && estado.produto && produtosComProducao.has(estado.produto);
   b.hidden = !pode;
-  if (!pode && papel === "producao") {
+  const bp = document.querySelector('.alternar button[data-papel="patentes"]');
+  if (bp) bp.hidden = !temPatentes;
+  if ((!pode && papel === "producao") || (!temPatentes && papel === "patentes")) {
     papel = "origem";
     document.querySelectorAll(".alternar button").forEach((x) => {
       const on = x.dataset.papel === "origem";
@@ -181,6 +190,12 @@ async function desenharMapa() {
     legenda = `${rebanho ? "Rebanho" : "Valor da produção"} de ${html(nome(estado.produto).toLowerCase())} por UF, ${periodo} (escala de raiz quadrada)`;
     rotuloN = (n) => valorTxt(n, rebanho);
     nota = `Produção: ${fonte}, em reais correntes. A lista compara a participação de cada UF na produção com a participação nos artigos (UF de origem dos autores).`;
+  } else if (papel === "patentes") {
+    dados = await linhas(`select uf, count(*)::int n from (select unnest(ufs) uf from pt ${onde()}) group by uf`);
+    [{ total }] = await linhas(`select count(*)::int total from pt ${onde()} and ufs is not null`);
+    legenda = "Pedidos de patente agrícola por UF do depositante (escala de raiz quadrada)";
+    rotuloN = (n) => `${fmt.format(n)} pedidos`;
+    nota = "Patentes: UF dos depositantes com endereço no Brasil (INPI). Um pedido conta em cada UF dos seus depositantes.";
   } else {
     const col = papel === "origem" ? "uf_origem" : "uf_aplicacao";
     dados = await linhas(`select uf, count(*)::int n from (select unnest(${col}) uf from a ${onde()}) group by uf`);
@@ -242,7 +257,7 @@ async function desenharMapa() {
   const top = [...dados].sort((x, y) => y.n - x.n).slice(0, 5);
   const resumo = producao
     ? `Participação na produção e nos artigos<ol>${top.map((t) => `<li>${t.uf}: ${pct(t.n / Math.max(1, total))} da produção · ${pct((artPorUf[t.uf] || 0) / Math.max(1, totalArt))} dos artigos</li>`).join("")}</ol>`
-    : `${fmt.format(total)} artigos com UF identificada<ol>${top.map((t) => `<li>${t.uf}: ${fmt.format(t.n)}</li>`).join("")}</ol>`;
+    : `${fmt.format(total)} ${papel === "patentes" ? "pedidos" : "artigos"} com UF identificada<ol>${top.map((t) => `<li>${t.uf}: ${fmt.format(t.n)}</li>`).join("")}</ol>`;
   $("mapa-legenda").innerHTML = `${legenda}
     <div class="barra">${passos.map((p) => `<span style="background:${p}"></span>`).join("")}</div>
     <div class="extremos"><span>${producao ? "pouco" : "poucos"}</span><span>${producao ? rotuloN(max) : fmt.format(max)}</span></div>
@@ -279,6 +294,106 @@ async function buscar(mais = false) {
   tbody.innerHTML = mais ? tbody.innerHTML + corpo : corpo;
   tab.hidden = n === 0;
   $("mais-artigos").hidden = mostrados >= n;
+}
+
+
+// Da ciência à patente: pedidos de patente agrícola do INPI (BADEPI) com depositante no Brasil.
+let temPatentes = false;
+
+async function carregarPatentes() {
+  try {
+    const base = new URL("dados/brasil/", location.href).href;
+    await linhas(`create table pt as select * from read_parquet('${base}patentes.parquet')`);
+    await linhas(`create table pd as select * from read_parquet('${base}patente_depositante.parquet')`);
+    await linhas(`create view ai as select id, instituicao_id from read_parquet('${base}artigo_instituicao.parquet')`);
+    temPatentes = true;
+    $("patentes").hidden = false;
+  } catch (e) { console.warn("Patentes do INPI indisponíveis.", e); }
+}
+
+async function atualizarPatentes(anosArtigos) {
+  const w = onde();
+  const [k] = await linhas(`select count(*)::int n,
+      count(*) filter (where list_contains(tipos_depositante, 'Universidade ou instituto federal'))::int univ,
+      count(*) filter (where list_contains(tipos_depositante, 'Pesquisa pública e fomento'))::int pesq,
+      count(*) filter (where list_contains(tipos_depositante, 'Empresa e outras'))::int emp from pt ${w}`);
+  $("k-pat").textContent = fmt.format(k.n);
+  $("k-pat-univ").textContent = fmt.format(k.univ);
+  $("k-pat-pesq").textContent = fmt.format(k.pesq);
+  $("k-pat-emp").textContent = fmt.format(k.emp);
+
+  const pat = Object.fromEntries((await linhas(`select ano::int ano, count(*)::int n from pt ${w} group by ano`)).map((d) => [d.ano, d.n]));
+  const anos = [];
+  for (let y = estado.anoIni; y <= estado.anoFim; y++) anos.push(y);
+  const art = Object.fromEntries(anosArtigos.map((d) => [d.ano, d.n]));
+  const e = eixoBase();
+  graficos.patAnos.setOption({
+    animation: false,
+    legend: { bottom: 0, left: "center", textStyle: { color: css("--text-secondary"), fontSize: 11 } },
+    grid: { left: 48, right: 48, top: 28, bottom: 52 },
+    tooltip: tooltipBase(),
+    xAxis: { type: "category", data: anos, ...e, splitLine: { show: false } },
+    yAxis: [
+      { type: "value", name: "artigos", ...e, nameTextStyle: { color: css("--text-secondary"), fontSize: 11 },
+        axisLabel: { ...e.axisLabel, formatter: (v) => fmt.format(v) } },
+      { type: "value", name: "pedidos", ...e, splitLine: { show: false }, nameTextStyle: { color: css("--text-secondary"), fontSize: 11 },
+        axisLabel: { ...e.axisLabel, formatter: (v) => fmt.format(v) } },
+    ],
+    series: [
+      { type: "bar", name: "Artigos", data: anos.map((y) => art[y] || 0), barMaxWidth: 28,
+        itemStyle: { color: css("--seq-2"), borderRadius: [4, 4, 0, 0] } },
+      { type: "line", name: "Pedidos de patente", yAxisIndex: 1, data: anos.map((y) => pat[y] || 0), symbolSize: 6,
+        itemStyle: { color: css("--series-2") }, lineStyle: { color: css("--series-2"), width: 2.5 } },
+    ],
+  }, true);
+
+  const areas = await linhas(`select a rotulo, count(*)::int n from (select unnest(areas) a from pt ${w}) group by a order by n desc`);
+  const d = [...areas].reverse();
+  graficos.patAreas.setOption({
+    animation: false,
+    grid: { left: 8, right: 48, top: 4, bottom: 4, containLabel: true },
+    tooltip: tooltipBase(),
+    xAxis: { type: "value", show: false },
+    yAxis: { type: "category", data: d.map((x) => x.rotulo), ...e, splitLine: { show: false },
+             axisLabel: { ...e.axisLabel, color: css("--text-primary"), width: 200, overflow: "truncate" } },
+    series: [{ type: "bar", name: "Pedidos", data: d.map((x) => x.n), barMaxWidth: 18,
+               itemStyle: { color: css("--series-2"), borderRadius: [0, 4, 4, 0] },
+               label: { show: true, position: "right", color: css("--text-secondary"), fontSize: 11, formatter: (p) => fmt.format(p.value) } }],
+  }, true);
+
+  const deps = await linhas(`
+    with dep as (
+      select chave, any_value(nome) nome, any_value(tipo) tipo, count(distinct pedido)::int n, any_value(instituicao_ids) ids
+      from pd where pedido in (select pedido from pt ${w}) group by chave order by n desc, nome limit 15),
+    ids as (select chave, unnest(ids) iid from dep),
+    art as (select i.chave, count(distinct x.id)::int art from ids i join ai x on x.instituicao_id = i.iid
+            join (select id from a ${w}) f on f.id = x.id group by i.chave)
+    select dep.chave, nome, tipo, n, ids is not null ligado, coalesce(art.art, 0)::int art
+    from dep left join art using (chave) order by n desc, nome`);
+  $("pat-depositantes").querySelector("tbody").innerHTML = deps.map((r) => `<tr><td>${html(r.nome)}</td><td><small>${html(r.tipo)}</small></td>
+      <td class="num">${fmt.format(r.n)}</td><td class="num">${r.ligado ? fmt.format(r.art) : "-"}</td></tr>`).join("")
+    || `<tr><td colspan="4">Nenhum pedido no recorte.</td></tr>`;
+  await listarPatentes();
+}
+
+let paginaPat = 0;
+async function listarPatentes(mais = false) {
+  paginaPat = mais ? paginaPat + 1 : 0;
+  const w = onde();
+  const [{ n }] = await linhas(`select count(*)::int n from pt ${w}`);
+  const res = await linhas(`select pedido, ano::int ano, titulo, areas, ufs from pt ${w} order by ano desc, pedido desc limit 50 offset ${paginaPat * 50}`);
+  const corpo = res.map((r) => {
+    const link = `https://patents.google.com/?q=(BR${encodeURIComponent(r.pedido)})`;
+    const areas = (r.areas?.toArray?.() ?? r.areas ?? []).join(", ");
+    const ufs = (r.ufs?.toArray?.() ?? r.ufs ?? []).join(", ");
+    const t = r.titulo || "";
+    const tit = t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t;
+    return `<tr><td>${r.ano}</td><td><a href="${html(link)}" target="_blank" rel="noopener">${html(tit)}</a></td>
+            <td><small>${html(areas)}</small></td><td>${html(ufs)}</td></tr>`;
+  }).join("");
+  const tbody = $("pat-lista").querySelector("tbody");
+  tbody.innerHTML = mais ? tbody.innerHTML + corpo : corpo;
+  $("mais-patentes").hidden = (paginaPat + 1) * 50 >= n;
 }
 
 iniciar().catch((e) => { $("status").textContent = "Erro ao carregar a base: " + e.message; console.error(e); });

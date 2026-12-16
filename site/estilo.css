@@ -19,6 +19,7 @@
   --text-primary: var(--ink);
   --text-secondary: var(--muted);
   --series-1: #1f6b45;
+  --series-2: #b0702a;
   --accent: #1f6b45;
   --seq-0: #f1efe6;
   --seq-1: #dcebc9;
@@ -298,3 +299,9 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .destaque:hover h2 { text-decoration: underline; }
 @media (max-width: 640px) { .destaque { grid-template-columns: 1fr; } }
 .destaque[hidden] { display: none; }
+
+/* Da ciência à patente (indicadores) */
+#patentes .tiles { margin-top: 12px; }
+#patentes .tile { box-shadow: none; background: var(--bg, #fafaf5); }
+#patentes h3 { margin-top: 16px; }
+#patentes td small { color: var(--text-secondary); }

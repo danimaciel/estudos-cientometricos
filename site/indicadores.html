@@ -78,6 +78,7 @@
       <button type="button" data-papel="origem" class="ativo" aria-pressed="true">Origem (afiliação)</button>
       <button type="button" data-papel="aplicacao" aria-pressed="false">Aplicação (citada no título ou resumo)</button>
       <button type="button" data-papel="producao" aria-pressed="false" hidden>Produção (IBGE)</button>
+      <button type="button" data-papel="patentes" aria-pressed="false" hidden>Patentes (INPI)</button>
     </div>
   </div>
   <div class="mapa-wrap">
@@ -85,6 +86,44 @@
     <div id="mapa-legenda" class="legenda"></div>
   </div>
   <p class="nota" id="nota-mapa">Contagem inteira: um artigo conta em cada UF das suas instituições.</p>
+</section>
+
+<section class="cartao" id="patentes" hidden>
+  <h2>Da ciência à patente</h2>
+  <p class="nota">Pedidos de patente agrícola feitos ao INPI por depositantes com endereço no Brasil, no mesmo recorte dos filtros.
+    Produto conta quando está no título do pedido.</p>
+  <div class="tiles tiles-patentes">
+    <div class="tile"><span class="tile-num" id="k-pat">-</span><span class="tile-rot">pedidos de patente</span></div>
+    <div class="tile"><span class="tile-num" id="k-pat-univ">-</span><span class="tile-rot">com universidade ou instituto federal</span></div>
+    <div class="tile"><span class="tile-num" id="k-pat-pesq">-</span><span class="tile-rot">com instituição pública de pesquisa ou fomento</span></div>
+    <div class="tile"><span class="tile-num" id="k-pat-emp">-</span><span class="tile-rot">com empresa</span></div>
+  </div>
+  <div class="grade">
+    <figure class="cartao">
+      <figcaption>Artigos e pedidos de patente por ano</figcaption>
+      <div id="g-pat-anos" class="grafico"></div>
+      <p class="nota">Os pedidos ficam 18 meses em sigilo antes de publicados, por isso 2024 e 2025 ainda estão incompletos.</p>
+    </figure>
+    <figure class="cartao">
+      <figcaption id="t-pat-areas">Pedidos por área técnica</figcaption>
+      <div id="g-pat-areas" class="grafico"></div>
+      <p class="nota">Área pela Classificação Internacional de Patentes (IPC). Um pedido pode ter mais de uma.</p>
+    </figure>
+  </div>
+  <h3>Quem pede patente e quanto publica</h3>
+  <div class="tabela-wrap"><table id="pat-depositantes">
+    <thead><tr><th>Depositante</th><th>Tipo</th><th class="num">Pedidos de patente</th><th class="num">Artigos no recorte</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="nota">Pessoas jurídicas agrupadas pelo CNPJ. Pessoas físicas aparecem juntas, sem nome. Os artigos vêm da OpenAlex,
+    pela ligação entre o depositante e as instituições dos autores; "-" quando não houve ligação.</p>
+  <h3>Pedidos do recorte</h3>
+  <div class="tabela-wrap"><table id="pat-lista">
+    <thead><tr><th>Ano</th><th>Título</th><th>Área</th><th>UF</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <button type="button" id="mais-patentes" class="mais" hidden>Mostrar mais 50</button>
+  <p class="nota">Fonte: INPI, microdados da BADEPI v12 (2000 a 2025). O título leva à busca do pedido no Google Patents.</p>
 </section>
 
 <section class="cartao" id="artigos">
@@ -102,7 +141,7 @@
 </section>
 
 <footer>
-  <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex e do IBGE. <a href="sobre.html">Sobre o Atlas</a></p>
+  <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex, do IBGE e do INPI. <a href="sobre.html">Sobre o Atlas</a></p>
 </footer>
 </div>
 <div id="tooltip" class="tooltip" hidden></div>

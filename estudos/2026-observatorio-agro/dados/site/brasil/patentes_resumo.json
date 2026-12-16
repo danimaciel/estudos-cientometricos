@@ -1,0 +1,58 @@
+{
+  "fonte": {
+    "fonte": "INPI, BADEPI v12",
+    "url": "https://inpidrive.inpi.gov.br/index.php/s/G33ljb4puihwzDR/download",
+    "data_coleta": "2026-12-16",
+    "tabelas": {
+      "deposito": {
+        "arquivo_origem": "badepiv12_ptn_deposito.csv",
+        "linhas": 702128
+      },
+      "depositante": {
+        "arquivo_origem": "badepiv12_ptn_depositante.csv",
+        "linhas": 861190
+      },
+      "ipc_campo_tec": {
+        "arquivo_origem": "badepiv12_ptn_ipc_campo_tec.csv",
+        "linhas": 1842931
+      }
+    }
+  },
+  "pedidos": 14087,
+  "pedidos_2014_2025": 7376,
+  "com_produto_no_titulo": 1920,
+  "depositantes_pj": 2527,
+  "depositantes_pj_com_openalex": 151,
+  "ligacao_openalex": {
+    "nome igual ao da OpenAlex": 122,
+    "manual": 29
+  },
+  "por_ano": {
+    "2000": 347,
+    "2001": 358,
+    "2002": 417,
+    "2003": 488,
+    "2004": 521,
+    "2005": 525,
+    "2006": 487,
+    "2007": 505,
+    "2008": 487,
+    "2009": 459,
+    "2010": 512,
+    "2011": 484,
+    "2012": 563,
+    "2013": 558,
+    "2014": 504,
+    "2015": 514,
+    "2016": 616,
+    "2017": 642,
+    "2018": 610,
+    "2019": 709,
+    "2020": 668,
+    "2021": 672,
+    "2022": 704,
+    "2023": 747,
+    "2024": 782,
+    "2025": 208
+  }
+}

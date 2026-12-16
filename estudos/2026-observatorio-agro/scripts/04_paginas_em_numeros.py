@@ -101,7 +101,46 @@ def carregar():
         create table ai as select distinct id, instituicao, uf from read_parquet('{BASE}/artigo_instituicao.parquet')
         where instituicao is not null;
     """)
+    if (BASE / "patentes.parquet").exists():
+        c.execute(f"""
+            create table pt as select pedido, ano, coalesce(produtos, []) produtos, coalesce(ufs, []) ufs, areas
+            from read_parquet('{BASE}/patentes.parquet') where ano between {ANO_INI} and {ANO_FIM};
+            create table pd as select * from read_parquet('{BASE}/patente_depositante.parquet')
+            where ano between {ANO_INI} and {ANO_FIM};
+        """)
     return c
+
+
+def patentes(c, onde, uf=None):
+    """Pedidos de patente agrícolas (INPI) num recorte da tabela pt. None se a base de patentes não existe."""
+    if not c.execute("select count(*) from information_schema.tables where table_name = 'pt'").fetchone()[0]:
+        return None
+    n = c.execute(f"select count(*) from pt where {onde}").fetchone()[0]
+    anos = dict(c.execute(f"select ano, count(*) from pt where {onde} group by 1").fetchall())
+    filtro_uf = f"and d.uf = '{uf}'" if uf else ""
+    deps = c.execute(f"""select d.nome, count(distinct d.pedido) n from pd d join pt using (pedido)
+                         where {onde} {filtro_uf} group by 1 order by n desc, d.nome limit 8""").fetchall()
+    areas = c.execute(f"""select a, count(*) n from (select unnest(areas) a from pt where {onde})
+                          group by 1 order by n desc""").fetchall()
+    return {"n": n, "anos": [(a, anos.get(a, 0)) for a in range(ANO_INI, ANO_FIM + 1)], "dep": deps, "areas": areas}
+
+
+def bloco_patentes(pt, assunto):
+    """Seção "Da ciência à patente" das páginas em números."""
+    if pt is None:
+        return ""
+    if not pt["n"]:
+        return f"""<section class="cartao"><h2>Da ciência à patente</h2>
+  <p class="nota">Nenhum pedido de patente agrícola com depositante no Brasil cita {assunto} no título entre {ANO_INI} e {ANO_FIM} (INPI).</p></section>"""
+    return f"""<section class="grade">
+  <figure class="cartao"><figcaption>Da ciência à patente: {num(pt['n'])} {'pedido' if pt['n'] == 1 else 'pedidos'} de patente agrícola</figcaption>
+  {barras_ano(pt['anos'], f'Pedidos de patente por ano, {assunto}', 'pedidos')}
+  <p class="nota">Pedidos ao INPI com depositante no Brasil e classe agrícola (IPC A01, A23K, A23N, C05), por ano de depósito.
+  Os pedidos ficam 18 meses em sigilo, por isso {ANO_FIM - 1} e {ANO_FIM} ainda estão incompletos.</p></figure>
+  <figure class="cartao"><figcaption>Quem mais pede patente</figcaption>{lista_barras(pt['dep'])}
+  <p class="nota">Um pedido pode ter mais de um depositante. Pessoas físicas aparecem juntas, sem nome.
+  Áreas: {' · '.join(f'{escape(a.lower())} ({num(n)})' for a, n in pt['areas'][:4])}.</p></figure>
+</section>"""
 
 
 def producao():
@@ -213,7 +252,7 @@ def tiles(itens):
     ) + "</section>"
 
 
-def barras_ano(anos, rotulo):
+def barras_ano(anos, rotulo, unidade="artigos"):
     """Colunas por ano em SVG estático."""
     L, A, m = 640, 220, {"e": 6, "d": 6, "t": 22, "b": 24}
     vmax = max([n for _, n in anos] + [1])
@@ -224,7 +263,7 @@ def barras_ano(anos, rotulo):
         x = m["e"] + i * larg + larg * 0.14
         y = A - m["b"] - h
         partes.append(f'<g><rect x="{x:.1f}" y="{y:.1f}" width="{larg * 0.72:.1f}" height="{h:.1f}" rx="3"/>'
-                      f'<title>{ano}: {num(n)} artigos</title>'
+                      f'<title>{ano}: {num(n)} {unidade}</title>'
                       f'<text x="{x + larg * 0.36:.1f}" y="{y - 5:.1f}" class="v">{num(n)}</text>'
                       f'<text x="{x + larg * 0.36:.1f}" y="{A - 6}" class="a">{str(ano)[2:] if i else ano}</text></g>')
     return (f'<svg class="colunas" viewBox="0 0 {L} {A}" role="img" aria-label="{escape(rotulo)}">'
@@ -331,6 +370,7 @@ def pagina_produto(p, r, rank, total_prod, categoria, irmaos, prod_ibge, ufs_nom
   <figure class="cartao"><figcaption>Instituições que mais publicam</figcaption>{lista_barras(r['inst'])}</figure>
 </section>
 <section class="cartao"><h2>Artigos mais citados</h2>{citados(r['citados'])}</section>""")
+    corpo.append(bloco_patentes(r.get("patentes"), f"{nome(p).lower()}"))
     corpo.append(f"""<section class="cartao seguir">
   <a class="botao-perguntar" href="{raiz}?produto={p}">Perguntar ao Atlas sobre {escape(nome(p).lower())} →</a>
   <a class="link-sec" href="{raiz}indicadores.html?produto={p}">Ver no painel de indicadores</a>
@@ -382,6 +422,7 @@ def pagina_uf(uf, r, total_br, prods, prod_uf, ufs_nome, hoje, rank):
   <figure class="cartao"><figcaption>Instituições da UF que mais publicam</figcaption>{lista_barras(r['inst'])}</figure>
   <figure class="cartao"><figcaption>Artigos mais citados</figcaption>{citados(r['citados'])}</figure>
 </section>""")
+    corpo.append(bloco_patentes(r.get("patentes"), f"depositante {PREP_UF[uf]} {nm}"))
     corpo.append(f"""<section class="cartao seguir">
   <a class="botao-perguntar" href="{raiz}indicadores.html">Explorar no painel de indicadores →</a>
   <a class="link-sec" href="{raiz}em-numeros.html">Ver as outras UFs e os produtos</a>
@@ -532,6 +573,7 @@ def main():
 
     for rank, p in enumerate(ordem, 1):
         r = resumo(c, f"list_contains(produtos, '{p}')")
+        r["patentes"] = patentes(c, f"list_contains(produtos, '{p}')")
         cat = categoria.get(p, "Outros")
         irmaos = sorted([q for q in por_cat[cat] if q != p], key=lambda q: -contagem[q])
         pagina, descricao = pagina_produto(p, r, rank, len(ordem), cat, irmaos, prod_ibge, ufs_nome, hoje)
@@ -552,6 +594,7 @@ def main():
     for rank, uf in enumerate(ordem_uf, 1):
         onde = f"list_contains(uf_origem, '{uf}')"
         r = resumo(c, onde, uf_inst=uf)
+        r["patentes"] = patentes(c, f"list_contains(ufs, '{uf}')", uf=uf)
         r["aplic_uf"] = c.execute(f"select count(*) from a where list_contains(uf_aplicacao, '{uf}')").fetchone()[0]
         r["parceiras"] = c.execute(f"""select u, count(*) n from (select unnest(uf_origem) u from a where {onde})
                                        where u <> '{uf}' group by 1 order by n desc, u""").fetchall()

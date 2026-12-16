@@ -12,6 +12,7 @@ comum/                 funções e dicionários reutilizáveis
   ibge/                coleta no SIDRA/IBGE (PAM, PPM, PEVS, Censo Agro)
   produtos/            dicionário de produtos agrícolas (termos pt/en para achar o produto no texto)
   territorio/          localização das afiliações (UF, região, município)
+  inpi/                microdados de patentes do INPI (BADEPI)
 estudos/
   <ano>-<tema>/        um estudo: README (pergunta, hipótese, método), estado.md, config/, scripts/,
                        dados/ (fora do git), figuras/

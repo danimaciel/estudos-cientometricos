@@ -15,6 +15,9 @@ a cada push no `main` que mude o site ou a base.
 - Páginas "em números", geradas no build por `estudos/2026-observatorio-agro/scripts/04_paginas_em_numeros.py`: uma por
   produto (`produto/cafe/`) e uma por UF (`uf/ba/`), em HTML estático com link próprio e imagem de 1200 x 630 para redes
   sociais (`cartao.jpg`, fontes em `comum/fontes/`), mais o índice `em-numeros.html`. Saem de novo a cada atualização da base.
+- Patentes ("Da ciência à patente", painel e páginas em números): `dados/brasil/patentes.parquet` e
+  `patente_depositante.parquet`, copiados de `estudos/2026-observatorio-agro/dados/site/brasil/` no build e gerados por
+  `estudos/2026-observatorio-agro/scripts/05_patentes_site.py` a partir dos microdados do INPI (`comum/inpi/`).
 - Destaque do mês na capa (`destaque.js`, lê `dados/destaques.json`). Para escolher o destaque de um mês, acrescente uma
   linha em `destaques.csv` (`mes` como 2027-01, `pagina` como produto/soja ou uf/ba, `texto` opcional). Nos meses sem
   linha, a capa gira entre os 12 produtos mais estudados.
