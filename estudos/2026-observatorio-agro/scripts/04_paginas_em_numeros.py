@@ -136,9 +136,10 @@ def bloco_patentes(pt, assunto):
   <figure class="cartao"><figcaption>Da ciência à patente: {num(pt['n'])} {'pedido' if pt['n'] == 1 else 'pedidos'} de patente agrícola</figcaption>
   {barras_ano(pt['anos'], f'Pedidos de patente por ano, {assunto}', 'pedidos')}
   <p class="nota">Pedidos ao INPI com depositante no Brasil e classe agrícola (IPC A01, A23K, A23N, C05), por ano de depósito.
-  Os pedidos ficam 18 meses em sigilo, por isso {ANO_FIM - 1} e {ANO_FIM} ainda estão incompletos.</p></figure>
+  Os pedidos ficam 18 meses em sigilo, por isso {ANO_FIM - 1} e {ANO_FIM} ainda estão incompletos.
+  Fonte: INPI, BADEPI v12 (baixada em 16/12/2026); o Atlas não tem endosso do INPI.</p></figure>
   <figure class="cartao"><figcaption>Quem mais pede patente</figcaption>{lista_barras(pt['dep'])}
-  <p class="nota">Um pedido pode ter mais de um depositante. Pessoas físicas aparecem juntas, sem nome.
+  <p class="nota">Um pedido pode ter mais de um depositante. Pessoas físicas e firmas individuais aparecem juntas, sem nome.
   Áreas: {' · '.join(f'{escape(a.lower())} ({num(n)})' for a, n in pt['areas'][:4])}.</p></figure>
 </section>"""
 

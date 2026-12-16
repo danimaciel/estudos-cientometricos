@@ -21,10 +21,10 @@
   "pedidos": 14087,
   "pedidos_2014_2025": 7376,
   "com_produto_no_titulo": 1920,
-  "depositantes_pj": 2527,
-  "depositantes_pj_com_openalex": 151,
+  "depositantes_pj": 2171,
+  "depositantes_pj_com_openalex": 150,
   "ligacao_openalex": {
-    "nome igual ao da OpenAlex": 122,
+    "nome igual ao da OpenAlex": 121,
     "manual": 29
   },
   "por_ano": {

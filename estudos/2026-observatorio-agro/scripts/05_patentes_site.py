@@ -10,7 +10,8 @@ Grava em estudos/2026-observatorio-agro/dados/site/brasil/:
   comum/produtos/produtos.csv aplicado ao título), categorias e UFs dos depositantes do Brasil.
 - patente_depositante.parquet: pedido x depositante do Brasil. Pessoas jurídicas agrupadas pela raiz do CNPJ
   (8 dígitos), com o nome mais usado e as instituições da OpenAlex correspondentes (para comparar artigos e
-  patentes). Pessoas físicas entram só como "Pessoa física", sem nome.
+  patentes). Pessoas físicas e firmas individuais (tipo F, CPF, nome com CPF ou nome sem marca de empresa ou
+  instituição) entram juntas, sem nome nem documento (LGPD).
 
 Uso: python -I estudos/2026-observatorio-agro/scripts/05_patentes_site.py <pasta com os parquet da BADEPI>
      (a pasta sai de comum/inpi/badepi.py)
@@ -49,6 +50,34 @@ UNIVERSIDADE = re.compile(r"univers|faculdade|instituto federal|centro universit
 PESQUISA = re.compile(r"embrapa|pesquisa agropecu|instituto (agronom|biolog|de pesquisa|nacional|de tecnologia de alimentos|de zootecnia|de pesca|de desenvolvimento rural)|amparo a pesquisa|cnpq|conselho nacional de desenvolvimento|fiocruz|oswaldo cruz|cnpem|energia e materiais|pesquisas tecnologicas|agencia paulista|secretaria d|epagri|epamig|pesagro|iapar|ministerio|governo do estado|estado de ", re.I)
 
 
+# Marca de pessoa jurídica no nome, para depositantes sem CNPJ ou marcados como PJ com CPF.
+MARCA_PJ = re.compile(r"\b(ltda|s\.?\s?a|s/a|me|epp|eireli|cia|companhia|ind|industri\w*|comerci\w*|empresa\w*|universi\w*|"
+                      r"faculdade\w*|institut\w*|fundac\w*|foundation|embrapa|associa\w*|cooperativa|tecnolog\w*|technolog\w*|"
+                      r"agricola\w*|agropecuari\w*|agro\w*|maquinas|implementos|metalurgica|biotecnologia|laborator\w*|centro|servic\w*|"
+                      r"secretaria|ministerio|governo|estado|prefeitura|conselho|agencia|federal|estadual|nacional|grupo|"
+                      r"holding|participac\w*|consultoria|engenharia|soluc\w*|sistemas|equipamentos|produtos|brasil|"
+                      r"quimica|farmac\w*|nutric\w*|sementes|florest\w*|energia|trading|exporta\w*|importa\w*|projetos|"
+                      r"pesquisa\w*|ciencia\w*|saude|alimentos|plasticos|correias|ferramentas|mineracao|limitada|museu|sociedade|"
+                      r"clube|inova simples|construc\w*|mudas|controle|marketing|propaganda|s\.?\s?a\.?)\b", re.I)
+
+
+RAIZES_MANUAIS = {r["cnpj_raiz"] for r in csv.DictReader(MANUAL.open(encoding="utf-8"))}
+
+
+def pessoa_fisica(pf, doc, nome):
+    """Pessoa física pelo tipo do INPI, pelo CPF (11 dígitos), por firma individual (nome só com ME, EPP ou EIRELI) ou,
+    sem documento, pelo nome sem marca de pessoa jurídica."""
+    if pf == "F" or (doc and len(doc) == 11):
+        return True
+    if doc and doc[:8] in RAIZES_MANUAIS:
+        return False
+    n = sem_acento(nome or "")
+    if re.search(r"\d{8,}|\d{2}\.\d{3}\.\d{3}|\bcpf\b", n, re.I):
+        return True  # MEI: o nome da firma traz o nome e o CPF da pessoa
+    marcas = {m.lower() for m in MARCA_PJ.findall(n)}
+    return marcas <= {"me", "epp", "eireli"}  # sem marca de empresa ou instituição: firma individual ou pessoa
+
+
 def sem_acento(s):
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
 
@@ -70,7 +99,7 @@ def tipo_pedido(p):
 
 
 def tipo_depositante(pf, nome):
-    if pf == "F":
+    if pf == "pf":
         return "Pessoa física"
     n = sem_acento(nome)
     if UNIVERSIDADE.search(n):
@@ -98,13 +127,13 @@ def main():
     # Chave de cada pessoa jurídica: raiz do CNPJ; sem CNPJ, a raiz mais usada com o mesmo nome; senão o nome.
     raiz_por_nome = defaultdict(Counter)
     for _, _, pf, doc, nome, _ in deps:
-        if pf != "F" and doc and len(doc) >= 8:
+        if not pessoa_fisica(pf, doc, nome) and doc and len(doc) == 14:
             raiz_por_nome[norm(nome)][doc[:8]] += 1
 
     def chave(pf, doc, nome):
-        if pf == "F":
+        if pessoa_fisica(pf, doc, nome):
             return "pf"
-        if doc and len(doc) >= 8:
+        if doc and len(doc) == 14:
             return doc[:8]
         c = raiz_por_nome.get(norm(nome))
         return c.most_common(1)[0][0] if c else "nome:" + norm(nome)
@@ -158,7 +187,7 @@ def main():
         areas = sorted({AREA_DE[s] for s in subs if s in AREA_DE})
         vistos, ufs, tipos = set(), set(), set()
         for k, pf, nome, uf in por_pedido[ped]:
-            t = tipo_depositante(pf, exibir.get(k, nome))
+            t = tipo_depositante("pf" if k == "pf" else pf, exibir.get(k, nome))
             tipos.add(t)
             if uf:
                 ufs.add(uf)
@@ -166,7 +195,7 @@ def main():
                 continue
             vistos.add((k, uf))
             if k == "pf":
-                ld.append((ped, ano, "pf", "Pessoa física", t, uf, None))
+                ld.append((ped, ano, "pf", "Pessoas físicas e firmas individuais", t, uf, None))
             else:
                 ld.append((ped, ano, k, exibir[k], t, uf, ids_oa.get(k)))
         lp.append((ped, ano, tipo_pedido(ped), titulo, list(subs), areas, ps or None, cs or None, sorted(ufs) or None, sorted(tipos)))
