@@ -227,8 +227,10 @@ ol.top li.embrapa ul li { border-bottom: 0; padding: 2px 0; color: var(--text-se
 .mapinha-geo { width: 150px; height: 170px; flex: none; }
 
 /* Página Sobre */
-.sobre .cartao { padding: 20px 24px; }
-.sobre .cartao p, .sobre .cartao li { max-width: 820px; line-height: 1.6; }
+.sobre-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; align-items: stretch; }
+.sobre-grade .cartao { margin: 0; padding: 20px 24px; }
+.sobre .cartao p, .sobre .cartao li { line-height: 1.6; }
+.sobre .cartao p:first-of-type { margin-top: 0; }
 .sobre .cartao ul { padding-left: 20px; margin: 0; }
 .sobre .cartao li { margin-bottom: 8px; }
 .sobre .autoria { font-weight: 600; margin-bottom: 0; }
