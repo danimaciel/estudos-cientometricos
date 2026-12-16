@@ -1,0 +1,31 @@
+cnpj_raiz,nome,instituicao_ids,obs
+00348003,Embrapa,EMBRAPA,todas as instituições da OpenAlex cujo nome começa com Embrapa (sede e unidades)
+46384400,"Secretaria de Agricultura de SP (IAC, ITAL, Instituto Biológico e outros)",I4210125957|I4210090181|I4210096253|I134493880|I4210116017|I4210119805,o CNPJ do Estado de SP é o mesmo para APTA e seus institutos
+46068425,Universidade Estadual de Campinas (Unicamp),I181391015,
+48031918,Universidade Estadual Paulista (Unesp),I879563668,
+10838653,Instituto Federal do Espírito Santo,I4210160371,
+04809688,Universidade Estadual do Norte Fluminense (UENF),I3130050927,
+01576817,Centro Nacional de Pesquisa em Energia e Materiais (CNPEM),I4210152696|I4210099967|I4210158387|I4210106422|I4391767796,CNPEM e seus laboratórios nacionais
+21186804,Universidade Federal de São João del-Rei,I166595947,
+03226149,Universidade Católica Dom Bosco,I44839336,
+10648539,Instituto Federal do Sul de Minas,I4210102163,
+10651417,Instituto Federal Goiano,I3020668385,
+10870883,Instituto Federal de Goiás,I4210132153,
+04378626,Universidade Federal do Amazonas,I62885914,
+04280196,Universidade do Estado do Amazonas,I4210147594,
+60633674,Instituto de Pesquisas Tecnológicas (IPT),I4210142765,
+21040001,Universidade Federal de Itajubá,I8165072,
+83891283,Universidade do Estado de Santa Catarina (Udesc),I164790352,
+10735145,Instituto Federal do Maranhão,I4210147816,
+01112580,Universidade Estadual de Goiás,I3129565396,
+10779511,Instituto Federal Fluminense,I3018965473,
+04008342,Univates,I1279799976,
+07296722,Fundação de Amparo à Pesquisa e Inovação do Espírito Santo,I4210130578,
+17138140,Empresa de Pesquisa Agropecuária de Minas Gerais (Epamig),I4210129758,
+83052191,Empresa de Pesquisa Agropecuária e Extensão Rural de Santa Catarina (Epagri),I4210088730,
+42516773,Empresa de Pesquisa Agropecuária do Estado do Rio de Janeiro (Pesagro-Rio),I4210129088,
+10912293,Instituto Agronômico de Pernambuco (IPA),I4210086488,
+75234757,Instituto de Desenvolvimento Rural do Paraná (IDR-Paraná),I4210166948,antigo Iapar
+33000167,Petrobras,I32393484,
+16404287,Suzano,I4210110541,
+45990181,Robert Bosch,I4210112210,

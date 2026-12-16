@@ -32,3 +32,18 @@
   (`pergunte.tar.gz`), baixada pelo workflow do site. `artigos.parquet` ganhou a coluna `linha` (posição do vetor).
 - Site separado em duas páginas (pedido da Daniela): Indicadores (`index.html`) e Pergunte (`pergunte.html`), com abas
   no cabeçalho e os filtros levados pelo endereço; o painel deixou de baixar os vetores e o modelo de busca.
+
+## 2026-12-16
+
+- Patentes no Atlas ("Da ciência à patente"). Fonte: microdados de patentes da BADEPI v12 do INPI (2000 a 2025,
+  pacote de 123 MB baixado em 16/12/2026 por `comum/inpi/badepi.py`; os Parquet brutos ficam fora do git).
+- `scripts/05_patentes_site.py` grava em `dados/site/brasil/`: `patentes.parquet` (14.087 pedidos com classe IPC
+  A01, A23K, A23N ou C05 e ao menos um depositante no Brasil; 7.376 de 2014 a 2025; 1.920 com produto no título)
+  e `patente_depositante.parquet` (pessoas jurídicas pela raiz do CNPJ, pessoas físicas sem nome), mais
+  `patentes_resumo.json`. 151 depositantes ligados a instituições da OpenAlex (122 pelo nome, 29 pela lista
+  `comum/inpi/depositante_openalex.csv`).
+- Site: seção "Da ciência à patente" no painel de indicadores (artigos e pedidos por ano, áreas técnicas, quem pede
+  patente e quanto publica, lista de pedidos com busca no Google Patents), mapa por UF do depositante e bloco de
+  patentes nas páginas em números de produto e de UF.
+- Limites: os pedidos ficam 18 meses em sigilo, então 2024 e 2025 estão incompletos (2025 tem 208 pedidos). O
+  produto só aparece quando está no título do pedido, o que é raro em patentes (soja tem 53 pedidos no total).
