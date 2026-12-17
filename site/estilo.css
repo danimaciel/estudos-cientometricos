@@ -300,7 +300,7 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 @media (max-width: 640px) { .destaque { grid-template-columns: 1fr; } }
 .destaque[hidden] { display: none; }
 
-/* Da ciência à patente (indicadores) */
+/* Patentes (indicadores) */
 #patentes .tiles { margin-top: 12px; }
 #patentes .tile { box-shadow: none; background: var(--bg, #fafaf5); }
 #patentes h3 { margin-top: 16px; }
