@@ -73,7 +73,7 @@
 
 <section class="cartao">
   <div class="cab-mapa">
-    <h2>Onde</h2>
+    <h2>Mapa por UF</h2>
     <div class="alternar" role="radiogroup" aria-label="Papel territorial">
       <button type="button" data-papel="origem" class="ativo" aria-pressed="true">Origem (afiliação)</button>
       <button type="button" data-papel="aplicacao" aria-pressed="false">Aplicação (citada no título ou resumo)</button>
@@ -89,7 +89,7 @@
 </section>
 
 <section class="cartao" id="patentes" hidden>
-  <h2>Da ciência à patente</h2>
+  <h2>Patentes</h2>
   <p class="nota">Pedidos de patente agrícola feitos ao INPI por depositantes com endereço no Brasil, no mesmo recorte dos filtros.
     Produto conta quando está no título do pedido.</p>
   <div class="tiles tiles-patentes">
@@ -110,14 +110,14 @@
       <p class="nota">Área pela Classificação Internacional de Patentes (IPC). Um pedido pode ter mais de uma.</p>
     </figure>
   </div>
-  <h3>Quem pede patente e quanto publica</h3>
+  <h3>Quem mais pede patente</h3>
   <div class="tabela-wrap"><table id="pat-depositantes">
     <thead><tr><th>Depositante</th><th>Tipo</th><th class="num">Pedidos de patente</th><th class="num">Artigos no recorte</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="nota">Pessoas jurídicas agrupadas pelo CNPJ. Pessoas físicas e firmas individuais aparecem juntas, sem nome. Os artigos vêm da OpenAlex,
     pela ligação entre o depositante e as instituições dos autores; "-" quando não houve ligação.</p>
-  <h3>Pedidos do recorte</h3>
+  <h3>Pedidos de patente</h3>
   <div class="tabela-wrap"><table id="pat-lista">
     <thead><tr><th>Ano</th><th>Título</th><th>Área</th><th>UF</th></tr></thead>
     <tbody></tbody>
@@ -127,7 +127,7 @@
 </section>
 
 <section class="cartao" id="artigos">
-  <h2>Artigos do recorte</h2>
+  <h2>Artigos</h2>
   <form id="busca" class="busca">
     <input id="q" type="search" placeholder="Palavra no título (opcional), por exemplo: ferrugem, irrigação, Meloidogyne" aria-label="Buscar no título">
     <button type="submit">Listar artigos</button>

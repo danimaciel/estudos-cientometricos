@@ -126,14 +126,14 @@ def patentes(c, onde, uf=None):
 
 
 def bloco_patentes(pt, assunto):
-    """Seção "Da ciência à patente" das páginas em números."""
+    """Seção de patentes das páginas em números."""
     if pt is None:
         return ""
     if not pt["n"]:
-        return f"""<section class="cartao"><h2>Da ciência à patente</h2>
+        return f"""<section class="cartao"><h2>Patentes</h2>
   <p class="nota">Nenhum pedido de patente agrícola com depositante no Brasil cita {assunto} no título entre {ANO_INI} e {ANO_FIM} (INPI).</p></section>"""
     return f"""<section class="grade">
-  <figure class="cartao"><figcaption>Da ciência à patente: {num(pt['n'])} {'pedido' if pt['n'] == 1 else 'pedidos'} de patente agrícola</figcaption>
+  <figure class="cartao"><figcaption>{num(pt['n'])} {'pedido' if pt['n'] == 1 else 'pedidos'} de patente agrícola</figcaption>
   {barras_ano(pt['anos'], f'Pedidos de patente por ano, {assunto}', 'pedidos')}
   <p class="nota">Pedidos ao INPI com depositante no Brasil e classe agrícola (IPC A01, A23K, A23N, C05), por ano de depósito.
   Os pedidos ficam 18 meses em sigilo, por isso {ANO_FIM - 1} e {ANO_FIM} ainda estão incompletos.

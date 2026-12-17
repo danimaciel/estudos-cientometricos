@@ -297,7 +297,7 @@ async function buscar(mais = false) {
 }
 
 
-// Da ciência à patente: pedidos de patente agrícola do INPI (BADEPI) com depositante no Brasil.
+// Patentes: pedidos de patente agrícola do INPI (BADEPI) com depositante no Brasil.
 let temPatentes = false;
 
 async function carregarPatentes() {
