@@ -35,7 +35,7 @@ jobs:
       - name: Montar o site
         run: |
           mkdir -p _site/dados/brasil
-          cp site/*.html site/*.js site/*.css site/*.txt site/*.jpg _site/
+          cp site/*.html site/*.js site/*.css site/*.txt site/*.jpg site/*.png site/*.svg _site/
           cp estudos/2026-observatorio-agro/dados/site/brasil/artigos.parquet _site/dados/brasil/
           cp estudos/2026-observatorio-agro/dados/site/brasil/artigo_instituicao.parquet _site/dados/brasil/
           cp estudos/2026-observatorio-agro/dados/site/brasil/patentes.parquet _site/dados/brasil/ 2>/dev/null || echo "Sem base de patentes."

@@ -218,6 +218,9 @@ CABECA = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{raiz}estilo.css">
+<link rel="icon" href="{raiz}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{raiz}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{raiz}apple-touch-icon.png">
 </head>
 <body>
 <header class="hero">
