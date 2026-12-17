@@ -54,6 +54,7 @@
   <a class="botao-perguntar" href="./" data-leva-filtros="./">Perguntar sobre este recorte →</a>
   <span id="status" class="status">Carregando a base...</span>
 </section>
+<div id="etiquetas" class="etiquetas" aria-live="polite" hidden></div>
 
 <section class="tiles" aria-label="Resumo">
   <div class="tile"><span class="tile-num" id="k-artigos">-</span><span class="tile-rot">artigos</span></div>
@@ -113,12 +114,19 @@
       <p class="nota">Área pela Classificação Internacional de Patentes (IPC). Um pedido pode ter mais de uma.</p>
     </figure>
   </div>
-  <h3>Quem mais pede patente</h3>
+  <div class="cab-dep">
+    <h3>Quem mais pede patente</h3>
+    <div class="busca-dep">
+      <input id="q-dep" type="search" autocomplete="off" placeholder="Buscar depositante, por exemplo: Embrapa" aria-label="Buscar depositante"
+             role="combobox" aria-expanded="false" aria-controls="sug-dep" aria-autocomplete="list">
+      <ul id="sug-dep" class="sugestoes" role="listbox" hidden></ul>
+    </div>
+  </div>
   <div class="tabela-wrap"><table id="pat-depositantes">
     <thead><tr><th>Depositante</th><th>Tipo</th><th class="num">Pedidos de patente</th><th class="num">Artigos no recorte</th></tr></thead>
     <tbody></tbody>
   </table></div>
-  <p class="nota">Pessoas jurídicas agrupadas pelo CNPJ. Pessoas físicas e firmas individuais aparecem juntas, sem nome. Os artigos vêm da OpenAlex,
+  <p class="nota">Clique num nome para ver tudo o que ele já pediu desde 2000 e filtrar o painel por ele. Pessoas jurídicas agrupadas pelo CNPJ. Pessoas físicas e firmas individuais aparecem juntas, sem nome. Os artigos vêm da OpenAlex,
     pela ligação entre o depositante e as instituições dos autores; "-" quando não houve ligação.</p>
   <h3>Pedidos de patente</h3>
   <div class="tabela-wrap"><table id="pat-lista">
@@ -147,6 +155,10 @@
   <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex, do IBGE e do INPI. <a href="sobre.html">Sobre o Atlas</a></p>
 </footer>
 </div>
+<aside id="gaveta" class="gaveta viz-root" aria-label="Depositante" hidden>
+  <button type="button" id="fechar-gaveta" class="fechar" aria-label="Fechar">×</button>
+  <div id="gaveta-corpo"></div>
+</aside>
 <div id="tooltip" class="tooltip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script type="module" src="app.js"></script>
