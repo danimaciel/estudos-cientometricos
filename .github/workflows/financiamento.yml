@@ -1,0 +1,42 @@
+name: Financiamento (monitor diário)
+
+# Visita as fontes de financiamento todo dia, atualiza o histórico em
+# estudos/2026-observatorio-agro/dados/site/financiamento/ e republica o site se algo mudou.
+on:
+  schedule:
+    - cron: "0 9 * * *"  # 6h em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: financiamento
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ler as fontes e atualizar o histórico
+        run: python3 -I comum/financiamento/monitor.py
+      - name: Gravar no repositório e republicar o site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- estudos/2026-observatorio-agro/dados/site/financiamento; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estudos/2026-observatorio-agro/dados/site/financiamento
+          git commit -m "Financiamento: verificação de $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 10
+          done
+          # um push feito com o token do GitHub Actions não dispara outro workflow; o site é chamado à mão
+          gh workflow run site.yml --ref main
