@@ -33,6 +33,9 @@ export const html = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&a
 
 export let conn;
 export const catProdutos = {};
+// Período da base: lido dos próprios dados (a atualização mensal pode acrescentar um ano, marcado como parcial).
+export const ANOS = { ini: 2014, fim: 2025, parcial: null };
+export const rotuloAno = (y) => (y === ANOS.parcial ? `${y} (parcial)` : String(y));
 
 export async function linhas(sql) {
   const t = await conn.query(sql);
@@ -51,13 +54,20 @@ export async function abrirBase() {
   await conn.query(`create table pc as select * from read_csv('${base}produto_categoria.csv')`);
   await conn.query(`create table a as select linha, id, doi, ano, titulo, fonte, is_oa, internacional, citacoes,
                     produtos, categorias, uf_origem, uf_aplicacao from artigos`);
+  const [p] = await linhas("select min(ano)::int ini, max(ano)::int fim from a");
+  Object.assign(ANOS, p);
+  try {
+    const r = await fetch(`${base}resumo.json`);
+    if (r.ok) ANOS.parcial = (await r.json()).ano_parcial ?? null;
+  } catch { /* sem resumo: nenhum ano marcado como parcial */ }
+  filtro.anoIni = ANOS.ini; filtro.anoFim = ANOS.fim;
   for (const r of await linhas("select categoria, produto from pc order by categoria, produto")) {
     (catProdutos[r.categoria] ||= []).push(r.produto);
   }
 }
 
 // Filtros (categoria, produto, período). Lê e escreve os mesmos parâmetros na URL nas duas páginas.
-export const filtro = { categoria: "", produto: "", anoIni: 2014, anoFim: 2025 };
+export const filtro = { categoria: "", produto: "", anoIni: ANOS.ini, anoFim: ANOS.fim };
 
 export function onde() {
   const w = [`ano between ${filtro.anoIni} and ${filtro.anoFim}`];
@@ -70,8 +80,8 @@ export function parametros() {
   const p = new URLSearchParams();
   if (filtro.categoria) p.set("categoria", filtro.categoria);
   if (filtro.produto) p.set("produto", filtro.produto);
-  if (filtro.anoIni !== 2014) p.set("de", filtro.anoIni);
-  if (filtro.anoFim !== 2025) p.set("ate", filtro.anoFim);
+  if (filtro.anoIni !== ANOS.ini) p.set("de", filtro.anoIni);
+  if (filtro.anoFim !== ANOS.fim) p.set("ate", filtro.anoFim);
   const s = p.toString();
   return s ? "?" + s : "";
 }
@@ -92,14 +102,14 @@ export function montarFiltros(aoMudar) {
     filtro.produto = prod;
     if (!filtro.categoria) filtro.categoria = Object.keys(catProdutos).find((c) => catProdutos[c].includes(prod));
   }
-  const ano = (v, pad) => (v >= 2014 && v <= 2025 ? v : pad);
-  filtro.anoIni = ano(+u.get("de"), 2014); filtro.anoFim = ano(+u.get("ate"), 2025);
+  const ano = (v, pad) => (v >= ANOS.ini && v <= ANOS.fim ? v : pad);
+  filtro.anoIni = ano(+u.get("de"), ANOS.ini); filtro.anoFim = ano(+u.get("ate"), ANOS.fim);
 
   const selCat = $("f-categoria");
   for (const c of Object.keys(catProdutos).sort((x, y) => x.localeCompare(y, "pt"))) selCat.add(new Option(c, c));
   selCat.value = filtro.categoria;
   preencherProdutos();
-  for (const id of ["f-ano-ini", "f-ano-fim"]) for (let y = 2014; y <= 2025; y++) $(id).add(new Option(y, y));
+  for (const id of ["f-ano-ini", "f-ano-fim"]) for (let y = ANOS.ini; y <= ANOS.fim; y++) $(id).add(new Option(rotuloAno(y), y));
   $("f-ano-ini").value = filtro.anoIni; $("f-ano-fim").value = filtro.anoFim;
 
   const mudou = () => {

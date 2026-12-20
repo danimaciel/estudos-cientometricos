@@ -3,7 +3,8 @@
 Só biblioteca padrão. Para cada ano grava, em --saida:
   artigos_<ano>.csv.gz             uma linha por artigo (dedup por id)
   artigo_instituicao_<ano>.csv.gz  uma linha por artigo x instituição (dedup), com o texto bruto da afiliação
-e um resumo_base_trabalho.json com as contagens por ano (conferidas contra o manifesto do bruto).
+e um resumo_base_trabalho.json com as contagens por ano (conferidas contra o manifesto do bruto). Anos que já
+estavam no resumo e não vêm neste bruto são mantidos.
 
 Uso:
   python -I comum/openalex/base_trabalho.py --bruto <pasta do bruto> --saida <pasta da base>
@@ -112,7 +113,11 @@ def main():
         erro |= not r["confere"]
         res[ano] = r
         print(f"{ano}: {r['lidos']} lidos | {r['artigos']} artigos unicos | {r['artigo_instituicao']} artigo x instituicao | confere: {r['confere']}")
-    json.dump({"filtro": man.get("filtro"), "anos": res}, open(os.path.join(a.saida, "resumo_base_trabalho.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # anos que não estão neste bruto continuam no resumo (atualização só de alguns anos)
+    arq_resumo = os.path.join(a.saida, "resumo_base_trabalho.json")
+    anos = json.load(open(arq_resumo, encoding="utf-8")).get("anos", {}) if os.path.exists(arq_resumo) else {}
+    anos.update(res)
+    json.dump({"filtro": man.get("filtro"), "anos": dict(sorted(anos.items()))}, open(arq_resumo, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if erro: sys.exit(2)
 
 

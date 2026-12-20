@@ -38,6 +38,7 @@ jobs:
           cp site/*.html site/*.js site/*.css site/*.txt site/*.jpg site/*.png site/*.svg _site/
           cp estudos/2026-observatorio-agro/dados/site/brasil/artigos.parquet _site/dados/brasil/
           cp estudos/2026-observatorio-agro/dados/site/brasil/artigo_instituicao.parquet _site/dados/brasil/
+          cp estudos/2026-observatorio-agro/dados/site/brasil/resumo.json _site/dados/brasil/
           cp estudos/2026-observatorio-agro/dados/site/brasil/patentes.parquet _site/dados/brasil/ 2>/dev/null || echo "Sem base de patentes."
           cp estudos/2026-observatorio-agro/dados/site/brasil/patente_depositante.parquet _site/dados/brasil/ 2>/dev/null || true
           cp comum/produtos/produto_categoria.csv comum/produtos/produtos.csv _site/dados/brasil/
@@ -53,6 +54,7 @@ jobs:
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install --quiet duckdb pillow
           /tmp/venv/bin/python -I estudos/2026-observatorio-agro/scripts/04_paginas_em_numeros.py _site
+          python3 -I estudos/2026-observatorio-agro/scripts/06_periodo_site.py _site
       - name: Vetores do Pergunte ao Atlas (Release pergunte-vetores)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,6 +62,15 @@ jobs:
           mkdir -p _site/dados/pergunte
           if gh release view pergunte-vetores >/dev/null 2>&1; then
             gh release download pergunte-vetores -p 'pergunte.tar.gz' -O - | tar -xz -C _site/dados/pergunte
+            # os vetores seguem a coluna linha de artigos.parquet; se as contagens não batem (atualização no meio do
+            # caminho), o Pergunte fica indisponível em vez de citar artigos errados
+            /tmp/venv/bin/python -I - <<'PY' || rm -rf _site/dados/pergunte/*
+          import duckdb, json, sys
+          n = json.load(open("_site/dados/pergunte/info.json"))["n"]
+          a = duckdb.connect().execute("select count(*) from read_parquet('_site/dados/brasil/artigos.parquet')").fetchone()[0]
+          print(f"vetores: {n}, artigos: {a}")
+          sys.exit(n != a)
+          PY
             ls -la _site/dados/pergunte
           else
             echo "Release pergunte-vetores ainda não existe; o site mostra a seção como indisponível."
