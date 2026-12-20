@@ -3,6 +3,9 @@
   const BASE = "dados/financiamento/";
   const POR_PAGINA = 30;
   const CLASSE = { direto: "Direta", indireto: "Indireta", amplo: "Qualquer área" };
+  const DICA = { direto: "Cita a agropecuária ou suas cadeias no título ou no resumo",
+                 indireto: "Tema vizinho: clima, bioeconomia, água, alimentos, biomas, florestas",
+                 amplo: "Aberta a todas as áreas do conhecimento" };
   const SITUACAO = { aberto: "Aberta", previsto: "Prevista", encerrado: "Encerrada" };
   const EVENTO = { novo: "Nova", mudou: "Mudou", encerrou: "Encerrou", "saiu da lista": "Saiu da lista", voltou: "Voltou" };
   const $ = (id) => document.getElementById(id);
@@ -49,7 +52,7 @@
                    e.termos && `Termos: ${esc(e.termos.replaceAll("; ", ", "))}`].filter(Boolean).join(" · ");
     return `<article class="cartao fin-item">
       <div class="fin-selos">
-        <span class="fin-selo classe-${esc(e.classe)}">${CLASSE[e.classe] || esc(e.classe)}</span>
+        <span class="fin-selo classe-${esc(e.classe)}" title="${esc(DICA[e.classe] || "")}">${CLASSE[e.classe] || esc(e.classe)}</span>
         <span class="fin-selo sit-${esc(e.situacao)}">${SITUACAO[e.situacao] || esc(e.situacao)}</span>
         ${novo ? '<span class="fin-selo novo">Nova</span>' : ""}
       </div>
