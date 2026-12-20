@@ -1,4 +1,4 @@
-import { $, nome, esc, html, linhas, abrirBase, montarFiltros, onde, parametros, filtro as estado, relevo, GRADE } from "./base.js";
+import { $, nome, esc, html, linhas, abrirBase, montarFiltros, onde, parametros, filtro as estado, relevo, GRADE, ANOS } from "./base.js";
 
 relevo();
 
@@ -85,7 +85,7 @@ function gravarUrl() {
 async function lerUrl() {
   const u = new URLSearchParams(location.search);
   const ano = +u.get("ano");
-  if (ano >= 2014 && ano <= 2025) cruz.ano = ano;
+  if (ano >= ANOS.ini && ano <= ANOS.fim) cruz.ano = ano;
   if (GRADE[u.get("uf")]) { cruz.uf = u.get("uf"); cruz.ufPapel = PAPEL_UF[u.get("papel_uf")] ? u.get("papel_uf") : "origem"; }
   if (u.get("periodico")) cruz.fonte = u.get("periodico");
   if (temPatentes && u.get("area")) cruz.area = u.get("area");
@@ -608,7 +608,7 @@ async function abrirGaveta(chave, mais = false) {
     <div class="tiles">
       <div class="tile"><span class="tile-num">${fmt.format(t.n)}</span><span class="tile-rot">pedidos de patente agrícola de ${t.ini ?? 2000} a ${t.fim ?? 2025}</span></div>
       <div class="tile"><span class="tile-num">${fmt.format(t.recente)}</span><span class="tile-rot">desde 2014</span></div>
-      <div class="tile"><span class="tile-num">${art == null ? "-" : fmt.format(art)}</span><span class="tile-rot">artigos de 2014 a 2025 ${art == null ? "(sem ligação com a OpenAlex)" : "pelas instituições ligadas"}</span></div>
+      <div class="tile"><span class="tile-num">${art == null ? "-" : fmt.format(art)}</span><span class="tile-rot">artigos de ${ANOS.ini} a ${ANOS.fim} ${art == null ? "(sem ligação com a OpenAlex)" : "pelas instituições ligadas"}</span></div>
     </div>
     <div class="acoes">
       <a href="#patentes" id="g-ver-painel">Ver o painel filtrado por ${html(d.nome.length > 40 ? "este depositante" : d.nome)}</a>

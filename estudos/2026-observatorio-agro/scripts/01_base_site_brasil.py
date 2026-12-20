@@ -7,6 +7,7 @@ Produtos contam como foco só no título (mesma regra do estudo). Uso, da raiz d
     python -I estudos/2026-observatorio-agro/scripts/01_base_site_brasil.py
 """
 import csv
+import datetime as dt
 import json
 import re
 import unicodedata
@@ -117,7 +118,14 @@ order by ai.ano, ai.id;
 c.execute(f"copy site to '{SAIDA}/artigos.parquet' (format parquet, compression zstd, row_group_size 20000)")
 c.execute(f"copy inst to '{SAIDA}/artigo_instituicao.parquet' (format parquet, compression zstd)")
 
+ano_ini, ano_fim = c.execute("select min(ano)::int, max(ano)::int from site").fetchone()
+hoje = dt.date.today()
 resumo = {
+    "ano_ini": ano_ini,
+    "ano_fim": ano_fim,
+    # o ano da atualização ainda recebe artigos na OpenAlex; o site o marca como parcial
+    "ano_parcial": ano_fim if ano_fim >= hoje.year else None,
+    "atualizado_em": hoje.isoformat(),
     "artigos": c.execute("select count(*) from site").fetchone()[0],
     "com_produto_no_titulo": c.execute("select count(*) from site where produtos is not null").fetchone()[0],
     "com_uf_origem": c.execute("select count(*) from site where uf_origem is not null").fetchone()[0],

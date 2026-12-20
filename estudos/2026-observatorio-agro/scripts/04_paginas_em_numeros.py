@@ -33,7 +33,11 @@ PRODUTO_CATEGORIA = RAIZ / "comum/produtos/produto_categoria.csv"
 FONTES = RAIZ / "comum/fontes"
 DESTAQUES = RAIZ / "site/destaques.csv"
 URL = "https://danimaciel.github.io/estudos-cientometricos/"
-ANO_INI, ANO_FIM = 2014, 2025
+# Período dos artigos lido da base (a atualização mensal pode acrescentar o ano corrente, ainda parcial);
+# o dos pedidos de patente, da base do INPI, que termina antes.
+ANO_INI, ANO_FIM = duckdb.connect().execute(f"select min(ano)::int, max(ano)::int from read_parquet('{BASE}/artigos.parquet')").fetchone()
+PAT_FIM = (duckdb.connect().execute(f"select max(ano)::int from read_parquet('{BASE}/patentes.parquet')").fetchone()[0]
+           if (BASE / "patentes.parquet").exists() else ANO_FIM)
 
 NOMES = {
     "soja": "Soja", "milho": "Milho", "cana-de-acucar": "Cana-de-açúcar", "algodao": "Algodão", "arroz": "Arroz",
@@ -104,9 +108,9 @@ def carregar():
     if (BASE / "patentes.parquet").exists():
         c.execute(f"""
             create table pt as select pedido, ano, coalesce(produtos, []) produtos, coalesce(ufs, []) ufs, areas
-            from read_parquet('{BASE}/patentes.parquet') where ano between {ANO_INI} and {ANO_FIM};
+            from read_parquet('{BASE}/patentes.parquet') where ano between {ANO_INI} and {PAT_FIM};
             create table pd as select * from read_parquet('{BASE}/patente_depositante.parquet')
-            where ano between {ANO_INI} and {ANO_FIM};
+            where ano between {ANO_INI} and {PAT_FIM};
         """)
     return c
 
@@ -122,7 +126,7 @@ def patentes(c, onde, uf=None):
                          where {onde} {filtro_uf} group by 1 order by n desc, d.nome limit 8""").fetchall()
     areas = c.execute(f"""select a, count(*) n from (select unnest(areas) a from pt where {onde})
                           group by 1 order by n desc""").fetchall()
-    return {"n": n, "anos": [(a, anos.get(a, 0)) for a in range(ANO_INI, ANO_FIM + 1)], "dep": deps, "areas": areas}
+    return {"n": n, "anos": [(a, anos.get(a, 0)) for a in range(ANO_INI, PAT_FIM + 1)], "dep": deps, "areas": areas}
 
 
 def bloco_patentes(pt, assunto):
@@ -131,12 +135,12 @@ def bloco_patentes(pt, assunto):
         return ""
     if not pt["n"]:
         return f"""<section class="cartao"><h2>Patentes</h2>
-  <p class="nota">Nenhum pedido de patente agrícola com depositante no Brasil cita {assunto} no título entre {ANO_INI} e {ANO_FIM} (INPI).</p></section>"""
+  <p class="nota">Nenhum pedido de patente agrícola com depositante no Brasil cita {assunto} no título entre {ANO_INI} e {PAT_FIM} (INPI).</p></section>"""
     return f"""<section class="grade">
   <figure class="cartao"><figcaption>{num(pt['n'])} {'pedido' if pt['n'] == 1 else 'pedidos'} de patente agrícola</figcaption>
   {barras_ano(pt['anos'], f'Pedidos de patente por ano, {assunto}', 'pedidos')}
   <p class="nota">Pedidos ao INPI com depositante no Brasil e classe agrícola (IPC A01, A23K, A23N, C05), por ano de depósito.
-  Os pedidos ficam 18 meses em sigilo, por isso {ANO_FIM - 1} e {ANO_FIM} ainda estão incompletos.
+  Os pedidos ficam 18 meses em sigilo, por isso {PAT_FIM - 1} e {PAT_FIM} ainda estão incompletos.
   Fonte: INPI, BADEPI v12 (baixada em 16/12/2026); o Atlas não tem endosso do INPI.</p></figure>
   <figure class="cartao"><figcaption>Quem mais pede patente</figcaption>{lista_barras(pt['dep'])}
   <p class="nota">Um pedido pode ter mais de um depositante. Pessoas físicas e firmas individuais aparecem juntas, sem nome.

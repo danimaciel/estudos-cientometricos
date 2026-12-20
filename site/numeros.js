@@ -2,7 +2,7 @@
 // Se a pergunta cita um produto do dicionário, mostra a contagem exata desse produto (mesmo critério da página
 // de indicadores: produto no título). Se não cita, resume os artigos mais próximos que a busca encontrou.
 
-import { $, html, esc, nome, linhas, filtro, GRADE, artigosPorLinha } from "./base.js";
+import { $, html, esc, nome, linhas, filtro, GRADE, artigosPorLinha, ANOS } from "./base.js";
 
 const fmt = new Intl.NumberFormat("pt-BR");
 const pct = (x) => (x * 100).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "%";
@@ -129,8 +129,8 @@ export async function quadroProduto(produto, outros) {
     porAno(where), porUf(where),
   ]);
   const p = new URLSearchParams({ produto });
-  if (filtro.anoIni !== 2014) p.set("de", filtro.anoIni);
-  if (filtro.anoFim !== 2025) p.set("ate", filtro.anoFim);
+  if (filtro.anoIni !== ANOS.ini) p.set("de", filtro.anoIni);
+  if (filtro.anoFim !== ANOS.fim) p.set("ate", filtro.anoFim);
   const periodoTxt = filtro.anoIni === filtro.anoFim ? `em ${filtro.anoIni}` : `de ${filtro.anoIni} a ${filtro.anoFim}`;
   const chips = outros.length
     ? `<p class="tambem">Também na pergunta: ${outros.map((o) => `<button type="button" data-produto="${html(o)}">${html(nome(o))}</button>`).join(" ")}</p>` : "";
