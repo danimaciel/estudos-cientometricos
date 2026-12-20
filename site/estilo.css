@@ -240,7 +240,8 @@ ol.top li.embrapa ul li { border-bottom: 0; padding: 2px 0; color: var(--text-se
 .marca { flex-wrap: wrap; gap: 10px; }
 .abas a { white-space: nowrap; }
 @media (max-width: 600px) {
-  .abas { gap: 2px; }
+  .abas { gap: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .abas::-webkit-scrollbar { display: none; }
   .abas a { font-size: 13px; padding: 7px 10px; }
   .abas a span { display: none; }
 }
@@ -352,3 +353,37 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .gaveta ul.barras button { border: 0; background: none; padding: 0; color: var(--accent); font-size: 13px; text-align: left; }
 .gaveta .acoes { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; margin: 4px 0 8px; }
 .gaveta table { font-size: 12px; }
+
+/* Financiamento */
+.financiamento .tiles { margin-bottom: 16px; }
+.financiamento .filtros input[type="search"] { min-width: 240px; }
+#fin-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; }
+.fin-item { margin: 0; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.fin-item h3 { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 0; }
+.fin-item h3 a { color: var(--green-900); text-decoration: none; }
+.fin-item h3 a:hover { text-decoration: underline; }
+.fin-item p { margin: 0; }
+.fin-selos { display: flex; flex-wrap: wrap; gap: 6px; }
+.fin-selo { font-size: 12px; border-radius: 999px; padding: 2px 9px; background: var(--seq-0); color: var(--text-secondary); border: 1px solid var(--border); }
+.fin-selo.classe-direto { background: var(--green-700); color: #fff; border-color: var(--green-700); }
+.fin-selo.classe-indireto { background: var(--seq-2); color: var(--green-900); border-color: var(--seq-2); }
+.fin-selo.classe-amplo { background: #f3ead9; color: #7a4d17; border-color: #e7d6b6; }
+.fin-selo.sit-encerrado { text-decoration: line-through; }
+.fin-selo.novo { background: #fff6d6; color: #6b5200; border-color: #f0e0a0; }
+.fin-meta { font-size: 13px; color: var(--text-secondary); }
+.fin-prazo { font-size: 14px; font-weight: 500; }
+.fin-prazo.urgente { color: #a3461f; }
+.fin-item details { font-size: 14px; }
+.fin-item details summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+.fin-item details p { margin-top: 6px; white-space: pre-line; line-height: 1.55; }
+.fin-termos, .fin-visto { font-size: 12px; color: var(--text-secondary); }
+.fin-vazio { padding: 16px; grid-column: 1 / -1; }
+.fin-rodape { margin-top: 24px; }
+.fin-eventos { list-style: none; padding: 0; margin: 0; font-size: 14px; max-height: 420px; overflow: auto; }
+.fin-eventos li { padding: 6px 0; border-bottom: 1px solid var(--grid); }
+.fin-data { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.fin-fontes { width: 100%; border-collapse: collapse; font-size: 14px; }
+.fin-fontes th, .fin-fontes td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--grid); }
+.fin-fontes th { font-weight: 500; color: var(--text-secondary); font-size: 12px; }
+.fin-erro { color: #a3461f; }
+.fin-nota { font-size: 13px; color: var(--text-secondary); margin-top: 12px; }

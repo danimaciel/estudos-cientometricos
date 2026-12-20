@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Financiamento · Atlas da Ciência Agrícola</title>
+<meta name="description" content="Chamadas abertas que financiam a pesquisa agrícola, direta ou indiretamente, verificadas todo dia nas agências de fomento do Brasil e do exterior.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Atlas da Ciência Agrícola">
+<meta property="og:title" content="Financiamento para a pesquisa agrícola">
+<meta property="og:description" content="Chamadas abertas, prazos e histórico, verificados todo dia.">
+<meta property="og:url" content="https://danimaciel.github.io/estudos-cientometricos/financiamento.html">
+<meta property="og:image" content="https://danimaciel.github.io/estudos-cientometricos/cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://danimaciel.github.io/estudos-cientometricos/cartao.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-wrap">
+    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="./"><span aria-hidden="true">?</span> Pergunte ao Atlas</a><a href="indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="em-numeros.html"><span aria-hidden="true">#</span> Em números</a><a href="financiamento.html" aria-current="page"><span aria-hidden="true">$</span> Financiamento</a><a href="sobre.html"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
+    <h1>Atlas da <em>Ciência Agrícola</em></h1>
+    <p class="sub">Financiamento: chamadas abertas que apoiam a pesquisa agrícola, direta ou indiretamente, verificadas todo dia.</p>
+    <p class="fonte" id="fin-fonte">Fontes: agências de fomento do Brasil e do exterior.</p>
+  </div>
+</header>
+<div class="viz-root financiamento">
+
+<section class="tiles" aria-label="Resumo">
+  <div class="tile"><span class="tile-num" id="t-abertas">–</span><span class="tile-rot">chamadas abertas</span></div>
+  <div class="tile"><span class="tile-num" id="t-vencem">–</span><span class="tile-rot">vencem nos próximos 30 dias</span></div>
+  <div class="tile"><span class="tile-num" id="t-novas">–</span><span class="tile-rot">novas nos últimos 7 dias</span></div>
+  <div class="tile"><span class="tile-num" id="t-historico">–</span><span class="tile-rot">chamadas no histórico</span></div>
+</section>
+
+<section class="filtros" aria-label="Filtros">
+  <label>Busca
+    <input type="search" id="f-busca" placeholder="tema, financiador, código">
+  </label>
+  <label>Situação
+    <select id="f-situacao">
+      <option value="abertas">Abertas e previstas</option>
+      <option value="encerrado">Encerradas</option>
+      <option value="">Todas</option>
+    </select>
+  </label>
+  <label>Relação com a agricultura
+    <select id="f-classe">
+      <option value="">Todas</option>
+      <option value="direto">Direta</option>
+      <option value="indireto">Indireta</option>
+      <option value="amplo">Qualquer área</option>
+    </select>
+  </label>
+  <label>Âmbito
+    <select id="f-ambito">
+      <option value="">Todos</option>
+      <option value="nacional">Nacional</option>
+      <option value="internacional">Internacional</option>
+    </select>
+  </label>
+  <label>Financiador
+    <select id="f-financiador"><option value="">Todos</option></select>
+  </label>
+  <label>Ordem
+    <select id="f-ordem">
+      <option value="prazo">Prazo mais próximo</option>
+      <option value="novas">Mais recentes no monitor</option>
+    </select>
+  </label>
+  <span class="status" id="f-status"></span>
+</section>
+
+<section id="fin-lista" aria-live="polite"></section>
+<button type="button" class="mais" id="fin-mais" hidden>Mostrar mais</button>
+
+<div class="sobre-grade fin-rodape">
+  <section class="cartao">
+    <h2>Novidades do monitor</h2>
+    <ul class="fin-eventos" id="fin-eventos"><li>Carregando…</li></ul>
+  </section>
+  <section class="cartao">
+    <h2>Fontes verificadas</h2>
+    <table class="fin-fontes" id="fin-fontes"><tbody><tr><td>Carregando…</td></tr></tbody></table>
+    <p class="fin-nota">Um robô visita as fontes todo dia de manhã. Nada é apagado: chamadas que fecham ficam no histórico (situação Encerradas). A relação com a agricultura é atribuída por termos no título e no resumo e pode errar; confira sempre no edital. Os dados completos estão em <a href="dados/financiamento/editais.csv">editais.csv</a> e <a href="dados/financiamento/eventos.csv">eventos.csv</a>.</p>
+  </section>
+</div>
+
+<footer>
+  <p class="pessoal">Projeto independente. O Atlas não tem vínculo com as agências citadas. <a href="sobre.html">Sobre o Atlas</a></p>
+</footer>
+</div>
+<script src="financiamento.js"></script>
+</body>
+</html>

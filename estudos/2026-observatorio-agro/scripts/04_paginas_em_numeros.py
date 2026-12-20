@@ -225,7 +225,7 @@ CABECA = """<!DOCTYPE html>
 <body>
 <header class="hero">
   <div class="hero-wrap">
-    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="{raiz}"><span aria-hidden="true">?</span> Pergunte ao Atlas</a><a href="{raiz}indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="{raiz}em-numeros.html" aria-current="page"><span aria-hidden="true">#</span> Em números</a><a href="{raiz}sobre.html"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
+    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="{raiz}"><span aria-hidden="true">?</span> Pergunte ao Atlas</a><a href="{raiz}indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="{raiz}em-numeros.html" aria-current="page"><span aria-hidden="true">#</span> Em números</a><a href="{raiz}financiamento.html"><span aria-hidden="true">$</span> Financiamento</a><a href="{raiz}sobre.html"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
     <p class="trilha"><a href="{raiz}em-numeros.html">Em números</a> · {trilha}</p>
     <h1>{h1}</h1>
     <p class="sub">{sub}</p>

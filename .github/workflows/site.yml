@@ -41,6 +41,8 @@ jobs:
           cp estudos/2026-observatorio-agro/dados/site/brasil/patentes.parquet _site/dados/brasil/ 2>/dev/null || echo "Sem base de patentes."
           cp estudos/2026-observatorio-agro/dados/site/brasil/patente_depositante.parquet _site/dados/brasil/ 2>/dev/null || true
           cp comum/produtos/produto_categoria.csv comum/produtos/produtos.csv _site/dados/brasil/
+          mkdir -p _site/dados/financiamento
+          cp estudos/2026-observatorio-agro/dados/site/financiamento/*.csv _site/dados/financiamento/ 2>/dev/null || echo "Sem dados de financiamento."
           if [ -f estudos/2026-producao-cientifica-agro/dados/ibge/producao_produto_territorio_ano.csv.gz ]; then
             python3 estudos/2026-observatorio-agro/scripts/03_producao_site.py _site/dados/brasil/producao_uf.csv
           fi
