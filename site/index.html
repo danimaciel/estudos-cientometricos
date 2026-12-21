@@ -60,24 +60,20 @@
       <label>Até <select id="f-ano-fim"></select></label>
       <span id="p-recorte" class="status">Carregando a base...</span>
     </section>
-    <div id="p-convo" class="convo" aria-live="polite">
-      <div class="msg a">
-        <p>Pergunte sobre a pesquisa agrícola brasileira: produção de artigos, produtos, estados, instituições, periódicos, citações, patentes ou editais. As respostas saem direto da base do Atlas, com a fonte de cada número.</p>
-        <div class="sugestoes" aria-label="Sugestões de pergunta">
-          <button type="button">Quantos artigos sobre soja foram publicados em 2024?</button>
-          <button type="button">Quais instituições mais publicam sobre café em Minas Gerais?</button>
-          <button type="button">Como evoluiu a pesquisa sobre mandioca no Nordeste?</button>
-          <button type="button">O que se pesquisou sobre ferrugem do café?</button>
-          <button type="button">Quantos artigos tratam de irrigação no Nordeste?</button>
-          <button type="button">Quantas patentes de café foram pedidas desde 2015?</button>
-        </div>
-      </div>
-    </div>
+    <p class="p-intro">Pergunte sobre artigos, produtos, estados, instituições, periódicos, citações, patentes ou editais. A conversa abre ao lado, e o botão <b>Pergunte ao Atlas</b> fica no canto de todas as páginas.</p>
     <form id="p-form" class="busca">
       <input id="p-texto" type="text" placeholder="Sua pergunta. Ex.: quais estados mais pesquisam açaí?" aria-label="Sua pergunta" autocomplete="off">
       <button id="p-enviar" type="submit" disabled>Perguntar</button>
     </form>
-    <p class="nota conv-rodape">Assistente próprio do Atlas, sem inteligência artificial: entende a pergunta por palavras-chave e sinônimos e conta na base no seu navegador. <button type="button" id="p-limpar" class="link-botao">Limpar conversa</button></p>
+    <div class="sugestoes" aria-label="Sugestões de pergunta">
+      <button type="button">Quantos artigos sobre soja foram publicados em 2024?</button>
+      <button type="button">Quais instituições mais publicam sobre café em Minas Gerais?</button>
+      <button type="button">Como evoluiu a pesquisa sobre mandioca no Nordeste?</button>
+      <button type="button">O que se pesquisou sobre ferrugem do café?</button>
+      <button type="button">Quantos artigos tratam de irrigação no Nordeste?</button>
+      <button type="button">Quantas patentes de café foram pedidas desde 2015?</button>
+    </div>
+    <p class="nota conv-rodape">Assistente próprio do Atlas, sem inteligência artificial: entende a pergunta por palavras-chave e sinônimos e conta na base no seu navegador. Os filtros acima valem para as respostas; o que a pergunta cita vale mais.</p>
   </div>
 </section>
 

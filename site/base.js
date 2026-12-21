@@ -42,14 +42,24 @@ export async function linhas(sql) {
   return t.toArray().map((r) => r.toJSON());
 }
 
-export async function abrirBase() {
+// Raiz do site, a partir deste arquivo: vale também nas páginas em subpastas (produto/cafe/, uf/ba/).
+export const RAIZ = new URL("./", import.meta.url).href;
+
+// Abre a base uma vez só por página (a página e o chat lateral podem pedir ao mesmo tempo).
+let abrindo;
+export function abrirBase() {
+  abrindo ||= abrirBaseAgora();
+  return abrindo;
+}
+
+async function abrirBaseAgora() {
   const bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles());
   const workerUrl = URL.createObjectURL(new Blob([`importScripts("${bundle.mainWorker}");`], { type: "text/javascript" }));
   const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), new Worker(workerUrl));
   await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
   URL.revokeObjectURL(workerUrl);
   conn = await db.connect();
-  const base = new URL("dados/brasil/", location.href).href;
+  const base = new URL("dados/brasil/", RAIZ).href;
   await conn.query(`create view artigos as select * from read_parquet('${base}artigos.parquet')`);
   await conn.query(`create table pc as select * from read_csv('${base}produto_categoria.csv')`);
   await conn.query(`create table a as select linha, id, doi, ano, titulo, fonte, is_oa, internacional, citacoes,

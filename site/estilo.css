@@ -420,3 +420,33 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .link-botao { background: none; border: 0; padding: 0; color: var(--green-700); text-decoration: underline; cursor: pointer; font-size: inherit; }
 #pergunte .busca input { min-width: 0; }
 #pergunte .busca button { flex-shrink: 0; }
+
+/* Chat lateral do Pergunte ao Atlas, em todas as páginas (mesmo desenho do Café em Números) */
+.chat-fab { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  border: 0; border-radius: 99px; background: var(--green-700, #1f6b45); color: #fff; padding: 11px 18px; font: 600 15px Inter, system-ui, sans-serif;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.chat-fab i { width: 8px; height: 8px; border-radius: 50%; background: #c9a227; display: block; }
+.chat-fab:hover { background: #17573a; }
+.chat-gaveta { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); z-index: 50; background: var(--surface-1, #fff);
+  border-left: 1px solid var(--border, #ddd); box-shadow: -8px 0 30px rgba(0,0,0,.18); display: flex; flex-direction: column;
+  font-family: Inter, system-ui, sans-serif; color: var(--text-primary, #1d2a22);
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.chat-gaveta[hidden] { display: none; }
+.chat-gaveta header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border, #ddd);
+  background: var(--green-900, #0f3b26); color: #fff; }
+.chat-gaveta header h3 { margin: 0; font: 650 19px Fraunces, Georgia, serif; }
+.chat-x { border: 0; background: transparent; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.chat-convo { flex: 1; overflow-y: auto; padding: 14px 16px; margin: 0; }
+.chat-convo .msg { font-size: 14px; }
+.chat-convo .msg.q { max-width: 90%; }
+.chat-convo .sugestoes button { font-size: 12.5px; text-align: left; }
+.chat-dica { font-size: 12px; color: var(--text-secondary, #5a675f); padding: 0 16px 8px; margin: 0; }
+.chat-gaveta form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border, #ddd); }
+.chat-gaveta form input { flex: 1; min-width: 0; padding: 9px 11px; border: 1px solid var(--border, #ccc); border-radius: 8px; font: inherit; }
+.chat-gaveta form button { flex-shrink: 0; border: 0; border-radius: 8px; background: var(--green-700, #1f6b45); color: #fff; font-weight: 600; padding: 9px 14px; cursor: pointer; }
+.chat-gaveta form button:disabled { opacity: .5; }
+@media (min-width: 1100px) { body.chat-aberto { padding-right: 440px; } }
+@media print { .chat-fab, .chat-gaveta { display: none !important; } }
+.chat-gaveta, .chat-fab { --surface-1: #ffffff; --border: var(--line); --grid: #ebe9df; --text-primary: var(--ink); --text-secondary: var(--muted);
+  --accent: #1f6b45; --seq-1: #dcebc9; }
+.chat-gaveta header h3 { color: #fff; }
