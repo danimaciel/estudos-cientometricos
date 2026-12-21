@@ -53,7 +53,7 @@ export async function abrirBase() {
   await conn.query(`create view artigos as select * from read_parquet('${base}artigos.parquet')`);
   await conn.query(`create table pc as select * from read_csv('${base}produto_categoria.csv')`);
   await conn.query(`create table a as select linha, id, doi, ano, titulo, fonte, is_oa, internacional, citacoes,
-                    produtos, categorias, uf_origem, uf_aplicacao from artigos`);
+                    produtos, categorias, uf_origem, uf_aplicacao, biomas, paises from artigos`);
   const [p] = await linhas("select min(ano)::int ini, max(ano)::int fim from a");
   Object.assign(ANOS, p);
   try {

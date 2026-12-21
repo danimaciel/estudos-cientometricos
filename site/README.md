@@ -5,9 +5,9 @@ a cada push no `main` que mude o site ou a base.
 
 - Duas páginas: `index.html` (capa: Pergunte ao Atlas, `pergunte.js`, `assistente.js`, `glossario.js` e `numeros.js`) e `indicadores.html` (indicadores, `app.js`), com
   partes comuns em `base.js`. `pergunte.html` só redireciona para a capa. Os filtros passam de uma página para a outra pelo endereço (`?categoria=&produto=&de=&ate=`).
-  O Pergunte ao Atlas é um assistente sem modelo de linguagem: `assistente.js` lê a pergunta por regras e sinônimos e
-  responde com consultas na base; perguntas de assunto vão para a busca da OpenAlex (`api.openalex.org/works?search=`),
-  com o glossário português→inglês de `glossario.js`, e o resultado é cruzado com os artigos da base e o recorte.
+  O Pergunte ao Atlas é uma conversa com um assistente sem modelo de linguagem, como o do Café em Números:
+  `assistente.js` lê a pergunta por regras e sinônimos e responde com consultas na base; assuntos viram busca de
+  palavras no título (português e inglês, pelo glossário de `glossario.js`). Não chama nenhum serviço externo.
 - Página estática (HTML, CSS e JavaScript), sem servidor. As consultas rodam no navegador com DuckDB-WASM sobre
   `dados/brasil/artigos.parquet`, copiado de `estudos/2026-observatorio-agro/dados/site/brasil/` no build.
 - Gráficos com ECharts. Mapa em grade de UFs (sem arquivo geográfico).
