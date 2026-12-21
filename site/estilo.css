@@ -148,8 +148,6 @@ h3 { font-size: 14px; margin: 12px 0 6px; color: var(--text-secondary); }
 .sugestoes button:hover { background: #dcebc9; }
 
 .hero-config { margin: 18px 0 14px; max-width: 720px; background: #ffffff12; border: 1px solid #ffffff2e; border-radius: 14px; padding: 14px 16px; }
-.hero-config label { display: block; font-size: 13px; font-weight: 600; color: var(--leaf); margin-bottom: 6px; }
-.hero-config select { width: 100%; max-width: 560px; }
 .hero-config ul { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: #f3f1e6d9; }
 .hero-estado { margin: 10px 0 0; font-size: 13px; color: var(--leaf); }
 .hero-aviso { margin: 8px 0 0; font-size: 13px; color: #f6d48c; }
@@ -194,7 +192,7 @@ button.mais:hover { border-color: var(--green-700); color: var(--green-700); }
 .num-links { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .link-sec { font-size: 13px; color: var(--green-700); }
 
-/* Resposta rápida, resposta com IA e compartilhamento */
+/* Resposta, frases dos artigos e compartilhamento */
 .pergunta-eco { margin: 4px 0 14px auto; width: fit-content; max-width: 80%; padding: 10px 16px; border-radius: 16px 16px 4px 16px;
   background: var(--green-700); color: #fff; font-weight: 500; }
 .p-bloco-resposta { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; background: #f3f7ee; }
@@ -206,9 +204,6 @@ button.mais:hover { border-color: var(--green-700); color: var(--green-700); }
   font-size: 12px; font-weight: 600; text-align: center; text-decoration: none; }
 .p-bloco-resposta .p-resposta { background: var(--surface-1); margin: 12px 0 0; }
 .p-acoes { margin-top: 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.botao-ia { background: #c9821f; color: #fff; border-color: #c9821f; font-weight: 600; }
-.botao-ia:hover { background: #a96b14; }
-.botao-ia:disabled { opacity: .5; cursor: not-allowed; }
 .p-compartilhar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; margin-bottom: 18px;
   border: 1px solid var(--leaf); border-radius: 12px; }
 .p-compartilhar span { font-size: 13px; color: var(--text-secondary); margin-right: auto; }
@@ -325,12 +320,12 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .cab-dep h3 { margin: 0; }
 .busca-dep { position: relative; width: min(340px, 100%); }
 .busca-dep input { width: 100%; padding: 5px 10px; font-size: 13px; }
-.sugestoes { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+.busca-dep .sugestoes { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
   background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); font-size: 13px; }
-.sugestoes li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
-.sugestoes li small { color: var(--text-secondary); white-space: nowrap; }
-.sugestoes li[aria-selected="true"], .sugestoes li:hover { background: #e9f1e3; }
-.sugestoes li.vazio { cursor: default; color: var(--text-secondary); background: none; }
+.busca-dep .sugestoes li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.busca-dep .sugestoes li small { color: var(--text-secondary); white-space: nowrap; }
+.busca-dep .sugestoes li[aria-selected="true"], .sugestoes li:hover { background: #e9f1e3; }
+.busca-dep .sugestoes li.vazio { cursor: default; color: var(--text-secondary); background: none; }
 #pat-depositantes button.nome-dep { border: 0; background: none; padding: 0; color: var(--accent); text-align: left; font-size: 13px; }
 #pat-depositantes button.nome-dep:hover { text-decoration: underline; }
 #pat-depositantes tr.sel td { background: #e9f1e3; }
@@ -387,3 +382,18 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .fin-fontes th { font-weight: 500; color: var(--text-secondary); font-size: 12px; }
 .fin-erro { color: #a3461f; }
 .fin-nota { font-size: 13px; color: var(--text-secondary); margin-top: 12px; }
+
+/* Assistente do Pergunte ao Atlas (respostas com números, sem modelo de linguagem) */
+.hero-titulo { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--leaf); }
+.hero-config ul { margin-top: 4px; }
+.p-resposta-num { line-height: 1.6; }
+.p-resposta-num p { margin: 0 0 8px; }
+.p-resposta-num ol, .p-resposta-num ul { margin: 4px 0 10px; padding-left: 22px; }
+.p-resposta-num li { margin-bottom: 4px; }
+.p-resposta-num .meta { font-size: 12px; color: var(--text-secondary); }
+.p-resposta-num .carregando { color: var(--text-secondary); }
+.p-resposta-num .fonte-resp { font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
+.p-resposta-num .ir-painel { display: inline-block; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--green-700); }
+.p-resposta-num .exemplos { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.p-resposta-num .exemplos button { font-size: 13px; padding: 4px 10px; }
+#p-rapida-bloco { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--grid); }

@@ -1,0 +1,472 @@
+// Assistente do Pergunte ao Atlas, sem modelo de linguagem: entende a pergunta por palavras-chave e sinônimos
+// (produto, UF, região, bioma, período e o tipo de pergunta) e responde com números da própria base, com a fonte.
+// Para perguntas de assunto, procura os artigos na busca da OpenAlex (títulos, resumos e texto completo).
+
+import { esc, html, nome, linhas, filtro, ANOS, catProdutos } from "./base.js";
+import { produtosNaPergunta, abrirInstituicoes } from "./numeros.js";
+import { TERMOS, PRODUTO_EN } from "./glossario.js";
+
+const fmt = new Intl.NumberFormat("pt-BR");
+const pct = (x, d = 0) => (x * 100).toLocaleString("pt-BR", { maximumFractionDigits: d }) + "%";
+export const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+export const UFS = {
+  AC: "Acre", AL: "Alagoas", AP: "Amapá", AM: "Amazonas", BA: "Bahia", CE: "Ceará", DF: "Distrito Federal",
+  ES: "Espírito Santo", GO: "Goiás", MA: "Maranhão", MT: "Mato Grosso", MS: "Mato Grosso do Sul", MG: "Minas Gerais",
+  PA: "Pará", PB: "Paraíba", PR: "Paraná", PE: "Pernambuco", PI: "Piauí", RJ: "Rio de Janeiro", RN: "Rio Grande do Norte",
+  RS: "Rio Grande do Sul", RO: "Rondônia", RR: "Roraima", SC: "Santa Catarina", SP: "São Paulo", SE: "Sergipe", TO: "Tocantins",
+};
+const GENTILICOS = {
+  mineiro: "MG", mineira: "MG", paulista: "SP", gaucho: "RS", gaucha: "RS", baiano: "BA", baiana: "BA", capixaba: "ES",
+  paranaense: "PR", catarinense: "SC", goiano: "GO", goiana: "GO", cearense: "CE", pernambucano: "PE", paraense: "PA",
+  amazonense: "AM", maranhense: "MA", piauiense: "PI", potiguar: "RN", paraibano: "PB", alagoano: "AL", sergipano: "SE",
+  tocantinense: "TO", rondoniense: "RO", acreano: "AC", roraimense: "RR", amapaense: "AP", fluminense: "RJ", carioca: "RJ",
+  "mato grossense": "MT", "sul mato grossense": "MS", brasiliense: "DF",
+};
+// Nomes populares que o dicionário de produtos (feito para títulos de artigos) não pega.
+const APELIDOS = { cana: "cana-de-acucar", canavial: "cana-de-acucar", canaviais: "cana-de-acucar", gado: "bovinos", boi: "bovinos",
+  bois: "bovinos", pecuaria: "bovinos", pinheiro: "pinus", pinheiros: "pinus", peixe: "aquicultura", peixes: "aquicultura",
+  mate: "erva-mate", castanha: "castanha-do-para", pimenta: "pimenta-do-reino", fumicultura: "fumo", tabaco: "fumo" };
+const PREP = { BA: "na", PB: "na" };
+["AC", "AM", "AP", "CE", "ES", "MA", "PA", "PI", "PR", "RN", "RS", "TO", "DF"].forEach((u) => (PREP[u] = "no"));
+const emUF = (u) => `${PREP[u] || "em"} ${UFS[u]}`;
+export const REGIOES = {
+  "Norte": ["AC", "AM", "AP", "PA", "RO", "RR", "TO"], "Nordeste": ["AL", "BA", "CE", "MA", "PB", "PE", "PI", "RN", "SE"],
+  "Centro-Oeste": ["DF", "GO", "MS", "MT"], "Sudeste": ["ES", "MG", "RJ", "SP"], "Sul": ["PR", "RS", "SC"],
+};
+const BIOMA_EN = { "Cerrado": ["Cerrado", "savanna"], "Amazônia": ["Amazon", "Amazonia"], "Caatinga": ["Caatinga"],
+  "Mata Atlântica": ["Atlantic Forest"], "Pampa": ["Pampa"], "Pantanal": ["Pantanal"], "Semiárido": ["semiarid", "semi-arid"], "Matopiba": ["Matopiba"] };
+const BIOMAS = { "cerrado": "Cerrado", "amazonia": "Amazônia", "amazonica": "Amazônia", "caatinga": "Caatinga", "mata atlantica": "Mata Atlântica",
+  "pampa": "Pampa", "pantanal": "Pantanal", "semiarido": "Semiárido", "matopiba": "Matopiba" };
+const PAIS = { US: "Estados Unidos", PT: "Portugal", ES: "Espanha", FR: "França", GB: "Reino Unido", DE: "Alemanha", CA: "Canadá",
+  AR: "Argentina", IT: "Itália", AU: "Austrália", NL: "Países Baixos", MX: "México", CN: "China", CO: "Colômbia", BE: "Bélgica",
+  CL: "Chile", UY: "Uruguai", PE: "Peru", JP: "Japão", IN: "Índia", DK: "Dinamarca", CH: "Suíça", SE: "Suécia", NZ: "Nova Zelândia",
+  ZA: "África do Sul", PY: "Paraguai", EC: "Equador", BO: "Bolívia", VE: "Venezuela", CR: "Costa Rica", KR: "Coreia do Sul",
+  NO: "Noruega", FI: "Finlândia", AT: "Áustria", IE: "Irlanda", PL: "Polônia", CZ: "Tchéquia", IL: "Israel", EG: "Egito",
+  SA: "Arábia Saudita", PK: "Paquistão", NG: "Nigéria", KE: "Quênia", ET: "Etiópia", CU: "Cuba" };
+
+// Palavras que não ajudam a achar artigos (perguntas, verbos genéricos e as próprias palavras do Atlas).
+const VAZIAS = new Set(`a o as os um uma uns umas de da do das dos em no na nos nas ao aos à às e ou que qual quais quanto quanta
+  quantos quantas como onde quando quem por para pra pelo pela pelos pelas com sem sobre entre ate desde ja mais menos muito muitos muita
+  muitas mesmo tambem nao sim se seu sua seus suas meu minha este esta estes estas esse essa esses essas isso isto aquilo ha tem teve
+  tinha sao foi foram era eram ser estar esta estao estava sido sendo pode podem deve devem existe existem houve fazer faz feito feitos
+  feita feitas usado usados usada usadas usar utilizado utilizados metodo metodos forma formas tipo tipos principal principais maior
+  maiores menor menores melhor melhores pior piores bom boa grande grandes novo novos nova novas atual atuais ultimo ultimos ultima
+  ultimas ano anos periodo brasil brasileiro brasileira brasileiros brasileiras pais nacional pesquisa pesquisas pesquisou pesquisaram
+  pesquisado pesquisada pesquisados pesquisadas pesquisar estudo estudos estudou estudaram estudado estudada estudados estudadas
+  artigo artigos trabalho trabalhos publicacao publicacoes publicou publicaram publicado publicados ciencia cientifica cientificas
+  cientifico cientificos producao literatura tema temas assunto assuntos area areas mostre mostra liste lista diga fale sabe saber
+  quero gostaria queria me voce voces eu nos dados atlas trata tratam tratando falam fala falando abordam aborda dizem diz efeito
+  efeitos impacto impactos relacao influencia afeta afetam respeito acerca sei cerca total numero quantidade evolucao cresceu
+  crescimento cresce aumentou caiu queda tendencia instituicao instituicoes universidade universidades periodico periodicos revista
+  revistas citado citados citacoes acesso aberto coautoria estrangeira internacional parceria parcerias colaboracao estado estados
+  uf ufs regiao regioes municipio produto produtos cultura culturas cadeia cadeias patente patentes edital editais chamada chamadas
+  financiamento fomento consigo possivel existe algum alguma alguns algumas cada todo toda todos todas outro outra outros outras
+  ainda depois antes durante contra apos segundo pesquisadores autores autor publica publicam publicar
+  pesquisa pesquisam estuda estudam estudar trata tratar mostram mostrar evoluiu evoluir evoluindo mudou variou aumentou diminuiu
+  feito fizeram fez desenvolvido desenvolvidos desenvolveram existentes vem vez vezes caso casos geral principalmente especialmente
+  relacionado relacionados relacionada relacionadas ligado ligados ligada ligadas envolvendo envolve envolvem respeito anos compare comparar comparacao comparando versus diferenca`.split(/\s+/));
+
+function intervalo(q) {
+  const anos = [...q.matchAll(/\b(19|20)\d{2}\b/g)].map((m) => +m[0]);
+  const ult = q.match(/ultimos? (\d+|dois|tres|quatro|cinco|seis|sete|oito|nove|dez) anos/);
+  if (ult) {
+    const n = { dois: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10 }[ult[1]] || +ult[1];
+    const fim = ANOS.parcial ? ANOS.parcial - 1 : ANOS.fim;
+    return [Math.max(ANOS.ini, fim - n + 1), fim];
+  }
+  if (!anos.length) return null;
+  if (anos.length >= 2) return [Math.min(...anos), Math.max(...anos)];
+  if (/\b(desde|a partir de|depois de|apos)\s+(o ano de\s+)?\d{4}/.test(q)) return [anos[0], ANOS.fim];
+  if (/\b(ate|antes de)\s+\d{4}/.test(q)) return [ANOS.ini, anos[0]];
+  return [anos[0], anos[0]];
+}
+
+// Lê a pergunta: o que ela cita e o que ela quer saber.
+export function interpretar(raw) {
+  const q = " " + norm(raw).replace(/[?!.,;:()"“”]/g, " ").replace(/-/g, " ").replace(/\s+/g, " ") + " ";
+  const o = { raw, q, ufs: [], regiao: null, bioma: null };
+  let resto = q;
+  // UFs pelo nome (os mais longos primeiro), pela sigla em maiúsculas e pelo gentílico
+  for (const [s, n] of Object.entries(UFS).sort((a, b) => b[1].length - a[1].length)) {
+    const k = " " + norm(n) + " ";
+    if (s === "PA" && !/pará(?![a-zà-ú])/i.test(raw)) continue; // "para" sem acento é preposição
+    if (resto.includes(k)) { o.ufs.push(s); resto = resto.replace(k, " "); }
+  }
+  for (const s of raw.match(/\b[A-Z]{2}\b/g) || []) if (UFS[s] && !o.ufs.includes(s)) { o.ufs.push(s); resto = resto.replace(" " + s.toLowerCase() + " ", " "); }
+  for (const [g, s] of Object.entries(GENTILICOS)) if (resto.includes(" " + g + " ") || resto.includes(" " + g + "s ")) {
+    if (!o.ufs.includes(s)) o.ufs.push(s);
+    resto = resto.replace(new RegExp(` ${g}s? `), " ");
+  }
+  for (const r of Object.keys(REGIOES)) {
+    const k = norm(r).replace("-", "[- ]");
+    const re = new RegExp(`(regiao )?\\b${k}\\b(?! (de|do|da) )`);
+    if (r === "Sul" && /(mato grosso|rio grande) do sul/.test(q)) continue;
+    if (r === "Norte" && /rio grande do norte/.test(q)) continue;
+    if (re.test(resto)) { o.regiao = r; resto = resto.replace(re, " "); break; }
+  }
+  for (const [k, b] of Object.entries(BIOMAS)) if (q.includes(" " + k + " ")) { o.bioma = b; break; }
+  o.anos = intervalo(q);
+  resto = resto.replace(/\b(19|20)\d{2}\b/g, " ");
+  o.produtos = produtosNaPergunta(raw);
+  for (const [w, p] of Object.entries(APELIDOS)) if (q.includes(" " + w + " ") && !o.produtos.includes(p)) o.produtos.push(p);
+  o.resto = resto;
+
+  const t = (re) => re.test(q);
+  o.fora = t(/\b(preco|precos|cotacao|cotacoes|bolsa|dolar|previsao do tempo|vai chover|quanto custa|onde (comprar|vender))\b/);
+  o.financiamento = t(/\b(edita(l|is)|chamadas?|financiamento|financiar|fomento|bolsas? de|captar recursos|recursos para)\b/);
+  o.patentes = t(/\b(patentes?|inpi|propriedade intelectual|depositantes?|pedidos? de patente)\b/);
+  o.instituicoes = t(/\b(instituic|universidades?|quem (mais )?(publica|pesquisa|estuda)|centros? de pesquisa|grupos? de pesquisa|embrapa)/);
+  o.periodicos = t(/\b(periodicos?|revistas?|journals?|onde (se )?(publica|publicam))\b/);
+  o.citados = t(/\b(citad|citac|influentes?|mais importantes|referencias?|classicos?)/);
+  o.internacional = t(/\b(estrangeir|internacion|exterior|outros paises|com que paises|quais paises|paises|parcerias?|colabora)/);
+  o.acesso = t(/\b(acesso aberto|open access|gratuit|de graca|livre acesso)\b/);
+  o.aplicacao = t(/\b(aplica|feitos? em|realizad|conduzid|estudad[oa]s? (em|no|na))/);
+  o.estados = !o.ufs.length && t(/\b(estados?|ufs?|regi(ao|oes)|onde (se )?(pesquisa|estuda|produz)|que lugar|lugares)\b/);
+  o.rankProdutos = !o.produtos.length && t(/\b(produtos?|culturas?|cadeias?|criac(ao|oes)|lavouras?)\b/) && t(/\b(mais|menos|principais|ranking|quais)\b/);
+  o.evolucao = t(/\b(cresc|evolu|aument|diminu|caiu|queda|tendencia|por ano|ao longo|mudou|subiu|variou)/);
+  o.pico = t(/\b(em que ano|qual (foi o )?ano|quando (foi|houve|teve))\b/);
+  o.contagem = t(/\b(quant[oa]s?|numero de|total de|volume de)\b/);
+  o.comparar = t(/\b(compar|versus|vs|diferenca entre)/) || o.ufs.length > 1 || o.produtos.length > 1;
+  o.menos = t(/\b(menos|menor|menores)\b/) && !t(/\bmais\b/);
+  // termos de assunto: o que sobra depois de tirar entidades e palavras vazias
+  o.termos = termosDeAssunto(o);
+  o.numerica = o.contagem || o.comparar || o.evolucao || o.pico || o.instituicoes || o.periodicos || o.citados || o.internacional
+    || o.acesso || o.estados || o.rankProdutos || o.patentes || o.financiamento;
+  return o;
+}
+
+// Divide o resto da pergunta em grupos de busca: cada grupo junta o termo em português e as traduções.
+function termosDeAssunto(o) {
+  let r = " " + o.resto + " ";
+  for (const k of Object.keys(BIOMAS)) if (r.includes(" " + k + " ")) r = r.replace(" " + k + " ", ` ${k.replace(" ", "_")} `);
+  const grupos = [];
+  // termos de várias palavras do glossário (antes de tirar os produtos: "bovinos leiteiros", "broca do café")
+  for (const k of Object.keys(TERMOS).filter((k) => k.includes(" ")).sort((a, b) => b.length - a.length)) {
+    const re = new RegExp(`\\b${k.replace(/ /g, " (?:de |do |da |dos |das |a |o |e )?")}\\b`);
+    if (re.test(r)) { grupos.push({ pt: k, en: TERMOS[k], conhecido: true }); r = r.replace(re, " "); }
+  }
+  // tira os produtos citados (eles entram como grupo próprio, com os nomes em inglês)
+  for (const p of o.produtos) {
+    for (const parte of norm(nome(p)).split(/[- ]/)) if (parte.length > 2) r = r.replace(new RegExp(`\\b${parte}s?\\b`, "g"), " ");
+    for (const [w, q] of Object.entries(APELIDOS)) if (q === p) r = r.replace(new RegExp(`\\b${w}\\b`, "g"), " ");
+  }
+  for (let w of r.split(/\s+/)) {
+    if (!w || w.length < 3 || VAZIAS.has(w) || /^\d+$/.test(w)) continue;
+    w = w.replace("_", " ");
+    let en = TERMOS[w] || TERMOS[w.replace(/s$/, "")] || TERMOS[w.replace(/es$/, "")];
+    if (BIOMAS[w]) en = BIOMA_EN[BIOMAS[w]];
+    grupos.push({ pt: w, en: en || [], conhecido: !!en });
+  }
+  for (const p of o.produtos) grupos.unshift({ pt: norm(nome(p)), en: PRODUTO_EN[p] || [], produto: p, conhecido: true });
+  // sem repetir
+  const vistos = new Set();
+  return grupos.filter((g) => !vistos.has(g.pt) && vistos.add(g.pt));
+}
+
+// Recorte da resposta: o que a pergunta cita vale mais que os filtros da página.
+export function recorte(o) {
+  const [ini, fim] = o.anos || [filtro.anoIni, filtro.anoFim];
+  return {
+    ini: Math.max(ANOS.ini, ini), fim: Math.min(ANOS.fim, fim),
+    produto: o.produtos[0] || filtro.produto, categoria: o.produtos.length ? "" : filtro.categoria,
+    ufs: o.ufs, regiao: o.regiao, bioma: o.bioma, papel: o.aplicacao ? "uf_aplicacao" : "uf_origem",
+  };
+}
+
+export function ondeRecorte(r, extra = {}) {
+  const w = [`ano between ${r.ini} and ${r.fim}`];
+  const produto = extra.produto ?? r.produto;
+  if (produto) w.push(`list_contains(produtos, '${esc(produto)}')`);
+  else if (r.categoria) w.push(`list_contains(categorias, '${esc(r.categoria)}')`);
+  const ufs = extra.uf ? [extra.uf] : r.ufs.length ? r.ufs : r.regiao ? REGIOES[r.regiao] : [];
+  if (ufs.length) w.push(`list_has_any(${r.papel}, [${ufs.map((u) => `'${u}'`).join(",")}])`);
+  if (r.bioma) w.push(`list_contains(biomas, '${esc(r.bioma)}')`);
+  return "where " + w.join(" and ");
+}
+
+function descreve(r, { semProduto = false } = {}) {
+  const partes = [];
+  if (r.produto && !semProduto) partes.push(`sobre ${nome(r.produto).toLowerCase()}`);
+  else if (r.categoria && !semProduto) partes.push(`da categoria ${r.categoria.toLowerCase()}`);
+  const verbo = r.papel === "uf_aplicacao" ? "com estudo feito" : "com autores";
+  if (r.ufs.length) partes.push(`${verbo} ${r.ufs.map(emUF).join(", ")}`);
+  else if (r.regiao) partes.push(`${verbo} na região ${r.regiao}`);
+  if (r.bioma) partes.push(`que citam ${r.bioma === "Semiárido" || r.bioma === "Matopiba" ? "o" : "o bioma"} ${r.bioma}`);
+  partes.push(r.ini === r.fim ? `em ${r.ini}` : `de ${r.ini} a ${r.fim}`);
+  return partes.join(", ");
+}
+
+export function linkPainel(r, extra = {}, ancora = "") {
+  const p = new URLSearchParams();
+  if (r.produto) p.set("produto", r.produto); else if (r.categoria) p.set("categoria", r.categoria);
+  if (r.ini !== ANOS.ini) p.set("de", r.ini);
+  if (r.fim !== ANOS.fim) p.set("ate", r.fim);
+  if (r.ufs.length === 1) { p.set("uf", r.ufs[0]); if (r.papel === "uf_aplicacao") p.set("papel_uf", "aplicacao"); }
+  for (const [k, v] of Object.entries(extra)) p.set(k, v);
+  const s = p.toString();
+  return `indicadores.html${s ? "?" + s : ""}${ancora}`;
+}
+
+const FONTE = "OpenAlex (CC0), artigos e revisões do campo Agricultural and Biological Sciences com ao menos uma afiliação no Brasil";
+const nomeInst = (i) => (/^embrapa/i.test(i) ? "Embrapa" : i);
+
+async function contar(where) {
+  const [k] = await linhas(`select count(*)::int n, avg(is_oa::int) oa, avg(internacional::int) inter from a ${where}`);
+  return k;
+}
+
+// ---------- respostas com números ----------
+
+async function respContagem(o, r) {
+  const where = ondeRecorte(r);
+  const alvos = o.ufs.length > 1 ? o.ufs.map((u) => ({ rot: UFS[u], w: ondeRecorte(r, { uf: u }) }))
+    : o.produtos.length > 1 ? o.produtos.map((p) => ({ rot: nome(p), w: ondeRecorte(r, { produto: p }) })) : null;
+  if (alvos) {
+    const rs = await Promise.all(alvos.map(async (a) => ({ ...a, k: await contar(a.w) })));
+    rs.sort((x, y) => y.k.n - x.k.n);
+    const rr = { ...r, ufs: o.ufs.length > 1 ? [] : r.ufs, produto: o.produtos.length > 1 ? "" : r.produto };
+    return `<p>Comparando ${descreve(rr)}:</p><ul>${rs.map((x) => `<li><b>${html(x.rot)}</b>: ${fmt.format(x.k.n)} artigos`
+      + (x.k.n ? ` (${pct(x.k.inter)} com coautoria estrangeira, ${pct(x.k.oa)} em acesso aberto)` : "") + `</li>`).join("")}</ul>`;
+  }
+  // participação no total do mesmo lugar e período (sem o produto)
+  const r0 = { ...r, produto: "", categoria: "" };
+  const [k, [{ total }]] = await Promise.all([contar(where), linhas(`select count(*)::int total from a ${ondeRecorte(r0)}`)]);
+  if (!k.n) return `<p>Não há artigos ${html(descreve(r))} na base.</p>`;
+  let s = `<p>Há <b>${fmt.format(k.n)}</b> artigos ${html(descreve(r))}`;
+  if (k.n < total) s += `, ${pct(k.n / total, 1)} dos ${fmt.format(total)} artigos agrícolas ${html(descreve(r0))}`;
+  s += `. Deles, ${pct(k.inter)} têm coautoria estrangeira e ${pct(k.oa)} estão em acesso aberto.</p>`;
+  if (r.produto) s += `<p class="nota">Conta os artigos com ${html(nome(r.produto).toLowerCase())} no título, como na página de indicadores.</p>`;
+  return s;
+}
+
+async function respEvolucao(o, r) {
+  const where = ondeRecorte(r);
+  const anos = await linhas(`select ano::int ano, count(*)::int n from a ${where} group by ano order by ano`);
+  if (!anos.length) return `<p>Não há artigos ${html(descreve(r))} na base.</p>`;
+  const completos = anos.filter((d) => d.ano !== ANOS.parcial);
+  const a = completos[0], b = completos.at(-1);
+  const pico = completos.reduce((x, y) => (y.n > x.n ? y : x), completos[0]);
+  const baixo = completos.reduce((x, y) => (y.n < x.n ? y : x), completos[0]);
+  if (o.pico && !o.evolucao) {
+    const alvo = o.menos ? baixo : pico;
+    return `<p>O ano com ${o.menos ? "menos" : "mais"} artigos ${html(descreve(r))} foi <b>${alvo.ano}</b>, com ${fmt.format(alvo.n)}.</p>`;
+  }
+  const varia = a && b && a.ano !== b.ano && a.n ? b.n / a.n - 1 : null;
+  let s = `<p>Os artigos ${html(descreve(r))} passaram de <b>${fmt.format(a.n)}</b> em ${a.ano} para <b>${fmt.format(b.n)}</b> em ${b.ano}`;
+  if (varia !== null) s += ` (${varia >= 0 ? "+" : "−"}${pct(Math.abs(varia))})`;
+  s += `. O pico foi em ${pico.ano}, com ${fmt.format(pico.n)}.</p>`;
+  if (ANOS.parcial && anos.at(-1).ano === ANOS.parcial) s += `<p class="nota">${ANOS.parcial} ficou de fora da comparação porque ainda está incompleto.</p>`;
+  return s;
+}
+
+async function respInstituicoes(o, r) {
+  const where = ondeRecorte(r);
+  await abrirInstituicoes();
+  const rs = await linhas(`select case when instituicao ilike 'embrapa%' then 'Embrapa' else instituicao end inst,
+      count(distinct id)::int n from inst where id in (select id from a ${where}) and instituicao is not null
+      group by 1 order by n desc limit 5`).catch(() => null);
+  if (!rs) return `<p>A lista de instituições não carregou agora. Veja no <a href="${linkPainel(r)}">painel de indicadores</a>.</p>`;
+  if (!rs.length) return `<p>Não há artigos ${html(descreve(r))} na base.</p>`;
+  let s = `<p>Instituições brasileiras que mais publicaram ${html(descreve(r))}:</p><ol>${rs.map((x) => `<li><b>${html(x.inst)}</b>: ${fmt.format(x.n)} artigos</li>`).join("")}</ol>`;
+  if (rs.some((x) => x.inst === "Embrapa")) s += `<p class="nota">Embrapa somada: sede e unidades, cada artigo conta uma vez.</p>`;
+  if (/embrapa/.test(o.q)) {
+    const un = await linhas(`select instituicao i, count(distinct id)::int n from inst where id in (select id from a ${where})
+        and instituicao ilike 'embrapa%' group by 1 order by n desc limit 5`).catch(() => []);
+    if (un.length) s += `<p>Unidades da Embrapa com mais artigos:</p><ol>${un.map((x) => `<li>${html(x.i)}: ${fmt.format(x.n)}</li>`).join("")}</ol>`;
+  }
+  return s;
+}
+
+async function respPeriodicos(o, r) {
+  const rs = await linhas(`select fonte, count(*)::int n from a ${ondeRecorte(r)} and fonte is not null group by fonte order by n desc limit 5`);
+  if (!rs.length) return `<p>Não há artigos ${html(descreve(r))} na base.</p>`;
+  return `<p>Periódicos com mais artigos ${html(descreve(r))}:</p><ol>${rs.map((x) => `<li><b>${html(x.fonte)}</b>: ${fmt.format(x.n)}</li>`).join("")}</ol>`;
+}
+
+async function respCitados(o, r) {
+  const rs = await linhas(`select id, doi, titulo, ano::int ano, fonte, citacoes::int c from a ${ondeRecorte(r)} order by citacoes desc nulls last limit 5`);
+  if (!rs.length) return `<p>Não há artigos ${html(descreve(r))} na base.</p>`;
+  return `<p>Artigos mais citados ${html(descreve(r))}:</p><ol>${rs.map((x) => {
+    const link = x.doi ? `https://doi.org/${x.doi}` : `https://openalex.org/${x.id}`;
+    return `<li><a href="${html(link)}" target="_blank" rel="noopener">${html(x.titulo)}</a> <span class="meta">${x.ano}${x.fonte ? " · " + html(x.fonte) : ""} · ${fmt.format(x.c)} citações</span></li>`;
+  }).join("")}</ol>`;
+}
+
+async function respInternacional(o, r) {
+  const where = ondeRecorte(r);
+  const [k, ps] = await Promise.all([contar(where),
+    linhas(`select p, count(*)::int n from (select unnest(string_split(paises, '|')) p from artigos ${where} and internacional) where p <> 'BR' group by p order by n desc limit 6`)]);
+  if (!k.n) return `<p>Não há artigos ${html(descreve(r))} na base.</p>`;
+  return `<p>Dos ${fmt.format(k.n)} artigos ${html(descreve(r))}, <b>${pct(k.inter)}</b> têm coautoria estrangeira.`
+    + (ps.length ? ` Os países parceiros mais frequentes são ${ps.map((x) => `${PAIS[x.p] || x.p} (${fmt.format(x.n)})`).join(", ")}.` : "") + `</p>`;
+}
+
+async function respAcesso(o, r) {
+  const k = await contar(ondeRecorte(r));
+  if (!k.n) return `<p>Não há artigos ${html(descreve(r))} na base.</p>`;
+  return `<p>Dos ${fmt.format(k.n)} artigos ${html(descreve(r))}, <b>${pct(k.oa)}</b> estão em acesso aberto, isto é, podem ser lidos de graça.</p>`;
+}
+
+async function respEstados(o, r) {
+  const col = o.aplicacao ? "uf_aplicacao" : "uf_origem";
+  const rr = { ...r, papel: col };
+  const rs = await linhas(`select uf, count(*)::int n from (select unnest(${col}) uf from a ${ondeRecorte(rr)}) group by uf order by n ${o.menos ? "asc" : "desc"} limit 5`);
+  if (!rs.length) return `<p>Não há artigos ${html(descreve(r))} com UF identificada.</p>`;
+  const como = col === "uf_aplicacao" ? "onde os estudos se aplicam (UF citada no título ou resumo)" : "das instituições dos autores";
+  return `<p>Estados com ${o.menos ? "menos" : "mais"} artigos ${html(descreve(r))}, pela UF ${como}:</p>
+    <ol>${rs.map((x) => `<li><b>${UFS[x.uf] || x.uf}</b>: ${fmt.format(x.n)}</li>`).join("")}</ol>
+    <p class="nota">Um artigo conta em cada UF${col === "uf_origem" ? " das suas instituições" : " que cita"}.</p>`;
+}
+
+async function respProdutos(o, r) {
+  const rs = await linhas(`select p, count(*)::int n from (select unnest(produtos) p from a ${ondeRecorte({ ...r, produto: "" })}) group by p order by n ${o.menos ? "asc" : "desc"} limit 5`);
+  if (!rs.length) return `<p>Não há artigos com produto identificado ${html(descreve(r))}.</p>`;
+  return `<p>Produtos ${o.menos ? "menos" : "mais"} estudados ${html(descreve(r, { semProduto: true }))}, pelo número de artigos com o produto no título:</p>
+    <ol>${rs.map((x) => `<li><b>${html(nome(x.p))}</b>: ${fmt.format(x.n)}</li>`).join("")}</ol>`;
+}
+
+let patentesProntas;
+function abrirPatentes() {
+  patentesProntas ||= (async () => {
+    const base = new URL("dados/brasil/", location.href).href;
+    await linhas(`create view pat as select * from read_parquet('${base}patentes.parquet')`);
+    await linhas(`create view patdep as select * from read_parquet('${base}patente_depositante.parquet')`);
+    return true;
+  })().catch(() => false);
+  return patentesProntas;
+}
+
+async function respPatentes(o, r) {
+  if (!(await abrirPatentes())) return `<p>A base de patentes não carregou agora. Veja a seção Patentes no <a href="indicadores.html#patentes">painel</a>.</p>`;
+  const [{ ini, fim }] = await linhas(`select min(ano)::int ini, max(ano)::int fim from pat`);
+  const a0 = o.anos ? Math.max(ini, o.anos[0]) : ini, a1 = o.anos ? Math.min(fim, o.anos[1]) : fim;
+  const w = [`ano between ${a0} and ${a1}`];
+  if (r.produto) w.push(`list_contains(produtos, '${esc(r.produto)}')`);
+  const ufs = r.ufs.length ? r.ufs : r.regiao ? REGIOES[r.regiao] : [];
+  if (ufs.length) w.push(`list_has_any(ufs, [${ufs.map((u) => `'${u}'`).join(",")}])`);
+  const where = "where " + w.join(" and ");
+  const [[k], deps] = await Promise.all([
+    linhas(`select count(*)::int n from pat ${where}`),
+    linhas(`select nome, count(distinct pedido)::int n from patdep where pedido in (select pedido from pat ${where})
+            and chave <> 'pf' group by nome order by n desc limit 5`),
+  ]);
+  const sobre = [r.produto ? `ligados a ${nome(r.produto).toLowerCase()}` : "da área agrícola",
+    ufs.length ? `com depositante ${r.ufs.length ? r.ufs.map(emUF).join(", ") : "na região " + r.regiao}` : "",
+    a0 === a1 ? `em ${a0}` : `de ${a0} a ${a1}`].filter(Boolean).join(", ");
+  if (!k.n) return `<p>Não há pedidos de patente ${html(sobre)} na base do INPI.</p>`;
+  return `<p>Há <b>${fmt.format(k.n)}</b> pedidos de patente ${html(sobre)} na base do INPI.</p>`
+    + (deps.length ? `<p>Depositantes com mais pedidos:</p><ol>${deps.map((d) => `<li>${html(d.nome)}: ${fmt.format(d.n)}</li>`).join("")}</ol>` : "")
+    + `<p class="nota">Pessoas físicas não aparecem pelo nome.</p>`;
+}
+
+function csvLinhas(texto) {
+  const linhasCsv = [], campos = [];
+  let campo = "", aspas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (aspas) { if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; } else if (c === '"') aspas = false; else campo += c; }
+    else if (c === '"') aspas = true;
+    else if (c === ",") { campos.push(campo); campo = ""; }
+    else if (c === "\n") { campos.push(campo); linhasCsv.push(campos.splice(0)); campo = ""; }
+    else if (c !== "\r") campo += c;
+  }
+  if (campo || campos.length) { campos.push(campo); linhasCsv.push(campos.splice(0)); }
+  const [cab, ...rs] = linhasCsv;
+  return rs.map((l) => Object.fromEntries(cab.map((k, i) => [k, l[i] ?? ""])));
+}
+
+async function respFinanciamento(o, r) {
+  let eds = [];
+  try { eds = csvLinhas(await fetch("dados/financiamento/editais.csv").then((x) => (x.ok ? x.text() : ""))); } catch { /* sem dados */ }
+  const hoje = new Date().toISOString().slice(0, 10);
+  let abertos = eds.filter((e) => e.situacao === "aberto" && (!e.prazo || e.prazo >= hoje));
+  const doProduto = r.produto ? abertos.filter((e) => e.produtos.split("|").includes(r.produto)) : [];
+  const lista = (doProduto.length ? doProduto : abertos).sort((a, b) => (a.prazo || "9999").localeCompare(b.prazo || "9999")).slice(0, 5);
+  if (!abertos.length) return `<p>Não achei chamadas abertas agora. Veja a página <a href="financiamento.html">Financiamento</a>, que guarda também as chamadas passadas.</p>`;
+  const data = (d) => d ? d.split("-").reverse().join("/") : "sem prazo informado";
+  return `<p>Há <b>${fmt.format(abertos.length)}</b> chamadas abertas no monitor de financiamento${r.produto ? (doProduto.length ? `, ${doProduto.length} citando ${html(nome(r.produto).toLowerCase())}` : `, nenhuma citando ${html(nome(r.produto).toLowerCase())}`) : ""}. As que fecham primeiro:</p>
+    <ul>${lista.map((e) => `<li><a href="${html(e.url)}" target="_blank" rel="noopener">${html(e.titulo)}</a> <span class="meta">${html(e.financiador)} · prazo ${data(e.prazo)}</span></li>`).join("")}</ul>`;
+}
+
+const AJUDA = `O Atlas cobre artigos científicos agrícolas com autoria brasileira (OpenAlex, ${ANOS.ini} em diante), por produto, UF, instituição e periódico, pedidos de patente do INPI e chamadas de financiamento.`;
+
+// Monta a resposta com números. Devolve { html, fonte, link } ou null quando a pergunta é só de assunto.
+export async function responderNumeros(o) {
+  const r = recorte(o);
+  if (o.fora) return { html: `<p>Esse dado não está no Atlas. ${AJUDA}</p>` };
+  if (o.financiamento) return { html: await respFinanciamento(o, r), fonte: "monitor diário de editais do Atlas", link: ["financiamento.html", "Ver todas as chamadas"] };
+  if (o.patentes) return { html: await respPatentes(o, r), fonte: "INPI, microdados BADEPI", link: [linkPainel(r, {}, "#patentes"), "Ver patentes no painel"] };
+  const tem = o.produtos.length || o.ufs.length || o.regiao || o.anos;
+  let corpo;
+  if (o.instituicoes) corpo = await respInstituicoes(o, r);
+  else if (o.periodicos) corpo = await respPeriodicos(o, r);
+  else if (o.citados) corpo = await respCitados(o, r);
+  else if (o.internacional) corpo = await respInternacional(o, r);
+  else if (o.acesso) corpo = await respAcesso(o, r);
+  else if (o.estados) corpo = await respEstados(o, r);
+  else if (o.rankProdutos) corpo = await respProdutos(o, r);
+  else if (o.evolucao || o.pico) corpo = await respEvolucao(o, r);
+  else if (o.contagem || o.comparar || (tem && !o.termos.some((g) => !g.produto))) corpo = await respContagem(o, r);
+  else return null;
+  const ancora = o.citados ? "#artigos" : "";
+  return { html: corpo, fonte: FONTE, link: [linkPainel(r, {}, ancora), "Ver no painel de indicadores"] };
+}
+
+// ---------- busca de artigos na OpenAlex ----------
+
+const API = "https://api.openalex.org/works";
+const FILTRO_BASE = "primary_topic.field.id:11,authorships.institutions.country_code:BR,type:article|review";
+const aspas = (t) => (/[\s-]/.test(t) ? `"${t.replace(/"/g, "")}"` : t.replace(/[()"]/g, ""));
+
+function grupoBusca(g) {
+  const termos = [...new Set([g.pt, ...g.en].map((t) => t.trim()).filter(Boolean))];
+  return termos.length > 1 ? `(${termos.map(aspas).join(" OR ")})` : aspas(termos[0]);
+}
+
+async function buscarOpenAlex(texto, r) {
+  const u = new URLSearchParams({ search: texto, filter: `${FILTRO_BASE},publication_year:${r.ini}-${r.fim}`, select: "id", per_page: "200" });
+  const j = await fetch(`${API}?${u}`).then((x) => { if (!x.ok) throw new Error("OpenAlex " + x.status); return x.json(); });
+  return { total: j.meta?.count || 0, ids: j.results.map((w) => w.id.split("/").pop()) };
+}
+
+// Procura os artigos: primeiro com todos os termos; se achar pouco, só com os termos conhecidos; por fim, qualquer termo.
+export async function buscarArtigos(o, r) {
+  const gs = o.termos;
+  if (!gs.length) return null;
+  const tentativas = [gs.map(grupoBusca).join(" AND ")];
+  const conhecidos = gs.filter((g) => g.conhecido);
+  if (conhecidos.length && conhecidos.length < gs.length) tentativas.push(conhecidos.map(grupoBusca).join(" AND "));
+  // "qualquer termo" só quando a pergunta tem algum termo conhecido; com palavras soltas desconhecidas, traz ruído
+  if (gs.length > 1 && conhecidos.length) tentativas.push(gs.map(grupoBusca).join(" OR "));
+  const ondeLocal = ondeRecorte({ ...r, bioma: null, produto: gs.some((g) => g.produto) ? "" : r.produto });
+  for (const [i, texto] of tentativas.entries()) {
+    const { total, ids } = await buscarOpenAlex(texto, r);
+    if (!ids.length) continue;
+    const rs = await linhas(`select linha::int linha, id from a ${ondeLocal} and id in (${ids.map((x) => `'${esc(x)}'`).join(",")})`);
+    const pos = Object.fromEntries(ids.map((x, k) => [x, k]));
+    const ls = rs.sort((a, b) => pos[a.id] - pos[b.id]).map((x) => x.linha);
+    if (ls.length >= 3 || (ls.length && i === tentativas.length - 1)) return { linhas: ls, total, consulta: texto, relaxada: i > 0 };
+  }
+  return { linhas: [], total: 0, consulta: tentativas[0], relaxada: false };
+}
+
+// Termos para escolher as frases dos resumos: radicais das palavras em português e em inglês.
+export function radicais(o) {
+  const out = new Set();
+  for (const g of o.termos) for (const t of [g.pt, ...g.en]) for (const w of norm(t).split(/[\s-]+/)) if (w.length >= 3) out.add(w.slice(0, Math.max(4, Math.min(6, w.length - 1))));
+  return [...out];
+}
+
+// Perguntas que o assistente sabe responder, para ajudar quando não entende.
+export const EXEMPLOS = [
+  "Quantos artigos sobre soja foram publicados em 2020?",
+  "Quais instituições mais publicam sobre café em Minas Gerais?",
+  "Como evoluiu a pesquisa sobre mandioca no Nordeste?",
+  "Quais os artigos mais citados sobre eucalipto?",
+  "Que estados mais pesquisam leite?",
+  "Quantas patentes de café foram pedidas desde 2015?",
+  "O que se pesquisou sobre ferrugem do café?",
+];
+export { AJUDA };
+export const categorias = () => Object.keys(catProdutos);
