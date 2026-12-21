@@ -473,3 +473,7 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 @media (max-width: 760px) { .atalhos { grid-template-columns: minmax(0, 1fr); } .apresentacao { font-size: 16px; } .capa-pergunta input { font-size: 15px; } }
 .chat-fab.chat-fab-oculto { opacity: 0; pointer-events: none; transform: translateY(10px); }
 .chat-fab { transition: opacity .2s, transform .2s; }
+/* "Quem mais publica" nas páginas em números: uma coluna só, nome com a instituição ao lado */
+.grade.grade-1 { grid-template-columns: 1fr; }
+ol.barras.pessoas li { grid-template-columns: minmax(200px, 2fr) 1fr auto; }
+ol.barras.pessoas .rot small { color: var(--text-secondary, #666); margin-left: 6px; }

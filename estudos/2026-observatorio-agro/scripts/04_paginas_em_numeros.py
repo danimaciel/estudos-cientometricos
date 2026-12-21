@@ -105,6 +105,11 @@ def carregar():
         create table ai as select distinct id, instituicao, uf from read_parquet('{BASE}/artigo_instituicao.parquet')
         where instituicao is not null;
     """)
+    if (BASE / "artigo_autor.parquet").exists():
+        c.execute(f"""
+            create table aa as select id, autor_id, unnest(instituicoes) instituicao from read_parquet('{BASE}/artigo_autor.parquet');
+            create table autores as select autor_id, autor from read_parquet('{BASE}/autores.parquet');
+        """)
     if (BASE / "patentes.parquet").exists():
         c.execute(f"""
             create table pt as select pedido, ano, coalesce(produtos, []) produtos, coalesce(ufs, []) ufs, areas
@@ -185,12 +190,20 @@ def resumo(c, onde, uf_inst=None):
     filtro_inst = f"and ai.uf = '{uf_inst}'" if uf_inst else ""
     inst = c.execute(f"""select ai.instituicao, count(distinct a.id) n from a join ai using (id)
                          where {onde} {filtro_inst} group by 1 order by n desc, 1 limit 10""").fetchall()
+    pessoas = []
+    if "aa" in {t[0] for t in c.execute("show tables").fetchall()}:
+        # autores com afiliação no Brasil que mais assinam o recorte; na página de UF, só com instituição da UF
+        filtro_uf = (f"and (aa.id, aa.instituicao) in (select id, instituicao from ai where uf = '{uf_inst}')" if uf_inst else "")
+        pessoas = c.execute(f"""select aa.autor_id, any_value(au.autor), count(distinct aa.id) n, mode(aa.instituicao)
+                                from aa join a using (id) join autores au using (autor_id)
+                                where {onde} {filtro_uf}
+                                group by aa.autor_id order by n desc, 2 limit 10""").fetchall()
     citados = c.execute(f"""select titulo, ano, fonte, doi, id, citacoes from a where {onde}
                             order by citacoes desc nulls last, ano desc limit 5""").fetchall()
     return {
         "n": t[0], "oa": t[1] or 0, "int": t[2] or 0, "cit": t[3] or 0, "aplic": t[4],
         "anos": [(y, anos.get(y, 0)) for y in range(ANO_INI, ANO_FIM + 1)],
-        "ufs": ufs, "inst": inst, "citados": citados,
+        "ufs": ufs, "inst": inst, "citados": citados, "pessoas": pessoas,
     }
 
 
@@ -308,6 +321,20 @@ def grade_ufs(por_uf, destaque=None, raiz=""):
     return '<div class="grade-ufs" role="img" aria-label="Mapa em grade das UFs">' + "".join(cel) + "</div>"
 
 
+def bloco_pessoas(pessoas, painel):
+    """Quem mais publica no recorte (autores da OpenAlex com afiliação no Brasil)."""
+    if not pessoas:
+        return ""
+    vmax = max(n for _, _, n, _ in pessoas) or 1
+    li = "".join(f'<li><span class="rot"><a href="https://openalex.org/{escape(aid)}">{escape(nm)}</a>'
+                 f'{f" <small>{escape(inst)}</small>" if inst else ""}</span>'
+                 f'<span class="barra"><i style="width:{100 * n / vmax:.1f}%"></i></span><b>{num(n)}</b></li>'
+                 for aid, nm, n, inst in pessoas)
+    return (f'<figure class="cartao"><figcaption>Quem mais publica</figcaption><ol class="barras pessoas">{li}</ol>'
+            f'<p class="nota">Autores com afiliação no Brasil, pelo registro da OpenAlex (a OpenAlex às vezes divide uma pessoa em dois '
+            f'registros ou junta homônimos). <a href="{painel}#pesquisadores">Ver a lista completa no painel</a>.</p></figure>')
+
+
 def citados(lista):
     li = []
     for titulo, ano, fonte, doi, wid, cit in lista:
@@ -379,6 +406,8 @@ def pagina_produto(p, r, rank, total_prod, categoria, irmaos, prod_ibge, ufs_nom
   <figure class="cartao"><figcaption>Instituições que mais publicam</figcaption>{lista_barras(r['inst'])}</figure>
 </section>
 <section class="cartao"><h2>Artigos mais citados</h2>{citados(r['citados'])}</section>""")
+    if r.get("pessoas"):
+        corpo.append(f'<section class="grade grade-1">{bloco_pessoas(r["pessoas"], f"{raiz}indicadores.html?produto={p}")}</section>')
     corpo.append(bloco_patentes(r.get("patentes"), f"{nome(p).lower()}"))
     corpo.append(f"""<section class="cartao seguir">
   <a class="botao-perguntar" href="{raiz}?produto={p}" data-pergunta="O que se pesquisou sobre {escape(nome(p).lower())}?">Perguntar ao Atlas sobre {escape(nome(p).lower())} →</a>
@@ -431,6 +460,8 @@ def pagina_uf(uf, r, total_br, prods, prod_uf, ufs_nome, hoje, rank):
   <figure class="cartao"><figcaption>Instituições da UF que mais publicam</figcaption>{lista_barras(r['inst'])}</figure>
   <figure class="cartao"><figcaption>Artigos mais citados</figcaption>{citados(r['citados'])}</figure>
 </section>""")
+    if r.get("pessoas"):
+        corpo.append(f'<section class="grade grade-1">{bloco_pessoas(r["pessoas"], f"{raiz}indicadores.html?uf={uf}")}</section>')
     corpo.append(bloco_patentes(r.get("patentes"), f"depositante {PREP_UF[uf]} {nm}"))
     corpo.append(f"""<section class="cartao seguir">
   <a class="botao-perguntar" href="{raiz}indicadores.html">Explorar no painel de indicadores →</a>

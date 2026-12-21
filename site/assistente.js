@@ -514,11 +514,11 @@ async function respProdutos(o, r) {
 // ---------- autores (só os com afiliação no Brasil; baixados na primeira pergunta sobre autores) ----------
 
 let autoresProntos;
-function abrirAutores() {
+export function abrirAutores() {
   autoresProntos ||= (async () => {
     const base = new URL("dados/brasil/", RAIZ).href;
-    await linhas(`create table aa as select * from read_parquet('${base}artigo_autor.parquet')`);
-    await linhas(`create table autores as select * from read_parquet('${base}autores.parquet')`);
+    await linhas(`create table if not exists aa as select * from read_parquet('${base}artigo_autor.parquet')`);
+    await linhas(`create table if not exists autores as select * from read_parquet('${base}autores.parquet')`);
     return true;
   })().catch((e) => { console.error(e); autoresProntos = null; return false; });
   return autoresProntos;

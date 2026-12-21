@@ -151,6 +151,21 @@
   <button type="button" id="mais-artigos" class="mais" hidden>Mostrar mais 100</button>
 </section>
 
+<section class="cartao" id="pesquisadores">
+  <h2>Pesquisadores</h2>
+  <form id="busca-pes" class="busca">
+    <input id="q-pes" type="search" placeholder="Nome ou instituição (opcional), por exemplo: Embrapa Soja, UFV, Hungria" aria-label="Filtrar por nome ou instituição">
+    <button type="submit">Listar pesquisadores</button>
+  </form>
+  <p class="nota" id="pes-info">Lista quem assina os artigos do recorte escolhido nos filtros acima, com afiliação no Brasil, de quem mais publicou para quem menos. Os nomes são os que a OpenAlex registra nos artigos, que são públicos.</p>
+  <div class="tabela-wrap"><table id="pes-tabela" hidden>
+    <thead><tr><th>Nome</th><th>Instituição no recorte</th><th class="num">Artigos</th><th class="num">Citações</th><th>Período</th><th>ORCID</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <button type="button" id="mais-pes" class="mais" hidden>Mostrar mais 50</button>
+  <p class="nota">Conta por registro de autor da OpenAlex. A OpenAlex às vezes divide uma pessoa em dois registros ou junta homônimos; nomes com <b>*</b> aparecem em mais de um registro, então a contagem pode estar dividida ou incluir um homônimo.</p>
+</section>
+
 <footer>
   <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex, do IBGE e do INPI. <a href="sobre.html">Sobre o Atlas</a></p>
 </footer>
