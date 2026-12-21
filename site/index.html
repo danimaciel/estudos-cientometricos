@@ -33,17 +33,17 @@
   <div class="hero-wrap">
     <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="./" aria-current="page"><span aria-hidden="true">?</span> Pergunte ao Atlas</a><a href="indicadores.html" data-leva-filtros="indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="em-numeros.html"><span aria-hidden="true">#</span> Em números</a><a href="financiamento.html"><span aria-hidden="true">$</span> Financiamento</a><a href="sobre.html"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
     <h1>Atlas da <em>Ciência Agrícola</em></h1>
-    <p class="sub">Pergunte o que a pesquisa agrícola com autoria brasileira estudou entre 2014 e 2025. O assistente responde com os números da base do Atlas e mostra os artigos mais citados sobre o assunto.</p>
-    <div class="hero-config">
-      <p class="hero-titulo">Como o assistente funciona</p>
-      <ul>
-        <li>Entende produto, estado, região, bioma, período e o tipo de pergunta: quantos artigos, evolução, instituições, periódicos, mais citados, coautoria estrangeira, acesso aberto, patentes e editais.</li>
-        <li>Para um assunto (ferrugem, irrigação, bem-estar animal), procura as palavras no título dos artigos, em português e em inglês.</li>
-        <li>Não usa inteligência artificial nem baixa modelos: as respostas saem direto da base do Atlas, com a fonte.</li>
-      </ul>
-      <p class="hero-estado" id="p-estado">Abrindo a base...</p>
+    <p class="sub apresentacao">O que a pesquisa agrícola com autoria brasileira publicou desde 2014: <b id="c-artigos">205 mil</b> artigos e revisões, contados por produto, estado, instituição e periódico, ao lado dos pedidos de patente do INPI e das chamadas de financiamento abertas.</p>
+    <form id="capa-pergunta" class="capa-pergunta">
+      <input id="p-texto" type="text" placeholder="Pergunte ao Atlas. Ex.: quais instituições mais publicam sobre café em Minas Gerais?" aria-label="Pergunte ao Atlas" autocomplete="off">
+      <button id="p-enviar" type="submit">Perguntar</button>
+    </form>
+    <div class="capa-sugestoes" aria-label="Sugestões de pergunta">
+      <button type="button">Quantos artigos da Embrapa sobre soja?</button>
+      <button type="button">Como evoluiu a pesquisa sobre mandioca no Nordeste?</button>
+      <button type="button">O que se pesquisou sobre ferrugem do café?</button>
     </div>
-    <p class="fonte">Base de 205 mil artigos e revisões da <a href="https://openalex.org">OpenAlex</a> (CC0). Nada do que você escreve sai do seu computador.</p>
+    <p class="fonte">Dados abertos da <a href="https://openalex.org">OpenAlex</a> (CC0), do INPI e do IBGE. A resposta abre ao lado, contada no seu navegador.</p>
   </div>
 </header>
 <div class="viz-root conversa">
@@ -51,37 +51,16 @@
   <img src="" alt="" width="1200" height="630">
   <div><span class="rotulo">Destaque do mês</span><h2></h2><p></p><span class="ir">Ver a página →</span></div>
 </a>
-<section class="cartao" id="pergunte">
-  <div class="p-corpo">
-    <section class="filtros p-filtros" aria-label="Recorte da busca">
-      <label>Categoria <select id="f-categoria"><option value="">Todas</option></select></label>
-      <label>Produto <select id="f-produto"><option value="">Todos</option></select></label>
-      <label>De <select id="f-ano-ini"></select></label>
-      <label>Até <select id="f-ano-fim"></select></label>
-      <span id="p-recorte" class="status">Carregando a base...</span>
-    </section>
-    <p class="p-intro">Pergunte sobre artigos, produtos, estados, instituições, periódicos, citações, patentes ou editais. A conversa abre ao lado, e o botão <b>Pergunte ao Atlas</b> fica no canto de todas as páginas.</p>
-    <form id="p-form" class="busca">
-      <input id="p-texto" type="text" placeholder="Sua pergunta. Ex.: quais estados mais pesquisam açaí?" aria-label="Sua pergunta" autocomplete="off">
-      <button id="p-enviar" type="submit" disabled>Perguntar</button>
-    </form>
-    <div class="sugestoes" aria-label="Sugestões de pergunta">
-      <button type="button">Quantos artigos sobre soja foram publicados em 2024?</button>
-      <button type="button">Quais instituições mais publicam sobre café em Minas Gerais?</button>
-      <button type="button">Como evoluiu a pesquisa sobre mandioca no Nordeste?</button>
-      <button type="button">O que se pesquisou sobre ferrugem do café?</button>
-      <button type="button">Quantos artigos tratam de irrigação no Nordeste?</button>
-      <button type="button">Quantas patentes de café foram pedidas desde 2015?</button>
-    </div>
-    <p class="nota conv-rodape">Assistente próprio do Atlas, sem inteligência artificial: entende a pergunta por palavras-chave e sinônimos e conta na base no seu navegador. Os filtros acima valem para as respostas; o que a pergunta cita vale mais.</p>
-  </div>
-</section>
+<nav class="atalhos" aria-label="Partes do Atlas">
+  <a class="cartao atalho" href="indicadores.html"><span class="ico" aria-hidden="true">▦</span><h2>Indicadores e mapa</h2><p>Painel com filtros por produto, período, UF, periódico e depositante de patente.</p></a>
+  <a class="cartao atalho" href="em-numeros.html"><span class="ico" aria-hidden="true">#</span><h2>Em números</h2><p>Uma página por produto e por estado, pronta para compartilhar.</p></a>
+  <a class="cartao atalho" href="financiamento.html"><span class="ico" aria-hidden="true">$</span><h2>Financiamento</h2><p>Chamadas abertas para pesquisa agrícola, verificadas todo dia.</p></a>
+</nav>
 
 <footer>
   <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex e do IBGE. <a href="sobre.html">Sobre o Atlas</a></p>
 </footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script type="module" src="pergunte.js"></script>
 <script type="module" src="destaque.js"></script>
 </body>

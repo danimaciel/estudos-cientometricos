@@ -4,7 +4,7 @@
 
 import { html, abrirBase, nome, RAIZ } from "./base.js";
 import { prepararNumeros } from "./numeros.js";
-import { interpretar, responder, EXEMPLOS, AJUDA } from "./assistente.js";
+import { interpretar, responder, prepararInstituicoes, EXEMPLOS, AJUDA } from "./assistente.js";
 
 const SUGESTOES = [
   "Quantos artigos sobre soja foram publicados em 2024?",
@@ -32,7 +32,7 @@ const gaveta = $("chat-gaveta"), convo = $("chat-convo"), inicial = convo.innerH
 let pronta;
 
 function preparar() {
-  pronta ||= abrirBase().then(() => prepararNumeros());
+  pronta ||= abrirBase().then(() => Promise.all([prepararNumeros(), prepararInstituicoes()]));
   pronta.catch(() => { pronta = null; });
   return pronta;
 }
@@ -120,3 +120,10 @@ document.addEventListener("click", (e) => {
   if (el) { e.preventDefault(); perguntar(el.dataset.pergunta); }
 });
 window.atlasPerguntar = perguntar;
+// Na capa, o botão do canto só aparece depois que o campo de pergunta do topo sai de vista.
+const campoCapa = document.getElementById("capa-pergunta");
+if (campoCapa && "IntersectionObserver" in window) {
+  const fab = $("chat-fab");
+  fab.classList.add("chat-fab-oculto");
+  new IntersectionObserver(([e]) => fab.classList.toggle("chat-fab-oculto", e.isIntersecting)).observe(campoCapa);
+}

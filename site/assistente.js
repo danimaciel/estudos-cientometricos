@@ -65,7 +65,7 @@ const VAZIAS = new Set(`a o as os um uma uns umas de da do das dos em no na nos 
   ainda depois antes durante contra apos segundo pesquisadores autores autor publica publicam publicar
   pesquisa pesquisam estuda estudam estudar trata tratar mostram mostrar evoluiu evoluir evoluindo mudou variou aumentou diminuiu
   feito fizeram fez desenvolvido desenvolvidos desenvolveram existentes vem vez vezes caso casos geral principalmente especialmente
-  relacionado relacionados relacionada relacionadas ligado ligados ligada ligadas envolvendo envolve envolvem respeito anos uso usos paises colabora colaboram colaboracao colaboracoes parceiro parceiros parceria parcerias
+  relacionado relacionados relacionada relacionadas ligado ligados ligada ligadas envolvendo envolve envolvem respeito anos uso usos neste nesse recorte filtro filtros unidade unidades quem paises colabora colaboram colaboracao colaboracoes parceiro parceiros parceria parcerias
   estrangeiros estrangeiras exterior acesso aberto aberta abertos gratuito gratuitos gratis citada citadas influente influentes
   relevante relevantes importante importantes publica publicada publicadas periodico periodicos instituicao empresa empresas
   orgao orgaos edital chamada patente pedidos pedido depositante depositantes inpi brasileiros evolucao ranking lider lideres compare comparar comparacao comparando versus diferenca`.split(/\s+/));
@@ -90,6 +90,11 @@ export function interpretar(raw) {
   const q = " " + norm(raw).replace(/[?!.,;:()"“”]/g, " ").replace(/-/g, " ").replace(/\s+/g, " ") + " ";
   const o = { raw, q, ufs: [], regiao: null, bioma: null };
   let resto = q;
+  // instituição (antes das UFs: "Universidade de São Paulo" não é a UF São Paulo)
+  o.inst = null;
+  let melhor = "";
+  for (const e of INSTITUICOES) for (const c of e.chaves) if (c.length > melhor.length && resto.includes(" " + c + " ")) { melhor = c; o.inst = e; }
+  if (o.inst) resto = resto.replace(" " + melhor + " ", " ");
   // UFs pelo nome (os mais longos primeiro), pela sigla em maiúsculas e pelo gentílico
   for (const [s, n] of Object.entries(UFS).sort((a, b) => b[1].length - a[1].length)) {
     const k = " " + norm(n) + " ";
@@ -112,6 +117,8 @@ export function interpretar(raw) {
   o.anos = intervalo(q);
   resto = resto.replace(/\b(19|20)\d{2}\b/g, " ");
   o.produtos = produtosNaPergunta(raw);
+  // "Embrapa Soja" é a unidade, não o produto soja
+  if (o.inst) o.produtos = o.produtos.filter((p) => !norm(o.inst.nome).includes(norm(nome(p))));
   for (const [w, p] of Object.entries(APELIDOS)) if (q.includes(" " + w + " ") && !o.produtos.includes(p)) o.produtos.push(p);
   o.resto = resto;
 
@@ -119,7 +126,8 @@ export function interpretar(raw) {
   o.fora = t(/\b(preco|precos|cotacao|cotacoes|bolsa|dolar|previsao do tempo|vai chover|quanto custa|onde (comprar|vender))\b/);
   o.financiamento = t(/\b(edita(l|is)|chamadas?|financiamento|financiar|fomento|bolsas? de|captar recursos|recursos para)\b/);
   o.patentes = t(/\b(patentes?|inpi|propriedade intelectual|depositantes?|pedidos? de patente)\b/);
-  o.instituicoes = t(/\b(instituic|universidades?|quem (mais )?(publica|pesquisa|estuda)|centros? de pesquisa|grupos? de pesquisa|embrapa)/);
+  o.instituicoes = t(/\b(instituic|universidades|quem (mais )?(publica|pesquisa|estuda)|centros? de pesquisa|grupos? de pesquisa|unidades|parceir|com quem|junto com)/);
+  o.recorteDaPagina = t(/\b(neste|nesse|deste|desse|no|do) (recorte|filtro)/);
   o.periodicos = t(/\b(periodicos?|revistas?|journals?|onde (se )?(publica|publicam))\b/);
   o.citados = t(/\b(citad|citac|influentes?|mais importantes|referencias?|classicos?)/);
   o.internacional = t(/\b(estrangeir|internacion|exterior|outros paises|com que paises|quais paises|paises|parcerias?|colabora)/);
@@ -179,7 +187,7 @@ export function recorte(o) {
     ini: Math.max(ANOS.ini, ini), fim: Math.min(ANOS.fim, fim),
     produto: o.produtos[0] || filtro.produto, categoria: o.produtos.length ? "" : filtro.categoria,
     ufs: o.ufs, regiao: o.regiao, bioma: o.bioma, papel: o.aplicacao ? "uf_aplicacao" : "uf_origem",
-    termos: o.termos.filter((g) => !g.produto), orig: o.orig,
+    termos: o.termos.filter((g) => !g.produto), orig: o.orig, inst: o.inst,
   };
 }
 
@@ -192,6 +200,7 @@ export function ondeRecorte(r, extra = {}) {
   if (ufs.length) w.push(`list_has_any(${r.papel}, [${ufs.map((u) => `'${u}'`).join(",")}])`);
   if (r.bioma) w.push(`list_contains(biomas, '${esc(r.bioma)}')`);
   for (const g of r.termos || []) w.push(condTitulo(g));
+  if (r.inst) w.push(`id in (select id from inst where ${condInst(r.inst)})`);
   return "where " + w.join(" and ");
 }
 
@@ -209,6 +218,7 @@ export const termosTexto = (r) => r.termos.map((g) => `“${mostraTermo(g, r.ori
 
 function descreve(r, { semProduto = false } = {}) {
   const partes = [];
+  if (r.inst) partes.push(`com autores ${r.inst.de}`);
   if (r.termos?.length) partes.push(`com ${termosTexto(r)} no título`);
   if (r.produto && !semProduto) partes.push(`sobre ${nome(r.produto).toLowerCase()}`);
   else if (r.categoria && !semProduto) partes.push(`da categoria ${r.categoria.toLowerCase()}`);
@@ -229,6 +239,92 @@ export function linkPainel(r, extra = {}, ancora = "") {
   for (const [k, v] of Object.entries(extra)) p.set(k, v);
   const s = p.toString();
   return `${RAIZ}indicadores.html${s ? "?" + s : ""}${ancora}`;
+}
+
+// ---------- instituições (Embrapa e unidades, universidades, empresas que pedem patente) ----------
+
+// Siglas mais usadas, pelo nome que a OpenAlex dá à instituição.
+const SIGLAS = {
+  "Universidade de São Paulo": ["usp", "esalq"], "Universidade Federal de Viçosa": ["ufv"], "Universidade Federal de Lavras": ["ufla"],
+  "Universidade Federal do Paraná": ["ufpr"], "Universidade Federal de Santa Maria": ["ufsm"], "Universidade Federal Rural de Pernambuco": ["ufrpe"],
+  "Universidade Federal do Rio Grande do Sul": ["ufrgs"], "Universidade Federal de Pernambuco": ["ufpe"], "Universidade Federal da Paraíba": ["ufpb"],
+  "Universidade Federal de Minas Gerais": ["ufmg"], "Universidade Federal de Pelotas": ["ufpel"], "Universidade Federal do Rio de Janeiro": ["ufrj"],
+  "Universidade Federal do Ceará": ["ufc"], "Universidade Federal de Goiás": ["ufg"], "Universidade Federal de Campina Grande": ["ufcg"],
+  "Universidade Federal de Santa Catarina": ["ufsc"], "Universidade Estadual de Maringá": ["uem"], "Universidade de Brasília": ["unb"],
+  "Universidade Federal de Mato Grosso": ["ufmt"], "Universidade Federal Rural do Rio de Janeiro": ["ufrrj"], "Universidade Federal do Espírito Santo": ["ufes"],
+  "Universidade Federal de Mato Grosso do Sul": ["ufms"], "Universidade Federal de Uberlândia": ["ufu"], "Universidade Estadual de Londrina": ["uel"],
+  "Universidade Federal de São Carlos": ["ufscar"], "Universidade Federal do Pará": ["ufpa"], "Universidade Federal do Piauí": ["ufpi"],
+  "Instituto Nacional de Pesquisas da Amazônia": ["inpa"], "Universidade do Estado de Santa Catarina": ["udesc"], "Universidade Tecnológica Federal do Paraná": ["utfpr"],
+  "Universidade Federal da Grande Dourados": ["ufgd"], "Universidade Federal Rural do Semi-Árido": ["ufersa"], "Universidade Federal Rural da Amazônia": ["ufra"],
+  "Universidade Federal da Bahia": ["ufba"], "Universidade Federal da Fronteira Sul": ["uffs"], "Universidade Estadual do Oeste do Paraná": ["unioeste"],
+  "Universidade Federal de Sergipe": [], "Universidade Federal do Recôncavo da Bahia": ["ufrb"], "Universidade Federal de Alagoas": ["ufal"],
+  "Universidade Federal do Rio Grande do Norte": ["ufrn"], "Universidade Federal de Roraima": ["ufrr"], "Universidade Federal do Amazonas": ["ufam"],
+  "Universidade Federal do Tocantins": ["uft"], "Universidade Federal do Maranhão": ["ufma"], "Universidade Federal de Rondônia": ["unir"],
+  "Universidade Federal do Acre": ["ufac"], "Universidade Federal do Amapá": ["unifap"], "Universidade Estadual de Ponta Grossa": ["uepg"],
+  "Universidade Estadual do Norte Fluminense Darcy Ribeiro": ["uenf"], "Universidade Estadual de Santa Cruz": ["uesc"],
+  "Universidade Estadual do Sudoeste da Bahia": ["uesb"], "Universidade Estadual de Feira de Santana": ["uefs"], "Universidade Federal de Jataí": ["ufj"],
+  "Universidade Federal do Triângulo Mineiro": ["uftm"], "Universidade Federal de Juiz de Fora": ["ufjf"], "Universidade Federal Fluminense": ["uff"],
+  "Universidade Federal dos Vales do Jequitinhonha e Mucuri": ["ufvjm"], "Universidade Federal de Alfenas": ["unifal"],
+  "Universidade Federal do Vale do São Francisco": ["univasf"], "Universidade Federal do Cariri": ["ufca"], "Universidade Estadual do Maranhão": ["uema"],
+  "Universidade Estadual de Goiás": ["ueg"], "Universidade do Estado de Mato Grosso": ["unemat"], "Universidade Estadual de Mato Grosso do Sul": ["uems"],
+  "Universidade Estadual do Piauí": ["uespi"], "Universidade Estadual da Paraíba": ["uepb"], "Universidade do Estado da Bahia": ["uneb"],
+  "Universidade Estadual do Ceará": ["uece"], "Universidade Federal Rural do Semiárido": ["ufersa"], "Instituto Agronômico": ["iac"],
+  "Instituto Agronômico de Campinas": ["iac"], "Empresa de Pesquisa Agropecuária de Minas Gerais": ["epamig"], "Instituto Biológico": ["instituto biologico"],
+  "Fundação Oswaldo Cruz": ["fiocruz"], "Universidade Federal do Oeste do Pará": ["ufopa"], "Instituto Federal Goiano": ["if goiano"],
+};
+const SUFIXOS = /\b(ltda|s ?a|eireli|me|epp|industria|comercio|e|de|do|da|dos|das|brasil|brazil|the)\b/g;
+const COMUNS = new Set("universidade instituto fundacao empresa companhia centro associacao cooperativa servico secretaria agencia ministerio maquinas implementos industrias agricola agricolas agro".split(" "));
+export let INSTITUICOES = [];
+// Pelo nome: a OpenAlex dá o mesmo código à sede da Embrapa e a artigos que o Atlas atribuiu a cada unidade.
+const condInst = (e) => (e.nome === "Embrapa" ? "instituicao ilike 'embrapa%'" : e.ids.length ? `instituicao = '${esc(e.nome)}'` : "false");
+let instPreparadas;
+
+const artigo = (n) => (/^embrapa/i.test(n) ? "da" : /^(universidade|fundação|empresa|companhia|associação|cooperativa|secretaria|agência)/i.test(n) ? "da" : /^(instituto|centro|serviço|ministério)/i.test(n) ? "do" : "de");
+
+export function prepararInstituicoes() {
+  instPreparadas ||= (async () => {
+    await abrirInstituicoes();
+    const porNome = new Map();
+    const add = (nome, chaves, ids = [], deps = []) => {
+      const e = porNome.get(nome) || { nome, chaves: new Set(), ids: new Set(), deps: new Set() };
+      chaves.forEach((c) => c && c.length >= 3 && e.chaves.add(c)); ids.forEach((i) => e.ids.add(i)); deps.forEach((d) => e.deps.add(d));
+      porNome.set(nome, e);
+    };
+    // instituições dos artigos com ao menos 20 artigos
+    const rs = await linhas(`select instituicao, list(distinct instituicao_id) ids from inst where instituicao is not null
+      group by 1 having count(distinct id) >= 20`);
+    const embrapa = [];
+    for (const r of rs) {
+      const n = r.instituicao, ids = r.ids?.toArray?.() ?? r.ids;
+      const ch = [norm(n).replace(/-/g, " ").replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim()];
+      const par = n.match(/\(([^)]{2,12})\)/); if (par && !/bra[sz]il/i.test(par[1]) && !/\s/.test(par[1])) ch.push(norm(par[1]));
+      (SIGLAS[n] || []).forEach((x) => ch.push(x));
+      if (/^embrapa/i.test(n)) embrapa.push(...ids);
+      add(n, ch, ids);
+    }
+    add("Embrapa", ["embrapa", "empresa brasileira de pesquisa agropecuaria"], embrapa);
+    // depositantes de patente (pessoa jurídica com ao menos 3 pedidos), ligados às instituições dos artigos quando dá
+    if (await abrirPatentes()) {
+      const ds = await linhas(`select chave, any_value(nome) nome, flatten(list(instituicao_ids)) ids from patdep where chave <> 'pf'
+        group by chave having count(distinct pedido) >= 3`);
+      for (const d of ds) {
+        const ids = (d.ids?.toArray?.() ?? d.ids ?? []).filter(Boolean);
+        const dono = ids.length && [...porNome.values()].find((e) => ids.some((i) => e.ids.has(i)) && e.nome !== "Embrapa");
+        if (d.chave === "00348003") { add("Embrapa", [], [], [d.chave]); continue; }
+        if (dono) { add(dono.nome, [], [], [d.chave]); continue; }
+        const limpo = norm(d.nome).replace(/[^a-z0-9 ]/g, " ").replace(SUFIXOS, " ").replace(/\s+/g, " ").trim();
+        const primeira = limpo.split(" ")[0];
+        const distinta = primeira && primeira.length >= 4 && !COMUNS.has(primeira) && !TERMOS[primeira] && !VAZIAS.has(primeira);
+        add(d.nome.replace(/\s+(LTDA|S\/?A|S\.A)\.?$/i, "").trim(), [limpo, distinta ? primeira : ""], [], [d.chave]);
+      }
+    }
+    INSTITUICOES = [...porNome.values()].map((e) => ({ nome: e.nome, chaves: [...e.chaves].sort((a, b) => b.length - a.length),
+      ids: [...e.ids], deps: [...e.deps], de: `${artigo(e.nome)} ${e.nome}` }))
+      .sort((a, b) => b.chaves[0]?.length - a.chaves[0]?.length);
+    // a busca usa a chave mais longa primeiro, entre todas as instituições
+    INSTITUICOES.sort((a, b) => Math.max(...b.chaves.map((c) => c.length)) - Math.max(...a.chaves.map((c) => c.length)));
+  })().catch((e) => { console.error(e); instPreparadas = null; });
+  return instPreparadas;
 }
 
 const FONTE = "OpenAlex (CC0), artigos e revisões do campo Agricultural and Biological Sciences com ao menos uma afiliação no Brasil";
@@ -284,8 +380,20 @@ async function respEvolucao(o, r) {
 }
 
 async function respInstituicoes(o, r) {
-  const where = ondeRecorte(r);
   await abrirInstituicoes();
+  if (r.inst) {
+    // instituição citada: unidades (Embrapa) ou parceiras mais frequentes
+    const where = ondeRecorte(r);
+    if (r.inst.nome === "Embrapa") {
+      const un = await linhas(`select instituicao i, count(distinct id)::int n from inst where id in (select id from a ${where})
+          and instituicao ilike 'embrapa%' group by 1 order by n desc limit 8`);
+      return `<p>Unidades da Embrapa com mais artigos${html(descreve({ ...r, inst: null }).replace(/^/, " "))}:</p><ol>${un.map((x) => `<li><b>${html(x.i === "Embrapa" ? "Embrapa (sem unidade informada)" : x.i)}</b>: ${fmt.format(x.n)}</li>`).join("")}</ol>`;
+    }
+    const ps = await linhas(`select case when instituicao ilike 'embrapa%' then 'Embrapa' else instituicao end p, count(distinct id)::int n from inst
+        where id in (select id from a ${where}) and not (${condInst(r.inst)}) and instituicao is not null group by 1 order by n desc limit 5`);
+    return `<p>Instituições brasileiras que mais assinam artigos junto ${html(r.inst.de.replace(/^de /, "de ").replace(/^da /, "com a ").replace(/^do /, "com o "))}${html(descreve({ ...r, inst: null }).replace(/^/, ", "))}:</p><ol>${ps.map((x) => `<li><b>${html(x.p)}</b>: ${fmt.format(x.n)}</li>`).join("")}</ol>`;
+  }
+  const where = ondeRecorte(r);
   const rs = await linhas(`select case when instituicao ilike 'embrapa%' then 'Embrapa' else instituicao end inst,
       count(distinct id)::int n from inst where id in (select id from a ${where}) and instituicao is not null
       group by 1 order by n desc limit 5`).catch(() => null);
@@ -363,21 +471,39 @@ function abrirPatentes() {
 async function respPatentes(o, r) {
   if (!(await abrirPatentes())) return `<p>A base de patentes não carregou agora. Veja a seção Patentes no <a href="${RAIZ}indicadores.html#patentes">painel</a>.</p>`;
   const [{ ini, fim }] = await linhas(`select min(ano)::int ini, max(ano)::int fim from pat`);
-  const a0 = o.anos ? Math.max(ini, o.anos[0]) : ini, a1 = o.anos ? Math.min(fim, o.anos[1]) : fim;
+  const anos = o.anos || (o.recorteDaPagina ? [r.ini, r.fim] : null);
+  const a0 = anos ? Math.max(ini, anos[0]) : ini, a1 = anos ? Math.min(fim, anos[1]) : fim;
+  r.patAnos = [a0, a1];
   const w = [`ano between ${a0} and ${a1}`];
   if (r.produto) w.push(`list_contains(produtos, '${esc(r.produto)}')`);
   const ufs = r.ufs.length ? r.ufs : r.regiao ? REGIOES[r.regiao] : [];
   if (ufs.length) w.push(`list_has_any(ufs, [${ufs.map((u) => `'${u}'`).join(",")}])`);
+  let inst = r.inst, notaUnidade = "";
+  // os pedidos da Embrapa saem no CNPJ da empresa, não da unidade
+  if (inst && /^Embrapa /.test(inst.nome) && !inst.deps.length) {
+    notaUnidade = `<p class="nota">Os pedidos de patente da Embrapa são feitos no CNPJ da empresa, sem indicar a unidade: a conta abaixo é da Embrapa toda.</p>`;
+    inst = INSTITUICOES.find((e) => e.nome === "Embrapa") || inst;
+  }
+  if (inst) w.push(inst.deps.length ? `pedido in (select pedido from patdep where chave in (${inst.deps.map((d) => `'${esc(d)}'`).join(",")}))` : "false");
   const where = "where " + w.join(" and ");
-  const [[k], deps] = await Promise.all([
-    linhas(`select count(*)::int n from pat ${where}`),
-    linhas(`select nome, count(distinct pedido)::int n from patdep where pedido in (select pedido from pat ${where})
-            and chave <> 'pf' group by nome order by n desc limit 5`),
-  ]);
-  const sobre = [r.produto ? `ligados a ${nome(r.produto).toLowerCase()}` : "da área agrícola",
+  const sobre = [inst ? inst.de.replace(/^(da|do|de) /, (m) => m) : "", r.produto ? `ligados a ${nome(r.produto).toLowerCase()}` : inst ? "" : "da área agrícola",
     ufs.length ? `com depositante ${r.ufs.length ? r.ufs.map(emUF).join(", ") : "na região " + r.regiao}` : "",
     a0 === a1 ? `em ${a0}` : `de ${a0} a ${a1}`].filter(Boolean).join(", ");
-  if (!k.n) return `<p>Não há pedidos de patente ${html(sobre)} na base do INPI.</p>`;
+  const [[k]] = await Promise.all([linhas(`select count(*)::int n from pat ${where}`)]);
+  if (!k.n) return `<p>${inst ? "Não. " : ""}Não há pedidos de patente ${html(sobre)} na base do INPI.</p>`;
+  if (inst) {
+    const [porAno, areas, ultimos] = await Promise.all([
+      linhas(`select ano::int ano, count(*)::int n from pat ${where} group by 1 order by n desc, ano desc limit 1`),
+      linhas(`select a, count(*)::int n from (select unnest(areas) a from pat ${where}) group by 1 order by n desc limit 3`),
+      linhas(`select ano::int ano, titulo from pat ${where} order by ano desc, pedido desc limit 3`),
+    ]);
+    return notaUnidade + `<p>Sim. Há <b>${fmt.format(k.n)}</b> ${k.n === 1 ? "pedido" : "pedidos"} de patente ${html(sobre)} na base do INPI.`
+      + (k.n >= 5 && porAno.length ? ` O ano com mais pedidos foi ${porAno[0].ano} (${fmt.format(porAno[0].n)}).` : "")
+      + (areas.length ? ` Áreas técnicas mais frequentes: ${areas.map((x) => `${x.a.toLowerCase()} (${fmt.format(x.n)})`).join(", ")}.` : "") + `</p>`
+      + `<p>Pedidos mais recentes:</p><ol>${ultimos.map((x) => `<li>${html(x.titulo)} <span class="meta">${x.ano}</span></li>`).join("")}</ol>`;
+  }
+  const deps = await linhas(`select nome, count(distinct pedido)::int n from patdep where pedido in (select pedido from pat ${where})
+            and chave <> 'pf' group by nome order by n desc limit 5`);
   return `<p>Há <b>${fmt.format(k.n)}</b> pedidos de patente ${html(sobre)} na base do INPI.</p>`
     + (deps.length ? `<p>Depositantes com mais pedidos:</p><ol>${deps.map((d) => `<li>${html(d.nome)}: ${fmt.format(d.n)}</li>`).join("")}</ol>` : "")
     + `<p class="nota">Pessoas físicas não aparecem pelo nome.</p>`;
@@ -437,11 +563,31 @@ async function maisCitados(r, n = 3) {
 }
 
 // Monta a resposta. Devolve { html, fonte, link }, ou null quando não entende a pergunta.
+// "Entendi: ..." no começo da resposta, para a pessoa ver na hora o que o assistente levou em conta.
+function entendi(o, r) {
+  const tipo = o.financiamento ? "editais" : o.patentes ? "patentes" : o.instituicoes ? (r.inst?.nome === "Embrapa" ? "unidades" : r.inst ? "parceiros" : "instituições")
+    : o.periodicos ? "periódicos" : o.citados ? "mais citados" : o.internacional ? "coautoria estrangeira" : o.acesso ? "acesso aberto"
+    : o.estados ? "estados" : o.rankProdutos ? "produtos" : o.evolucao ? "evolução" : o.pico ? "ano de pico" : o.comparar ? "comparação" : "artigos";
+  const itens = [tipo];
+  if (r.inst) itens.push(r.inst.nome);
+  if (r.produto) itens.push(nome(r.produto)); else if (r.categoria) itens.push(r.categoria);
+  if (r.ufs.length) itens.push(r.ufs.join(", ")); else if (r.regiao) itens.push(r.regiao);
+  if (r.bioma) itens.push(r.bioma);
+  if (r.termos?.length) itens.push(r.termos.map((g) => mostraTermo(g, r.orig)).join(" + "));
+  if (!o.financiamento) {
+    const [a0, a1] = o.patentes && r.patAnos ? r.patAnos : [r.ini, r.fim];
+    itens.push(a0 === a1 ? String(a0) : `${a0} a ${a1}`);
+  }
+  const daPagina = !o.produtos.length && (filtro.produto || filtro.categoria) || !o.anos && (filtro.anoIni !== ANOS.ini || filtro.anoFim !== ANOS.fim);
+  if (daPagina) itens.push("filtros da página");
+  return `<p class="entendi">Entendi: ${itens.map(html).join(" · ")}</p>`;
+}
+
 export async function responder(o) {
   const r = recorte(o);
   if (o.fora) return { html: `<p>Esse dado não está no Atlas. ${AJUDA}</p>` };
-  if (o.financiamento) return { html: await respFinanciamento(o, r), fonte: "monitor diário de editais do Atlas", link: [RAIZ + "financiamento.html", "Ver todas as chamadas"] };
-  if (o.patentes) return { html: await respPatentes(o, r), fonte: "INPI, microdados BADEPI", link: [linkPainel(r, {}, "#patentes"), "Ver patentes no painel"] };
+  if (o.financiamento) return { html: entendi(o, r) + await respFinanciamento(o, r), fonte: "monitor diário de editais do Atlas", link: [RAIZ + "financiamento.html", "Ver todas as chamadas"] };
+  if (o.patentes) return { html: await respPatentes(o, r).then((h) => entendi(o, r) + h), fonte: "INPI, microdados BADEPI", link: [linkPainel(r, {}, "#patentes"), "Ver patentes no painel"] };
   // Termos de assunto: se nenhum artigo tem todos no título, fica só com os que o glossário conhece.
   let aviso = "";
   if (r.termos.length) {
@@ -470,7 +616,7 @@ export async function responder(o) {
   else return null;
   if (lista) corpo += await maisCitados(r);
   if (r.termos.length) corpo += `<p class="nota">Procuro as palavras no título dos artigos, em português e em inglês (${html(r.termos.map((g) => g.en.slice(0, 2).join(", ")).filter(Boolean).join("; ") || "sem tradução no glossário")}).</p>`;
-  return { html: aviso + corpo, fonte: FONTE, link: [linkPainel(r, {}, o.citados || lista ? "#artigos" : ""), "Ver no painel de indicadores"], produto: r.produto };
+  return { html: entendi(o, r) + aviso + corpo, fonte: FONTE, link: [linkPainel(r, {}, o.citados || lista ? "#artigos" : ""), "Ver no painel de indicadores"], produto: r.produto };
 }
 
 // Perguntas que o assistente sabe responder, para ajudar quando não entende.
