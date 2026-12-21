@@ -2,7 +2,7 @@
 // (produto, UF, região, bioma, período e o tipo de pergunta) e responde com números da própria base, com a fonte.
 // Para perguntas de assunto, procura os artigos na busca da OpenAlex (títulos, resumos e texto completo).
 
-import { esc, html, nome, linhas, filtro, ANOS, catProdutos } from "./base.js";
+import { esc, html, nome, linhas, filtro, ANOS, catProdutos, RAIZ } from "./base.js";
 import { produtosNaPergunta, abrirInstituicoes } from "./numeros.js";
 import { TERMOS, PRODUTO_EN } from "./glossario.js";
 
@@ -228,7 +228,7 @@ export function linkPainel(r, extra = {}, ancora = "") {
   if (r.ufs.length === 1) { p.set("uf", r.ufs[0]); if (r.papel === "uf_aplicacao") p.set("papel_uf", "aplicacao"); }
   for (const [k, v] of Object.entries(extra)) p.set(k, v);
   const s = p.toString();
-  return `indicadores.html${s ? "?" + s : ""}${ancora}`;
+  return `${RAIZ}indicadores.html${s ? "?" + s : ""}${ancora}`;
 }
 
 const FONTE = "OpenAlex (CC0), artigos e revisões do campo Agricultural and Biological Sciences com ao menos uma afiliação no Brasil";
@@ -352,7 +352,7 @@ async function respProdutos(o, r) {
 let patentesProntas;
 function abrirPatentes() {
   patentesProntas ||= (async () => {
-    const base = new URL("dados/brasil/", location.href).href;
+    const base = new URL("dados/brasil/", RAIZ).href;
     await linhas(`create view pat as select * from read_parquet('${base}patentes.parquet')`);
     await linhas(`create view patdep as select * from read_parquet('${base}patente_depositante.parquet')`);
     return true;
@@ -361,7 +361,7 @@ function abrirPatentes() {
 }
 
 async function respPatentes(o, r) {
-  if (!(await abrirPatentes())) return `<p>A base de patentes não carregou agora. Veja a seção Patentes no <a href="indicadores.html#patentes">painel</a>.</p>`;
+  if (!(await abrirPatentes())) return `<p>A base de patentes não carregou agora. Veja a seção Patentes no <a href="${RAIZ}indicadores.html#patentes">painel</a>.</p>`;
   const [{ ini, fim }] = await linhas(`select min(ano)::int ini, max(ano)::int fim from pat`);
   const a0 = o.anos ? Math.max(ini, o.anos[0]) : ini, a1 = o.anos ? Math.min(fim, o.anos[1]) : fim;
   const w = [`ano between ${a0} and ${a1}`];
@@ -401,12 +401,12 @@ function csvLinhas(texto) {
 
 async function respFinanciamento(o, r) {
   let eds = [];
-  try { eds = csvLinhas(await fetch("dados/financiamento/editais.csv").then((x) => (x.ok ? x.text() : ""))); } catch { /* sem dados */ }
+  try { eds = csvLinhas(await fetch(new URL("dados/financiamento/editais.csv", RAIZ)).then((x) => (x.ok ? x.text() : ""))); } catch { /* sem dados */ }
   const hoje = new Date().toISOString().slice(0, 10);
   let abertos = eds.filter((e) => e.situacao === "aberto" && (!e.prazo || e.prazo >= hoje));
   const doProduto = r.produto ? abertos.filter((e) => e.produtos.split("|").includes(r.produto)) : [];
   const lista = (doProduto.length ? doProduto : abertos).sort((a, b) => (a.prazo || "9999").localeCompare(b.prazo || "9999")).slice(0, 5);
-  if (!abertos.length) return `<p>Não achei chamadas abertas agora. Veja a página <a href="financiamento.html">Financiamento</a>, que guarda também as chamadas passadas.</p>`;
+  if (!abertos.length) return `<p>Não achei chamadas abertas agora. Veja a página <a href="${RAIZ}financiamento.html">Financiamento</a>, que guarda também as chamadas passadas.</p>`;
   const data = (d) => d ? d.split("-").reverse().join("/") : "sem prazo informado";
   return `<p>Há <b>${fmt.format(abertos.length)}</b> chamadas abertas no monitor de financiamento${r.produto ? (doProduto.length ? `, ${doProduto.length} citando ${html(nome(r.produto).toLowerCase())}` : `, nenhuma citando ${html(nome(r.produto).toLowerCase())}`) : ""}. As que fecham primeiro:</p>
     <ul>${lista.map((e) => `<li><a href="${html(e.url)}" target="_blank" rel="noopener">${html(e.titulo)}</a> <span class="meta">${html(e.financiador)} · prazo ${data(e.prazo)}</span></li>`).join("")}</ul>`;
@@ -440,7 +440,7 @@ async function maisCitados(r, n = 3) {
 export async function responder(o) {
   const r = recorte(o);
   if (o.fora) return { html: `<p>Esse dado não está no Atlas. ${AJUDA}</p>` };
-  if (o.financiamento) return { html: await respFinanciamento(o, r), fonte: "monitor diário de editais do Atlas", link: ["financiamento.html", "Ver todas as chamadas"] };
+  if (o.financiamento) return { html: await respFinanciamento(o, r), fonte: "monitor diário de editais do Atlas", link: [RAIZ + "financiamento.html", "Ver todas as chamadas"] };
   if (o.patentes) return { html: await respPatentes(o, r), fonte: "INPI, microdados BADEPI", link: [linkPainel(r, {}, "#patentes"), "Ver patentes no painel"] };
   // Termos de assunto: se nenhum artigo tem todos no título, fica só com os que o glossário conhece.
   let aviso = "";

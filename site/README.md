@@ -5,7 +5,7 @@ a cada push no `main` que mude o site ou a base.
 
 - Duas páginas: `index.html` (capa: Pergunte ao Atlas, `pergunte.js`, `assistente.js`, `glossario.js` e `numeros.js`) e `indicadores.html` (indicadores, `app.js`), com
   partes comuns em `base.js`. `pergunte.html` só redireciona para a capa. Os filtros passam de uma página para a outra pelo endereço (`?categoria=&produto=&de=&ate=`).
-  O Pergunte ao Atlas é uma conversa com um assistente sem modelo de linguagem, como o do Café em Números:
+  O Pergunte ao Atlas é um chat lateral (`chat.js`, botão fixo no canto de todas as páginas, inclusive as "em números"), como o do Café em Números:
   `assistente.js` lê a pergunta por regras e sinônimos e responde com consultas na base; assuntos viram busca de
   palavras no título (português e inglês, pelo glossário de `glossario.js`). Não chama nenhum serviço externo.
 - Página estática (HTML, CSS e JavaScript), sem servidor. As consultas rodam no navegador com DuckDB-WASM sobre

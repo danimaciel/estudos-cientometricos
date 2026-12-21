@@ -2,7 +2,7 @@
 // Se a pergunta cita um produto do dicionário, mostra a contagem exata desse produto (mesmo critério da página
 // de indicadores: produto no título). Se não cita, resume os artigos que a busca encontrou.
 
-import { $, html, esc, nome, linhas, filtro, GRADE, artigosPorLinha, ANOS } from "./base.js";
+import { $, html, esc, nome, linhas, filtro, GRADE, artigosPorLinha, ANOS, RAIZ } from "./base.js";
 
 const fmt = new Intl.NumberFormat("pt-BR");
 const pct = (x) => (x * 100).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "%";
@@ -13,7 +13,7 @@ let padroes = [];
 let instPronta;
 
 export async function prepararNumeros() {
-  const texto = await fetch("dados/brasil/produtos.csv").then((r) => (r.ok ? r.text() : ""));
+  const texto = await fetch(new URL("dados/brasil/produtos.csv", RAIZ)).then((r) => (r.ok ? r.text() : ""));
   for (const linha of texto.split(/\r?\n/).slice(1)) {
     if (!linha.trim()) continue;
     const partes = linha.split(",");
@@ -25,7 +25,7 @@ export async function prepararNumeros() {
 
 export function abrirInstituicoes() {
   instPronta ||= linhas(`create view inst as select id, instituicao from
-    read_parquet('${new URL("dados/brasil/artigo_instituicao.parquet", location.href).href}')`).catch(() => null);
+    read_parquet('${new URL("dados/brasil/artigo_instituicao.parquet", RAIZ).href}')`).catch(() => null);
   return instPronta;
 }
 

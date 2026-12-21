@@ -249,6 +249,7 @@ document.querySelectorAll("[data-copiar]").forEach((b) => b.addEventListener("cl
   navigator.clipboard.writeText(b.dataset.copiar).then(() => {{ b.textContent = "Link copiado"; }});
 }}));
 </script>
+<script type="module" src="{raiz}chat.js"></script>
 </body>
 </html>
 """
@@ -380,7 +381,7 @@ def pagina_produto(p, r, rank, total_prod, categoria, irmaos, prod_ibge, ufs_nom
 <section class="cartao"><h2>Artigos mais citados</h2>{citados(r['citados'])}</section>""")
     corpo.append(bloco_patentes(r.get("patentes"), f"{nome(p).lower()}"))
     corpo.append(f"""<section class="cartao seguir">
-  <a class="botao-perguntar" href="{raiz}?produto={p}">Perguntar ao Atlas sobre {escape(nome(p).lower())} →</a>
+  <a class="botao-perguntar" href="{raiz}?produto={p}" data-pergunta="O que se pesquisou sobre {escape(nome(p).lower())}?">Perguntar ao Atlas sobre {escape(nome(p).lower())} →</a>
   <a class="link-sec" href="{raiz}indicadores.html?produto={p}">Ver no painel de indicadores</a>
   <p class="nota">Também em {escape(categoria)}: {' · '.join(f'<a href="{raiz}produto/{q}/">{escape(nome(q))}</a>' for q in irmaos) or '—'}</p>
 </section>""")
