@@ -24,7 +24,7 @@ export async function prepararNumeros() {
 }
 
 export function abrirInstituicoes() {
-  instPronta ||= linhas(`create view inst as select id, instituicao from
+  instPronta ||= linhas(`create view inst as select id, instituicao, instituicao_id from
     read_parquet('${new URL("dados/brasil/artigo_instituicao.parquet", RAIZ).href}')`).catch(() => null);
   return instPronta;
 }

@@ -450,3 +450,23 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .chat-gaveta, .chat-fab { --surface-1: #ffffff; --border: var(--line); --grid: #ebe9df; --text-primary: var(--ink); --text-secondary: var(--muted);
   --accent: #1f6b45; --seq-1: #dcebc9; }
 .chat-gaveta header h3 { color: #fff; }
+.convo .msg.a .entendi { display: inline-block; font-size: 12px; color: var(--green-700); background: #e9f1e3; border-radius: 6px; padding: 2px 8px; margin-bottom: 8px; }
+
+/* Capa: apresentação, campo de pergunta e atalhos */
+.apresentacao { max-width: 760px; font-size: 18px; line-height: 1.55; margin-bottom: 18px; }
+.capa-pergunta { display: flex; gap: 8px; max-width: 760px; margin: 0 0 12px; }
+.capa-pergunta input { flex: 1; min-width: 0; font-size: 17px; padding: 14px 16px; border-radius: 12px; border: 1px solid #ffffff55; background: #fff; color: var(--ink); }
+.capa-pergunta button { flex-shrink: 0; font-size: 16px; font-weight: 600; padding: 0 22px; border-radius: 12px; border: 0; background: var(--leaf); color: #0d3b2a; cursor: pointer; }
+.capa-pergunta button:hover { filter: brightness(1.05); }
+.capa-sugestoes { display: flex; flex-wrap: wrap; gap: 8px; max-width: 760px; margin-bottom: 16px; }
+.capa-sugestoes button { font-size: 13px; background: #ffffff14; border: 1px solid #ffffff38; color: #f3f1e6; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.capa-sugestoes button:hover { background: #ffffff26; }
+.atalhos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 4px 0 24px; }
+.atalho { display: block; text-decoration: none; color: var(--text-primary); transition: box-shadow .15s; }
+.atalho:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.atalho .ico { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #e9f1e3; color: var(--green-700); font-weight: 700; }
+.atalho h2 { margin: 10px 0 4px; font-size: 20px; }
+.atalho p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+@media (max-width: 760px) { .atalhos { grid-template-columns: minmax(0, 1fr); } .apresentacao { font-size: 16px; } .capa-pergunta input { font-size: 15px; } }
+.chat-fab.chat-fab-oculto { opacity: 0; pointer-events: none; transform: translateY(10px); }
+.chat-fab { transition: opacity .2s, transform .2s; }
