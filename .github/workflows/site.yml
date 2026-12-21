@@ -13,6 +13,7 @@ on:
       - "estudos/2026-observatorio-agro/scripts/04_paginas_em_numeros.py"
       - "estudos/2026-producao-cientifica-agro/dados/ibge/**"
       - ".github/workflows/site.yml"
+      - "testes/assistente/**"
   workflow_dispatch:
 
 permissions:
@@ -41,6 +42,7 @@ jobs:
           cp estudos/2026-observatorio-agro/dados/site/brasil/resumo.json _site/dados/brasil/
           cp estudos/2026-observatorio-agro/dados/site/brasil/patentes.parquet _site/dados/brasil/ 2>/dev/null || echo "Sem base de patentes."
           cp estudos/2026-observatorio-agro/dados/site/brasil/patente_depositante.parquet _site/dados/brasil/ 2>/dev/null || true
+          cp estudos/2026-observatorio-agro/dados/site/brasil/artigo_autor.parquet estudos/2026-observatorio-agro/dados/site/brasil/autores.parquet _site/dados/brasil/ 2>/dev/null || echo "Sem base de autores."
           cp comum/produtos/produto_categoria.csv comum/produtos/produtos.csv _site/dados/brasil/
           mkdir -p _site/dados/financiamento
           cp estudos/2026-observatorio-agro/dados/site/financiamento/*.csv _site/dados/financiamento/ 2>/dev/null || echo "Sem dados de financiamento."
@@ -57,6 +59,15 @@ jobs:
           python3 -I estudos/2026-observatorio-agro/scripts/06_periodo_site.py _site
       - name: Conferir a pasta do site
         run: ls -la _site _site/dados/brasil
+      - name: Bateria de perguntas do assistente (só avisa; não impede a publicação)
+        continue-on-error: true
+        run: |
+          npm install --no-save --silent playwright@1
+          npx playwright install --with-deps chromium >/dev/null
+          (cd _site && python3 -m http.server 8765 >/dev/null 2>&1 &)
+          sleep 2
+          node testes/assistente/rodar.js http://localhost:8765/ --minimo 95 | tee /tmp/bateria.txt
+          { echo '### Bateria de perguntas do assistente'; echo '```'; cat /tmp/bateria.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

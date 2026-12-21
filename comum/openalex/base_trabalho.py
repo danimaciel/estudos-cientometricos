@@ -3,6 +3,7 @@
 Só biblioteca padrão. Para cada ano grava, em --saida:
   artigos_<ano>.csv.gz             uma linha por artigo (dedup por id)
   artigo_instituicao_<ano>.csv.gz  uma linha por artigo x instituição (dedup), com o texto bruto da afiliação
+  artigo_autor_<ano>.csv.gz        uma linha por artigo x autor (id da OpenAlex, nome, ORCID, posição e instituições)
 e um resumo_base_trabalho.json com as contagens por ano (conferidas contra o manifesto do bruto). Anos que já
 estavam no resumo e não vêm neste bruto são mantidos.
 
@@ -18,6 +19,7 @@ COLS_ART = ["id", "doi", "ano", "data_publicacao", "tipo", "idioma", "titulo", "
             "citacoes", "fwci", "n_autores", "n_instituicoes", "paises", "instituicoes_br_ids"]
 COLS_INST = ["id", "ano", "instituicao_id", "ror", "instituicao", "pais", "tipo_instituicao",
              "n_autores_na_instituicao", "afiliacao_texto"]
+COLS_AUT = ["id", "ano", "autor_id", "autor", "orcid", "posicao", "correspondente", "instituicoes_ids", "paises"]
 
 
 def resumo(inv):
@@ -48,9 +50,10 @@ def processar(arq, ano, saida):
     n_lidos = 0
     fa = gzip.open(os.path.join(saida, f"artigos_{ano}.csv.gz"), "wt", encoding="utf-8", newline="")
     fi = gzip.open(os.path.join(saida, f"artigo_instituicao_{ano}.csv.gz"), "wt", encoding="utf-8", newline="")
-    wa, wi = csv.writer(fa), csv.writer(fi)
-    wa.writerow(COLS_ART); wi.writerow(COLS_INST)
-    n_inst_linhas = 0
+    fu = gzip.open(os.path.join(saida, f"artigo_autor_{ano}.csv.gz"), "wt", encoding="utf-8", newline="")
+    wa, wi, wu = csv.writer(fa), csv.writer(fi), csv.writer(fu)
+    wa.writerow(COLS_ART); wi.writerow(COLS_INST); wu.writerow(COLS_AUT)
+    n_inst_linhas = n_aut_linhas = 0
     with abrir(arq) as f:
         for linha in f:
             n_lidos += 1
@@ -62,8 +65,17 @@ def processar(arq, ano, saida):
             src = g(w, "primary_location", "source") or {}
             insts, paises = {}, set()
             auth = w.get("authorships") or []
+            autores_vistos = set()
             for a in auth:
                 for c in a.get("countries") or []: paises.add(c)
+                aid = sid(g(a, "author", "id"))
+                if aid and aid not in autores_vistos:
+                    autores_vistos.add(aid)
+                    wu.writerow([wid, w.get("publication_year"), aid, g(a, "author", "display_name") or a.get("raw_author_name") or "",
+                                 sid(g(a, "author", "orcid")), a.get("author_position") or "", bool(a.get("is_corresponding")),
+                                 "|".join(sid(i.get("id")) for i in a.get("institutions") or [] if i.get("id")),
+                                 "|".join(a.get("countries") or [])])
+                    n_aut_linhas += 1
                 brutos = a.get("raw_affiliation_strings") or []
                 for inst in a.get("institutions") or []:
                     iid = sid(inst.get("id"))
@@ -91,8 +103,8 @@ def processar(arq, ano, saida):
             for iid, r in insts.items():
                 wi.writerow([wid, w.get("publication_year"), iid, r["ror"], r["nome"], r["pais"], r["tipo"], r["n"], r["texto"]])
                 n_inst_linhas += 1
-    fa.close(); fi.close()
-    return {"lidos": n_lidos, "artigos": len(vistos), "artigo_instituicao": n_inst_linhas}
+    fa.close(); fi.close(); fu.close()
+    return {"lidos": n_lidos, "artigos": len(vistos), "artigo_instituicao": n_inst_linhas, "artigo_autor": n_aut_linhas}
 
 
 def main():
@@ -112,7 +124,7 @@ def main():
         r["confere"] = r["lidos"] == p["coletado"]
         erro |= not r["confere"]
         res[ano] = r
-        print(f"{ano}: {r['lidos']} lidos | {r['artigos']} artigos unicos | {r['artigo_instituicao']} artigo x instituicao | confere: {r['confere']}")
+        print(f"{ano}: {r['lidos']} lidos | {r['artigos']} artigos unicos | {r['artigo_instituicao']} artigo x instituicao | {r['artigo_autor']} artigo x autor | confere: {r['confere']}")
     # anos que não estão neste bruto continuam no resumo (atualização só de alguns anos)
     arq_resumo = os.path.join(a.saida, "resumo_base_trabalho.json")
     anos = json.load(open(arq_resumo, encoding="utf-8")).get("anos", {}) if os.path.exists(arq_resumo) else {}

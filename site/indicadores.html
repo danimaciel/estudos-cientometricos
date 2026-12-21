@@ -71,7 +71,7 @@
   <figure class="cartao">
     <figcaption id="t-ranking">Artigos por categoria de produto</figcaption>
     <div id="g-ranking" class="grafico alto"></div>
-    <p class="nota">Produto conta só quando está no título. Um artigo pode ter mais de um produto.</p>
+    <p class="nota">Produto conta só quando está no título. Um artigo pode ter mais de um produto. Estudos que citam o produto só no resumo ou nas palavras-chave ficam de fora, então os números tendem a ser menores que o total real.</p>
   </figure>
 </section>
 
@@ -89,13 +89,13 @@
     <div id="mapa" class="mapa" aria-label="Artigos por UF"></div>
     <div id="mapa-legenda" class="legenda"></div>
   </div>
-  <p class="nota" id="nota-mapa">Contagem inteira: um artigo conta em cada UF das suas instituições.</p>
+  <p class="nota" id="nota-mapa">Contagem inteira: um artigo conta em cada UF das suas instituições. Pode ser a sede da instituição, e não o lugar onde a pesquisa foi feita.</p>
 </section>
 
 <section class="cartao" id="patentes" hidden>
   <h2>Patentes</h2>
   <p class="nota">Pedidos de patente agrícola feitos ao INPI por depositantes com endereço no Brasil, no mesmo recorte dos filtros.
-    Produto conta quando está no título do pedido.</p>
+    Produto conta quando está no título do pedido. Pedido de patente não é, sozinho, prova de inovação em uso nem de impacto.</p>
   <div class="tiles tiles-patentes">
     <div class="tile"><span class="tile-num" id="k-pat">-</span><span class="tile-rot">pedidos de patente</span></div>
     <div class="tile"><span class="tile-num" id="k-pat-univ">-</span><span class="tile-rot">com universidade ou instituto federal</span></div>
@@ -149,6 +149,21 @@
     <tbody></tbody>
   </table></div>
   <button type="button" id="mais-artigos" class="mais" hidden>Mostrar mais 100</button>
+</section>
+
+<section class="cartao" id="pesquisadores">
+  <h2>Pesquisadores</h2>
+  <form id="busca-pes" class="busca">
+    <input id="q-pes" type="search" placeholder="Nome ou instituição (opcional), por exemplo: Embrapa Soja, UFV, Hungria" aria-label="Filtrar por nome ou instituição">
+    <button type="submit">Listar pesquisadores</button>
+  </form>
+  <p class="nota" id="pes-info">Lista quem assina os artigos do recorte escolhido nos filtros acima, com afiliação no Brasil, de quem mais publicou para quem menos. Os nomes são os que a OpenAlex registra nos artigos, que são públicos.</p>
+  <div class="tabela-wrap"><table id="pes-tabela" hidden>
+    <thead><tr><th>Nome</th><th>Instituição no recorte</th><th class="num">Artigos</th><th class="num">Citações</th><th>Período</th><th>ORCID</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <button type="button" id="mais-pes" class="mais" hidden>Mostrar mais 50</button>
+  <p class="nota">Conta por registro de autor da OpenAlex. A OpenAlex às vezes divide uma pessoa em dois registros ou junta homônimos; nomes com <b>*</b> aparecem em mais de um registro, então a contagem pode estar dividida ou incluir um homônimo.</p>
 </section>
 
 <footer>

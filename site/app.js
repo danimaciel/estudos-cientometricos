@@ -1,4 +1,5 @@
 import { $, nome, esc, html, linhas, abrirBase, montarFiltros, onde, parametros, filtro as estado, relevo, GRADE, ANOS } from "./base.js";
+import { abrirAutores } from "./assistente.js";
 
 relevo();
 
@@ -116,6 +117,8 @@ async function iniciar() {
   });
   $("busca").onsubmit = (e) => { e.preventDefault(); buscar(); };
   $("mais-artigos").onclick = () => buscar(true);
+  $("busca-pes").onsubmit = (e) => { e.preventDefault(); listarPesquisadores(); };
+  $("mais-pes").onclick = () => listarPesquisadores(true);
 
   await carregarMalha();
   await carregarProducao();
@@ -141,6 +144,7 @@ async function iniciar() {
   await atualizar();
   if (cruz.dep) abrirGaveta(cruz.dep.chave);
   if (location.hash === "#artigos") { await buscar(); $("artigos").scrollIntoView(); }
+  if (location.hash === "#pesquisadores") { await listarPesquisadores(); $("pesquisadores").scrollIntoView(); }
 }
 
 async function atualizar() {
@@ -184,6 +188,7 @@ async function atualizar() {
   if (temPatentes) await atualizarPatentes(anos);
   $("status").textContent = DICA;
   if (!$("resultados").hidden || $("q").value.trim()) await buscar();
+  if (!$("pes-tabela").hidden) await listarPesquisadores();
 }
 
 function eixoBase() {
@@ -324,13 +329,13 @@ async function desenharMapa() {
     const fonte = rebanho ? "efetivo médio de cabeças, IBGE (PPM)" : "valor da produção somado, IBGE (PAM, PPM ou PEVS)";
     legenda = `${rebanho ? "Rebanho" : "Valor da produção"} de ${html(nome(estado.produto).toLowerCase())} por UF, ${periodo} (escala de raiz quadrada)`;
     rotuloN = (n) => valorTxt(n, rebanho);
-    nota = `Produção: ${fonte}, em reais correntes. A lista compara a participação de cada UF na produção com a participação nos artigos (UF de origem dos autores).`;
+    nota = `Produção: ${fonte}, em reais correntes. A lista compara a participação de cada UF na produção com a participação nos artigos (UF de origem dos autores). A produção indica uma demanda potencial por pesquisa, não mostra se a pesquisa atendeu essa demanda.`;
   } else if (papel === "patentes") {
     dados = await linhas(`select uf, count(*)::int n from (select unnest(ufs) uf from pt ${ondeP("uf")}) group by uf`);
     [{ total }] = await linhas(`select count(*)::int total from pt ${ondeP("uf")} and ufs is not null`);
     legenda = "Pedidos de patente agrícola por UF do depositante (escala de raiz quadrada)";
     rotuloN = (n) => `${fmt.format(n)} pedidos`;
-    nota = "Patentes: UF dos depositantes com endereço no Brasil (INPI). Um pedido conta em cada UF dos seus depositantes.";
+    nota = "Patentes: UF dos depositantes com endereço no Brasil (INPI). Um pedido conta em cada UF dos seus depositantes. Pedido de patente não é, sozinho, prova de inovação em uso nem de impacto.";
   } else {
     const col = papel === "origem" ? "uf_origem" : "uf_aplicacao";
     dados = await linhas(`select uf, count(*)::int n from (select unnest(${col}) uf from a ${ondeA("uf")}) group by uf`);
@@ -338,8 +343,8 @@ async function desenharMapa() {
     legenda = "Artigos por UF (escala de raiz quadrada)";
     rotuloN = (n) => `${fmt.format(n)} artigos`;
     nota = papel === "origem"
-      ? "Origem: UF das instituições dos autores. Contagem inteira: um artigo conta em cada UF das suas instituições."
-      : "Aplicação: UF, município ou \"Cidade, UF\" citados no título ou no resumo. Só cerca de um quarto dos artigos cita o lugar.";
+      ? "Origem: UF das instituições dos autores. Contagem inteira: um artigo conta em cada UF das suas instituições. Pode ser a sede da instituição, e não o lugar onde a pesquisa foi feita."
+      : "Aplicação: UF, município ou \"Cidade, UF\" citados no título ou no resumo. Só cerca de um quarto dos artigos cita o lugar. Citar um estado não garante que a pesquisa foi feita para ele.";
   }
   const porUf = Object.fromEntries(dados.map((d) => [d.uf, d.n]));
   const max = Math.max(1, ...dados.map((d) => d.n));
@@ -434,6 +439,37 @@ async function buscar(mais = false) {
   $("mais-artigos").hidden = mostrados >= n;
 }
 
+
+// Pesquisadores do recorte: autores com afiliação no Brasil (OpenAlex), baixados só quando a pessoa pede a lista.
+let paginaPes = 0;
+async function listarPesquisadores(mais = false) {
+  const info = $("pes-info"), tab = $("pes-tabela");
+  if (!(await abrirAutores())) { info.textContent = "A lista de pesquisadores não carregou agora. Tente de novo em instantes."; return; }
+  paginaPes = mais ? paginaPes + 1 : 0;
+  if (!mais) info.textContent = "Contando...";
+  const q = $("q-pes").value.trim();
+  const filtroQ = q ? `where strip_accents(lower(au.autor)) like strip_accents(lower('%${esc(q)}%'))
+      or strip_accents(lower(s.inst)) like strip_accents(lower('%${esc(q)}%'))` : "";
+  const base = `with r as (select id, ano, citacoes from a ${ondeA()}),
+    p as (select aa.autor_id, aa.instituicoes, r.* from aa join r using (id)),
+    s as (select autor_id, count(*)::int n, sum(citacoes)::int cit, min(ano)::int a0, max(ano)::int a1,
+          mode(instituicoes[1]) inst from p group by autor_id),
+    homo as (select lower(autor) k, count(*) c from autores group by 1)
+    select s.*, au.autor, au.orcid, coalesce(h.c, 1) > 1 homonimo from s join autores au using (autor_id)
+    left join homo h on h.k = lower(au.autor) ${filtroQ}`;
+  const [{ n }] = await linhas(`select count(*)::int n from (${base})`);
+  const rs = await linhas(`${base} order by n desc, cit desc, autor limit 50 offset ${paginaPes * 50}`);
+  const mostrados = Math.min(n, (paginaPes + 1) * 50);
+  info.textContent = `${fmt.format(n)} pesquisadores${q ? ` com "${q}" no nome ou na instituição` : " no recorte"}; mostrando ${fmt.format(mostrados)}, de quem mais publicou para quem menos.`;
+  const corpo = rs.map((r) => `<tr><td><a href="https://openalex.org/${html(r.autor_id)}" target="_blank" rel="noopener">${html(r.autor)}</a>${r.homonimo ? " *" : ""}</td>
+      <td>${html(r.inst ?? "")}</td><td class="num">${fmt.format(r.n)}</td><td class="num">${fmt.format(r.cit ?? 0)}</td>
+      <td>${r.a0 === r.a1 ? r.a0 : `${r.a0} a ${r.a1}`}</td>
+      <td>${r.orcid ? `<a href="https://orcid.org/${html(r.orcid)}" target="_blank" rel="noopener">${html(r.orcid)}</a>` : ""}</td></tr>`).join("");
+  const tbody = tab.querySelector("tbody");
+  tbody.innerHTML = mais ? tbody.innerHTML + corpo : corpo;
+  tab.hidden = n === 0;
+  $("mais-pes").hidden = mostrados >= n;
+}
 
 // Patentes: pedidos de patente agrícola do INPI (BADEPI) com depositante no Brasil.
 let temPatentes = false;
