@@ -4,11 +4,12 @@
 
 import { html, abrirBase, nome, RAIZ } from "./base.js";
 import { prepararNumeros } from "./numeros.js";
-import { interpretar, responder, prepararInstituicoes, EXEMPLOS, AJUDA } from "./assistente.js";
+import { interpretar, responder, semItem, tipoDaPergunta, prepararInstituicoes, EXEMPLOS, AJUDA } from "./assistente.js";
 
 const SUGESTOES = [
   "Quantos artigos sobre soja foram publicados em 2024?",
   "Quais instituições mais publicam sobre café em Minas Gerais?",
+  "Quem são os autores da Embrapa que mais publicam sobre soja?",
   "Como evoluiu a pesquisa sobre mandioca no Nordeste?",
   "O que se pesquisou sobre ferrugem do café?",
   "Quantas patentes de café foram pedidas desde 2015?",
@@ -20,10 +21,10 @@ document.body.insertAdjacentHTML("beforeend", `
 <aside class="chat-gaveta" id="chat-gaveta" hidden aria-label="Pergunte ao Atlas">
   <header><h3>Pergunte ao Atlas</h3><button class="chat-x" id="chat-x" type="button" aria-label="Fechar">×</button></header>
   <div class="convo chat-convo" id="chat-convo" aria-live="polite">
-    <div class="msg a"><p>Pergunte sobre a pesquisa agrícola brasileira: artigos, produtos, estados, instituições, periódicos, citações, patentes ou editais. As respostas saem direto da base do Atlas, com a fonte de cada número.</p>
+    <div class="msg a"><p>Pergunte sobre a pesquisa agrícola brasileira: artigos, produtos, estados, instituições, autores, periódicos, citações, patentes ou editais. As respostas saem direto da base do Atlas, com a fonte de cada número.</p>
       <div class="sugestoes">${SUGESTOES.map((s) => `<button type="button">${html(s)}</button>`).join("")}</div></div>
   </div>
-  <p class="chat-dica">Assistente próprio do Atlas, sem inteligência artificial: entende a pergunta por palavras-chave e sinônimos. <button type="button" class="link-botao" id="chat-limpar">Limpar</button></p>
+  <p class="chat-dica">Assistente próprio do Atlas, sem inteligência artificial: entende a pergunta por palavras-chave e sinônimos. Se entender errado, clique no × do item no “Entendi” para refazer sem ele. <button type="button" class="link-botao" id="chat-limpar">Limpar</button></p>
   <form id="chat-form"><input id="chat-q" type="text" placeholder="Sua pergunta" autocomplete="off" aria-label="Sua pergunta"><button type="submit" id="chat-enviar">Enviar</button></form>
 </aside>`);
 
@@ -73,18 +74,19 @@ function acoes(q, r, el) {
   };
 }
 
-export async function perguntar(q) {
+// oPronto: pergunta já interpretada (quando a pessoa tira um item do "Entendi"); rotulo: o que aparece no balão dela.
+export async function perguntar(q, oPronto = null, rotulo = null) {
   q = String(q || "").trim();
   if (!q) return;
   abrirChat();
   $("chat-enviar").disabled = true;
-  const pq = document.createElement("p"); pq.textContent = q;
+  const pq = document.createElement("p"); pq.textContent = rotulo || q;
   bolha("q", pq);
   const a = bolha("a espera", `<p>${pronta ? "Contando na base..." : "Abrindo a base (só na primeira pergunta)..."}</p>`);
   try {
     await preparar();
     a.innerHTML = "<p>Contando na base...</p>";
-    const r = q.length < 3 ? { html: "<p>Escreva uma pergunta sobre a pesquisa agrícola.</p>" } : await responder(interpretar(q));
+    const r = q.length < 3 ? { html: "<p>Escreva uma pergunta sobre a pesquisa agrícola.</p>" } : await responder(oPronto || interpretar(q));
     a.classList.remove("espera");
     if (!r) {
       a.innerHTML = `<p>Não entendi a pergunta. ${html(AJUDA)} Tente, por exemplo:</p>
@@ -93,6 +95,7 @@ export async function perguntar(q) {
     } else {
       a.innerHTML = r.html + (r.fonte ? `<p class="fonte-resp">Fonte: ${html(r.fonte)}.</p>` : "");
       acoes(q, r, a);
+      a._pergunta = { q, o: r.o };
     }
   } catch (e) {
     console.error(e);
@@ -116,10 +119,25 @@ addEventListener("keydown", (e) => { if (e.key === "Escape" && !gaveta.hidden) f
 $("chat-form").onsubmit = (e) => { e.preventDefault(); const q = $("chat-q").value; $("chat-q").value = ""; perguntar(q); };
 // Qualquer elemento com data-pergunta abre o chat com essa pergunta (ex.: botões das páginas em números).
 document.addEventListener("click", (e) => {
+  // "×" num item do "Entendi": refaz a mesma pergunta sem ele
+  const x = e.target.closest(".entendi [data-tirar]");
+  const msg = x?.closest(".msg");
+  if (x && msg?._pergunta?.o) {
+    const item = x.parentElement.firstChild.textContent;
+    perguntar(msg._pergunta.q, semItem(msg._pergunta.o, x.dataset.tirar), `${msg._pergunta.q} (sem ${item})`);
+    return;
+  }
   const el = e.target.closest("[data-pergunta]");
   if (el) { e.preventDefault(); perguntar(el.dataset.pergunta); }
 });
 window.atlasPerguntar = perguntar;
+// para a bateria de perguntas de teste (testes/assistente): só lê a pergunta, sem consultar a base
+window.atlasInterpretar = async (q) => {
+  await preparar();
+  const o = interpretar(q);
+  return { tipo: tipoDaPergunta(o), inst: o.inst?.nome ?? null, produtos: o.produtos, ufs: o.ufs, regiao: o.regiao, bioma: o.bioma,
+    pessoa: o.pessoa?.texto ?? null, termos: o.termos.filter((g) => !g.produto).map((g) => g.pt), anos: o.anos };
+};
 // Na capa, o botão do canto só aparece depois que o campo de pergunta do topo sai de vista.
 const campoCapa = document.getElementById("capa-pergunta");
 if (campoCapa && "IntersectionObserver" in window) {

@@ -29,7 +29,9 @@ if erros:
     sys.exit("Base não atualizada:\n  " + "\n  ".join(erros))
 
 for ano in r_nova["anos"]:
-    for prefixo in ("artigos", "artigo_instituicao"):
+    for prefixo in ("artigos", "artigo_instituicao", "artigo_autor"):
+        if prefixo == "artigo_autor" and not (nova / f"{prefixo}_{ano}.csv.gz").exists():
+            continue
         shutil.copy2(nova / f"{prefixo}_{ano}.csv.gz", base / f"{prefixo}_{ano}.csv.gz")
 r_base["filtro"] = r_nova.get("filtro", r_base.get("filtro"))
 r_base["anos"] = dict(sorted({**r_base["anos"], **r_nova["anos"]}.items()))

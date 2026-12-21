@@ -1,0 +1,2862 @@
+[
+ {
+  "q": "Quantos artigos sobre soja foram publicados em 2015?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "soja"
+   ],
+   "anos": [
+    2015,
+    2015
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre soja em Minas Gerais?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "soja"
+   ],
+   "ufs": [
+    "MG"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre soja no Nordeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "soja"
+   ],
+   "regiao": "Nordeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre soja?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "soja"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de soja foram pedidas desde 2015?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "soja"
+   ],
+   "anos": [
+    2015,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre soja em Minas Gerais?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "soja"
+   ],
+   "ufs": [
+    "MG"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da Embrapa sobre soja?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "soja"
+   ],
+   "inst": "Embrapa"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre soja?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "soja"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam soja?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "soja"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre soja tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "soja"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da Embrapa mais publicaram sobre soja?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "soja"
+   ],
+   "inst": "Embrapa"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre milho foram publicados em 2016?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "milho"
+   ],
+   "anos": [
+    2016,
+    2016
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre milho em Bahia?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "milho"
+   ],
+   "ufs": [
+    "BA"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre milho no Sul?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "milho"
+   ],
+   "regiao": "Sul"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre milho?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "milho"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de milho foram pedidas desde 2016?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "milho"
+   ],
+   "anos": [
+    2016,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre milho em Bahia?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "milho"
+   ],
+   "ufs": [
+    "BA"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da UFV sobre milho?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "milho"
+   ],
+   "inst": "Universidade Federal de Viçosa"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre milho?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "milho"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam milho?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "milho"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre milho tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "milho"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da UFV mais publicaram sobre milho?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "milho"
+   ],
+   "inst": "Universidade Federal de Viçosa"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre café foram publicados em 2017?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "cafe"
+   ],
+   "anos": [
+    2017,
+    2017
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre café em Paraná?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "cafe"
+   ],
+   "ufs": [
+    "PR"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre café no Norte?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "cafe"
+   ],
+   "regiao": "Norte"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre café?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "cafe"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de café foram pedidas desde 2017?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "cafe"
+   ],
+   "anos": [
+    2017,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre café em Paraná?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "cafe"
+   ],
+   "ufs": [
+    "PR"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da USP sobre café?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "cafe"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre café?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "cafe"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam café?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "cafe"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre café tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "cafe"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da USP mais publicaram sobre café?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "cafe"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre cana foram publicados em 2018?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "cana-de-acucar"
+   ],
+   "anos": [
+    2018,
+    2018
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre cana em Rio Grande do Sul?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "cana-de-acucar"
+   ],
+   "ufs": [
+    "RS"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre cana no Centro-Oeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "cana-de-acucar"
+   ],
+   "regiao": "Centro-Oeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre cana?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "cana-de-acucar"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de cana foram pedidas desde 2018?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "cana-de-acucar"
+   ],
+   "anos": [
+    2018,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre cana em Rio Grande do Sul?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "cana-de-acucar"
+   ],
+   "ufs": [
+    "RS"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da UFLA sobre cana?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "cana-de-acucar"
+   ],
+   "inst": "Universidade Federal de Lavras"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre cana?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "cana-de-acucar"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam cana?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "cana-de-acucar"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre cana tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "cana-de-acucar"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da UFLA mais publicaram sobre cana?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "cana-de-acucar"
+   ],
+   "inst": "Universidade Federal de Lavras"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre feijão foram publicados em 2019?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "feijao"
+   ],
+   "anos": [
+    2019,
+    2019
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre feijão em Pará?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "feijao"
+   ],
+   "ufs": [
+    "PA"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre feijão no Sudeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "feijao"
+   ],
+   "regiao": "Sudeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre feijão?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "feijao"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de feijão foram pedidas desde 2019?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "feijao"
+   ],
+   "anos": [
+    2019,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre feijão em Pará?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "feijao"
+   ],
+   "ufs": [
+    "PA"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da Esalq sobre feijão?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "feijao"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre feijão?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "feijao"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam feijão?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "feijao"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre feijão tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "feijao"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da Esalq mais publicaram sobre feijão?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "feijao"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre mandioca foram publicados em 2020?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "mandioca"
+   ],
+   "anos": [
+    2020,
+    2020
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre mandioca em Goiás?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "mandioca"
+   ],
+   "ufs": [
+    "GO"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre mandioca no Nordeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "mandioca"
+   ],
+   "regiao": "Nordeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre mandioca?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "mandioca"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de mandioca foram pedidas desde 2020?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "mandioca"
+   ],
+   "anos": [
+    2020,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre mandioca em Goiás?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "mandioca"
+   ],
+   "ufs": [
+    "GO"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da UFPR sobre mandioca?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "mandioca"
+   ],
+   "inst": "Universidade Federal do Paraná"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre mandioca?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "mandioca"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam mandioca?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "mandioca"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre mandioca tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "mandioca"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da UFPR mais publicaram sobre mandioca?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "mandioca"
+   ],
+   "inst": "Universidade Federal do Paraná"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre leite foram publicados em 2021?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "leite"
+   ],
+   "anos": [
+    2021,
+    2021
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre leite em São Paulo?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "leite"
+   ],
+   "ufs": [
+    "SP"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre leite no Sul?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "leite"
+   ],
+   "regiao": "Sul"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre leite?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "leite"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de leite foram pedidas desde 2021?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "leite"
+   ],
+   "anos": [
+    2021,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre leite em São Paulo?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "leite"
+   ],
+   "ufs": [
+    "SP"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da Embrapa sobre leite?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "leite"
+   ],
+   "inst": "Embrapa"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre leite?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "leite"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam leite?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "leite"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre leite tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "leite"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da Embrapa mais publicaram sobre leite?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "leite"
+   ],
+   "inst": "Embrapa"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre eucalipto foram publicados em 2022?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "eucalipto"
+   ],
+   "anos": [
+    2022,
+    2022
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre eucalipto em Mato Grosso?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "eucalipto"
+   ],
+   "ufs": [
+    "MT"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre eucalipto no Norte?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "eucalipto"
+   ],
+   "regiao": "Norte"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre eucalipto?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "eucalipto"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de eucalipto foram pedidas desde 2022?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "eucalipto"
+   ],
+   "anos": [
+    2022,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre eucalipto em Mato Grosso?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "eucalipto"
+   ],
+   "ufs": [
+    "MT"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da UFV sobre eucalipto?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "eucalipto"
+   ],
+   "inst": "Universidade Federal de Viçosa"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre eucalipto?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "eucalipto"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam eucalipto?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "eucalipto"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre eucalipto tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "eucalipto"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da UFV mais publicaram sobre eucalipto?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "eucalipto"
+   ],
+   "inst": "Universidade Federal de Viçosa"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre arroz foram publicados em 2023?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "arroz"
+   ],
+   "anos": [
+    2023,
+    2023
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre arroz em Pernambuco?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "arroz"
+   ],
+   "ufs": [
+    "PE"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre arroz no Centro-Oeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "arroz"
+   ],
+   "regiao": "Centro-Oeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre arroz?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "arroz"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de arroz foram pedidas desde 2023?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "arroz"
+   ],
+   "anos": [
+    2023,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre arroz em Pernambuco?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "arroz"
+   ],
+   "ufs": [
+    "PE"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da USP sobre arroz?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "arroz"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre arroz?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "arroz"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam arroz?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "arroz"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre arroz tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "arroz"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da USP mais publicaram sobre arroz?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "arroz"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre trigo foram publicados em 2024?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "trigo"
+   ],
+   "anos": [
+    2024,
+    2024
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre trigo em Santa Catarina?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "trigo"
+   ],
+   "ufs": [
+    "SC"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre trigo no Sudeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "trigo"
+   ],
+   "regiao": "Sudeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre trigo?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "trigo"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de trigo foram pedidas desde 2024?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "trigo"
+   ],
+   "anos": [
+    2024,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre trigo em Santa Catarina?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "trigo"
+   ],
+   "ufs": [
+    "SC"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da UFLA sobre trigo?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "trigo"
+   ],
+   "inst": "Universidade Federal de Lavras"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre trigo?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "trigo"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam trigo?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "trigo"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre trigo tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "trigo"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da UFLA mais publicaram sobre trigo?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "trigo"
+   ],
+   "inst": "Universidade Federal de Lavras"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre banana foram publicados em 2015?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "banana"
+   ],
+   "anos": [
+    2015,
+    2015
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre banana em Minas Gerais?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "banana"
+   ],
+   "ufs": [
+    "MG"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre banana no Nordeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "banana"
+   ],
+   "regiao": "Nordeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre banana?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "banana"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de banana foram pedidas desde 2015?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "banana"
+   ],
+   "anos": [
+    2015,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre banana em Minas Gerais?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "banana"
+   ],
+   "ufs": [
+    "MG"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da Esalq sobre banana?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "banana"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre banana?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "banana"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam banana?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "banana"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre banana tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "banana"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da Esalq mais publicaram sobre banana?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "banana"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre uva foram publicados em 2016?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "uva"
+   ],
+   "anos": [
+    2016,
+    2016
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre uva em Bahia?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "uva"
+   ],
+   "ufs": [
+    "BA"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre uva no Sul?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "uva"
+   ],
+   "regiao": "Sul"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre uva?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "uva"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de uva foram pedidas desde 2016?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "uva"
+   ],
+   "anos": [
+    2016,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre uva em Bahia?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "uva"
+   ],
+   "ufs": [
+    "BA"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da UFPR sobre uva?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "uva"
+   ],
+   "inst": "Universidade Federal do Paraná"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre uva?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "uva"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam uva?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "uva"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre uva tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "uva"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da UFPR mais publicaram sobre uva?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "uva"
+   ],
+   "inst": "Universidade Federal do Paraná"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre cacau foram publicados em 2017?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "cacau"
+   ],
+   "anos": [
+    2017,
+    2017
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre cacau em Paraná?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "cacau"
+   ],
+   "ufs": [
+    "PR"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre cacau no Norte?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "cacau"
+   ],
+   "regiao": "Norte"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre cacau?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "cacau"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de cacau foram pedidas desde 2017?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "cacau"
+   ],
+   "anos": [
+    2017,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre cacau em Paraná?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "cacau"
+   ],
+   "ufs": [
+    "PR"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da Embrapa sobre cacau?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "cacau"
+   ],
+   "inst": "Embrapa"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre cacau?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "cacau"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam cacau?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "cacau"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre cacau tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "cacau"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da Embrapa mais publicaram sobre cacau?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "cacau"
+   ],
+   "inst": "Embrapa"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre algodão foram publicados em 2018?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "algodao"
+   ],
+   "anos": [
+    2018,
+    2018
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre algodão em Rio Grande do Sul?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "algodao"
+   ],
+   "ufs": [
+    "RS"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre algodão no Centro-Oeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "algodao"
+   ],
+   "regiao": "Centro-Oeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre algodão?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "algodao"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de algodão foram pedidas desde 2018?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "algodao"
+   ],
+   "anos": [
+    2018,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre algodão em Rio Grande do Sul?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "algodao"
+   ],
+   "ufs": [
+    "RS"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da UFV sobre algodão?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "algodao"
+   ],
+   "inst": "Universidade Federal de Viçosa"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre algodão?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "algodao"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam algodão?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "algodao"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre algodão tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "algodao"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da UFV mais publicaram sobre algodão?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "algodao"
+   ],
+   "inst": "Universidade Federal de Viçosa"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre tomate foram publicados em 2019?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "tomate"
+   ],
+   "anos": [
+    2019,
+    2019
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre tomate em Pará?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "tomate"
+   ],
+   "ufs": [
+    "PA"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre tomate no Sudeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "tomate"
+   ],
+   "regiao": "Sudeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre tomate?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "tomate"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de tomate foram pedidas desde 2019?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "tomate"
+   ],
+   "anos": [
+    2019,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre tomate em Pará?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "tomate"
+   ],
+   "ufs": [
+    "PA"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da USP sobre tomate?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "tomate"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre tomate?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "tomate"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam tomate?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "tomate"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre tomate tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "tomate"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da USP mais publicaram sobre tomate?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "tomate"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre gado foram publicados em 2020?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "bovinos"
+   ],
+   "anos": [
+    2020,
+    2020
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre gado em Goiás?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "bovinos"
+   ],
+   "ufs": [
+    "GO"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre gado no Nordeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "bovinos"
+   ],
+   "regiao": "Nordeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre gado?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "bovinos"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de gado foram pedidas desde 2020?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "bovinos"
+   ],
+   "anos": [
+    2020,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre gado em Goiás?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "bovinos"
+   ],
+   "ufs": [
+    "GO"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da UFLA sobre gado?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "bovinos"
+   ],
+   "inst": "Universidade Federal de Lavras"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre gado?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "bovinos"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam gado?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "bovinos"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre gado tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "bovinos"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da UFLA mais publicaram sobre gado?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "bovinos"
+   ],
+   "inst": "Universidade Federal de Lavras"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre suínos foram publicados em 2021?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "suinos"
+   ],
+   "anos": [
+    2021,
+    2021
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre suínos em São Paulo?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "suinos"
+   ],
+   "ufs": [
+    "SP"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre suínos no Sul?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "suinos"
+   ],
+   "regiao": "Sul"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre suínos?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "suinos"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de suínos foram pedidas desde 2021?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "suinos"
+   ],
+   "anos": [
+    2021,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre suínos em São Paulo?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "suinos"
+   ],
+   "ufs": [
+    "SP"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da Esalq sobre suínos?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "suinos"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre suínos?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "suinos"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam suínos?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "suinos"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre suínos tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "suinos"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da Esalq mais publicaram sobre suínos?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "suinos"
+   ],
+   "inst": "Universidade de São Paulo"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre frango foram publicados em 2022?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "frango"
+   ],
+   "anos": [
+    2022,
+    2022
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre frango em Mato Grosso?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "frango"
+   ],
+   "ufs": [
+    "MT"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre frango no Norte?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "frango"
+   ],
+   "regiao": "Norte"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre frango?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "frango"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de frango foram pedidas desde 2022?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "frango"
+   ],
+   "anos": [
+    2022,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre frango em Mato Grosso?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "frango"
+   ],
+   "ufs": [
+    "MT"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da UFPR sobre frango?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "frango"
+   ],
+   "inst": "Universidade Federal do Paraná"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre frango?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "frango"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam frango?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "frango"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre frango tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "frango"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da UFPR mais publicaram sobre frango?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "frango"
+   ],
+   "inst": "Universidade Federal do Paraná"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre açaí foram publicados em 2023?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "acai"
+   ],
+   "anos": [
+    2023,
+    2023
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre açaí em Pernambuco?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "acai"
+   ],
+   "ufs": [
+    "PE"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre açaí no Centro-Oeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "acai"
+   ],
+   "regiao": "Centro-Oeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre açaí?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "acai"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de açaí foram pedidas desde 2023?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "acai"
+   ],
+   "anos": [
+    2023,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre açaí em Pernambuco?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "acai"
+   ],
+   "ufs": [
+    "PE"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da Embrapa sobre açaí?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "acai"
+   ],
+   "inst": "Embrapa"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre açaí?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "acai"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam açaí?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "acai"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre açaí tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "acai"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da Embrapa mais publicaram sobre açaí?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "acai"
+   ],
+   "inst": "Embrapa"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre laranja foram publicados em 2024?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "citros"
+   ],
+   "anos": [
+    2024,
+    2024
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre laranja em Santa Catarina?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "citros"
+   ],
+   "ufs": [
+    "SC"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre laranja no Sudeste?",
+  "esperado": {
+   "tipo": "evolução",
+   "produtos": [
+    "citros"
+   ],
+   "regiao": "Sudeste"
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados sobre laranja?",
+  "esperado": {
+   "tipo": "mais citados",
+   "produtos": [
+    "citros"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantas patentes de laranja foram pedidas desde 2024?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "citros"
+   ],
+   "anos": [
+    2024,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Quem são os pesquisadores que mais publicam sobre laranja em Santa Catarina?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "citros"
+   ],
+   "ufs": [
+    "SC"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos da UFV sobre laranja?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "citros"
+   ],
+   "inst": "Universidade Federal de Viçosa"
+  }
+ },
+ {
+  "q": "Quais periódicos publicam mais sobre laranja?",
+  "esperado": {
+   "tipo": "periódicos",
+   "produtos": [
+    "citros"
+   ]
+  }
+ },
+ {
+  "q": "Que estados mais pesquisam laranja?",
+  "esperado": {
+   "tipo": "estados",
+   "produtos": [
+    "citros"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre laranja tem coautoria estrangeira?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "citros"
+   ]
+  }
+ },
+ {
+  "q": "Quais autores da UFV mais publicaram sobre laranja?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "citros"
+   ],
+   "inst": "Universidade Federal de Viçosa"
+  }
+ },
+ {
+  "q": "O que se pesquisou sobre ferrugem do café?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "cafe"
+   ],
+   "inst": null,
+   "termos": [
+    "ferrugem"
+   ]
+  }
+ },
+ {
+  "q": "Quais instituições mais publicam sobre café em Minas Gerais?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "cafe"
+   ],
+   "ufs": [
+    "MG"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Café Brasil tem patente?",
+  "esperado": {
+   "tipo": "patentes",
+   "produtos": [
+    "cafe"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantos artigos sobre café no Brasil?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "cafe"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "A embrapa tem patente neste recorte?",
+  "esperado": {
+   "tipo": "patentes",
+   "inst": "Embrapa"
+  }
+ },
+ {
+  "q": "Quantos artigos da Embrapa sobre soja?",
+  "esperado": {
+   "tipo": "artigos",
+   "inst": "Embrapa",
+   "produtos": [
+    "soja"
+   ]
+  }
+ },
+ {
+  "q": "Embrapa Soja publicou quantos artigos?",
+  "esperado": {
+   "tipo": "artigos",
+   "inst": "Embrapa Soja",
+   "produtos": []
+  }
+ },
+ {
+  "q": "Quais unidades da Embrapa mais publicam sobre café?",
+  "esperado": {
+   "tipo": "unidades",
+   "inst": "Embrapa",
+   "produtos": [
+    "cafe"
+   ]
+  }
+ },
+ {
+  "q": "Com quem a UFLA mais publica?",
+  "esperado": {
+   "tipo": "parceiros",
+   "inst": "Universidade Federal de Lavras"
+  }
+ },
+ {
+  "q": "A UFV tem patentes?",
+  "esperado": {
+   "tipo": "patentes",
+   "inst": "Universidade Federal de Viçosa"
+  }
+ },
+ {
+  "q": "Patentes da Semeato",
+  "esperado": {
+   "tipo": "patentes",
+   "inst": "Semeato S/A Indústria e Comércio"
+  }
+ },
+ {
+  "q": "quem foi o autor da embrapa que mais publicou sobre soja?",
+  "esperado": {
+   "tipo": "autores",
+   "inst": "Embrapa",
+   "produtos": [
+    "soja"
+   ]
+  }
+ },
+ {
+  "q": "O que Tiago Olivoto publicou?",
+  "esperado": {
+   "tipo": "artigos da pessoa",
+   "pessoa": "Tiago Olivoto"
+  }
+ },
+ {
+  "q": "Quantos artigos de Mariangela Hungria sobre soja?",
+  "esperado": {
+   "tipo": "artigos da pessoa",
+   "pessoa": "Mariangela Hungria",
+   "produtos": [
+    "soja"
+   ]
+  }
+ },
+ {
+  "q": "Quais os artigos mais citados de Hans Raj Gheyi?",
+  "esperado": {
+   "tipo": "artigos da pessoa",
+   "pessoa": "Hans Raj Gheyi"
+  }
+ },
+ {
+  "q": "Quais pesquisadoras mais publicam sobre leite em Minas Gerais?",
+  "esperado": {
+   "tipo": "autores",
+   "produtos": [
+    "leite"
+   ],
+   "ufs": [
+    "MG"
+   ]
+  }
+ },
+ {
+  "q": "Quantos artigos sobre soja em Mato Grosso do Sul?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "soja"
+   ],
+   "ufs": [
+    "MS"
+   ],
+   "pessoa": null
+  }
+ },
+ {
+  "q": "Quantos artigos sobre milho no Rio Grande do Norte?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "milho"
+   ],
+   "ufs": [
+    "RN"
+   ],
+   "regiao": null
+  }
+ },
+ {
+  "q": "Pesquisa sobre cacau no Pará e na Bahia",
+  "esperado": {
+   "tipo": "comparação",
+   "produtos": [
+    "cacau"
+   ],
+   "ufs": [
+    "PA",
+    "BA"
+   ]
+  }
+ },
+ {
+  "q": "O que se estudou sobre integração lavoura-pecuária no Cerrado?",
+  "esperado": {
+   "tipo": "artigos",
+   "bioma": "Cerrado"
+  }
+ },
+ {
+  "q": "Artigos sobre seca na Caatinga",
+  "esperado": {
+   "tipo": "artigos",
+   "bioma": "Caatinga",
+   "termos": [
+    "seca"
+   ]
+  }
+ },
+ {
+  "q": "Como evoluiu a pesquisa sobre irrigação nos últimos 5 anos?",
+  "esperado": {
+   "tipo": "evolução",
+   "termos": [
+    "irrigacao"
+   ],
+   "anos": [
+    2021,
+    2025
+   ]
+  }
+ },
+ {
+  "q": "Em que ano houve mais artigos sobre eucalipto?",
+  "esperado": {
+   "tipo": "ano de pico",
+   "produtos": [
+    "eucalipto"
+   ]
+  }
+ },
+ {
+  "q": "Quais produtos são mais estudados no Nordeste?",
+  "esperado": {
+   "tipo": "produtos",
+   "regiao": "Nordeste",
+   "produtos": []
+  }
+ },
+ {
+  "q": "Quais produtos menos estudados na Bahia?",
+  "esperado": {
+   "tipo": "produtos",
+   "ufs": [
+    "BA"
+   ]
+  }
+ },
+ {
+  "q": "Quanto da pesquisa sobre café está em acesso aberto?",
+  "esperado": {
+   "tipo": "acesso aberto",
+   "produtos": [
+    "cafe"
+   ]
+  }
+ },
+ {
+  "q": "Tem edital aberto para pesquisa agrícola?",
+  "esperado": {
+   "tipo": "editais"
+  }
+ },
+ {
+  "q": "Qual o preço da soja hoje?",
+  "esperado": {
+   "tipo": "fora"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre boi em Goiás?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "bovinos"
+   ],
+   "ufs": [
+    "GO"
+   ]
+  }
+ },
+ {
+  "q": "Artigos sobre broca do café em Minas Gerais",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "cafe"
+   ],
+   "ufs": [
+    "MG"
+   ]
+  }
+ },
+ {
+  "q": "Quantos artigos da Universidade de São Paulo sobre cana?",
+  "esperado": {
+   "tipo": "artigos",
+   "inst": "Universidade de São Paulo",
+   "produtos": [
+    "cana-de-acucar"
+   ]
+  }
+ },
+ {
+  "q": "Quais instituições de São Paulo mais publicam sobre laranja?",
+  "esperado": {
+   "tipo": "instituições",
+   "ufs": [
+    "SP"
+   ],
+   "produtos": [
+    "citros"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quem publica sobre mandioca no Nordeste?",
+  "esperado": {
+   "tipo": "instituições",
+   "produtos": [
+    "mandioca"
+   ],
+   "regiao": "Nordeste"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre soja entre 2018 e 2022?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "soja"
+   ],
+   "anos": [
+    2018,
+    2022
+   ]
+  }
+ },
+ {
+  "q": "Pesquisas sobre bem-estar de bovinos leiteiros",
+  "esperado": {
+   "tipo": "artigos",
+   "inst": null
+  }
+ },
+ {
+  "q": "Quais países mais colaboram com a pesquisa sobre soja?",
+  "esperado": {
+   "tipo": "coautoria estrangeira",
+   "produtos": [
+    "soja"
+   ]
+  }
+ },
+ {
+  "q": "Quantos artigos sobre açaí na Amazônia?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "acai"
+   ],
+   "bioma": "Amazônia"
+  }
+ },
+ {
+  "q": "Quantos artigos sobre trigo em Santa Catarina?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "trigo"
+   ],
+   "ufs": [
+    "SC"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantos artigos sobre leite em São Paulo?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "leite"
+   ],
+   "ufs": [
+    "SP"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantos artigos sobre milho no Espírito Santo?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "milho"
+   ],
+   "ufs": [
+    "ES"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "Quantos artigos sobre arroz no Rio de Janeiro?",
+  "esperado": {
+   "tipo": "artigos",
+   "produtos": [
+    "arroz"
+   ],
+   "ufs": [
+    "RJ"
+   ],
+   "inst": null
+  }
+ },
+ {
+  "q": "O que Marco Antonio Nogueira publicou sobre soja?",
+  "esperado": {
+   "tipo": "artigos da pessoa",
+   "pessoa": "Marco Antonio Nogueira",
+   "inst": null,
+   "produtos": [
+    "soja"
+   ]
+  }
+ },
+ {
+  "q": "Quantas patentes da Jacto?",
+  "esperado": {
+   "tipo": "patentes",
+   "inst": "MÁQUINAS AGRÍCOLAS JACTO"
+  }
+ },
+ {
+  "q": "Pesquisa sobre plantar milho em alta densidade",
+  "esperado": {
+   "tipo": "artigos",
+   "inst": null,
+   "produtos": [
+    "milho"
+   ]
+  }
+ },
+ {
+  "q": "Quantos artigos sobre caju em Fortaleza?",
+  "esperado": {
+   "tipo": "artigos",
+   "inst": null,
+   "produtos": [
+    "caju"
+   ]
+  }
+ },
+ {
+  "q": "O que a Embrapa pesquisou sobre ferrugem?",
+  "esperado": {
+   "tipo": "artigos",
+   "inst": "Embrapa",
+   "termos": [
+    "ferrugem"
+   ]
+  }
+ }
+]

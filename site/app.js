@@ -324,13 +324,13 @@ async function desenharMapa() {
     const fonte = rebanho ? "efetivo médio de cabeças, IBGE (PPM)" : "valor da produção somado, IBGE (PAM, PPM ou PEVS)";
     legenda = `${rebanho ? "Rebanho" : "Valor da produção"} de ${html(nome(estado.produto).toLowerCase())} por UF, ${periodo} (escala de raiz quadrada)`;
     rotuloN = (n) => valorTxt(n, rebanho);
-    nota = `Produção: ${fonte}, em reais correntes. A lista compara a participação de cada UF na produção com a participação nos artigos (UF de origem dos autores).`;
+    nota = `Produção: ${fonte}, em reais correntes. A lista compara a participação de cada UF na produção com a participação nos artigos (UF de origem dos autores). A produção indica uma demanda potencial por pesquisa, não mostra se a pesquisa atendeu essa demanda.`;
   } else if (papel === "patentes") {
     dados = await linhas(`select uf, count(*)::int n from (select unnest(ufs) uf from pt ${ondeP("uf")}) group by uf`);
     [{ total }] = await linhas(`select count(*)::int total from pt ${ondeP("uf")} and ufs is not null`);
     legenda = "Pedidos de patente agrícola por UF do depositante (escala de raiz quadrada)";
     rotuloN = (n) => `${fmt.format(n)} pedidos`;
-    nota = "Patentes: UF dos depositantes com endereço no Brasil (INPI). Um pedido conta em cada UF dos seus depositantes.";
+    nota = "Patentes: UF dos depositantes com endereço no Brasil (INPI). Um pedido conta em cada UF dos seus depositantes. Pedido de patente não é, sozinho, prova de inovação em uso nem de impacto.";
   } else {
     const col = papel === "origem" ? "uf_origem" : "uf_aplicacao";
     dados = await linhas(`select uf, count(*)::int n from (select unnest(${col}) uf from a ${ondeA("uf")}) group by uf`);
@@ -338,8 +338,8 @@ async function desenharMapa() {
     legenda = "Artigos por UF (escala de raiz quadrada)";
     rotuloN = (n) => `${fmt.format(n)} artigos`;
     nota = papel === "origem"
-      ? "Origem: UF das instituições dos autores. Contagem inteira: um artigo conta em cada UF das suas instituições."
-      : "Aplicação: UF, município ou \"Cidade, UF\" citados no título ou no resumo. Só cerca de um quarto dos artigos cita o lugar.";
+      ? "Origem: UF das instituições dos autores. Contagem inteira: um artigo conta em cada UF das suas instituições. Pode ser a sede da instituição, e não o lugar onde a pesquisa foi feita."
+      : "Aplicação: UF, município ou \"Cidade, UF\" citados no título ou no resumo. Só cerca de um quarto dos artigos cita o lugar. Citar um estado não garante que a pesquisa foi feita para ele.";
   }
   const porUf = Object.fromEntries(dados.map((d) => [d.uf, d.n]));
   const max = Math.max(1, ...dados.map((d) => d.n));

@@ -1,6 +1,6 @@
 // Assistente do Pergunte ao Atlas, sem modelo de linguagem: entende a pergunta por palavras-chave e sinônimos
 // (produto, UF, região, bioma, período e o tipo de pergunta) e responde com números da própria base, com a fonte.
-// Para perguntas de assunto, procura os artigos na busca da OpenAlex (títulos, resumos e texto completo).
+// Para perguntas de assunto, procura as palavras no título dos artigos, em português e em inglês (glossario.js).
 
 import { esc, html, nome, linhas, filtro, ANOS, catProdutos, RAIZ } from "./base.js";
 import { produtosNaPergunta, abrirInstituicoes } from "./numeros.js";
@@ -62,7 +62,7 @@ const VAZIAS = new Set(`a o as os um uma uns umas de da do das dos em no na nos 
   revistas citado citados citacoes acesso aberto coautoria estrangeira internacional parceria parcerias colaboracao estado estados
   uf ufs regiao regioes municipio produto produtos cultura culturas cadeia cadeias patente patentes edital editais chamada chamadas
   financiamento fomento consigo possivel existe algum alguma alguns algumas cada todo toda todos todas outro outra outros outras
-  ainda depois antes durante contra apos segundo pesquisadores autores autor publica publicam publicar
+  ainda depois antes durante contra apos segundo pesquisadores autores autor autora autoras pesquisador pesquisadora pesquisadoras cientista cientistas pessoa pessoas publica publicam publicar
   pesquisa pesquisam estuda estudam estudar trata tratar mostram mostrar evoluiu evoluir evoluindo mudou variou aumentou diminuiu
   feito fizeram fez desenvolvido desenvolvidos desenvolveram existentes vem vez vezes caso casos geral principalmente especialmente
   relacionado relacionados relacionada relacionadas ligado ligados ligada ligadas envolvendo envolve envolvem respeito anos uso usos neste nesse recorte filtro filtros unidade unidades quem paises colabora colaboram colaboracao colaboracoes parceiro parceiros parceria parcerias
@@ -93,7 +93,12 @@ export function interpretar(raw) {
   // instituição (antes das UFs: "Universidade de São Paulo" não é a UF São Paulo)
   o.inst = null;
   let melhor = "";
-  for (const e of INSTITUICOES) for (const c of e.chaves) if (c.length > melhor.length && resto.includes(" " + c + " ")) { melhor = c; o.inst = e; }
+  const nomesGente = nomesProprios(raw).map((n) => " " + norm(n) + " ");
+  for (const e of INSTITUICOES) for (const c of e.chaves) if (c.length > melhor.length && resto.includes(" " + c + " ")) {
+    // apelido de uma palavra de empresa dentro de um nome de pessoa ("Marco Antônio Nogueira") não é a empresa
+    if (!c.includes(" ") && !e.ids.length && nomesGente.some((n) => n.includes(" " + c + " ") && n.trim() !== c)) continue;
+    melhor = c; o.inst = e;
+  }
   if (o.inst) resto = resto.replace(" " + melhor + " ", " ");
   // UFs pelo nome (os mais longos primeiro), pela sigla em maiúsculas e pelo gentílico
   for (const [s, n] of Object.entries(UFS).sort((a, b) => b[1].length - a[1].length)) {
@@ -114,6 +119,16 @@ export function interpretar(raw) {
     if (re.test(resto)) { o.regiao = r; resto = resto.replace(re, " "); break; }
   }
   for (const [k, b] of Object.entries(BIOMAS)) if (q.includes(" " + k + " ")) { o.bioma = b; break; }
+  // nome de pessoa: duas ou mais palavras com inicial maiúscula que não são UF, instituição, produto nem bioma
+  o.pessoa = null;
+  for (const cand of nomesProprios(raw)) {
+    const k = norm(cand);
+    if (!resto.includes(" " + k + " ")) continue; // já virou UF ou instituição
+    if (Object.keys(BIOMAS).some((b) => k.includes(b)) || produtosNaPergunta(cand).length) continue;
+    o.pessoa = { texto: cand, chave: k };
+    resto = resto.replace(" " + k + " ", " ");
+    break;
+  }
   o.anos = intervalo(q);
   resto = resto.replace(/\b(19|20)\d{2}\b/g, " ");
   o.produtos = produtosNaPergunta(raw);
@@ -126,6 +141,7 @@ export function interpretar(raw) {
   o.fora = t(/\b(preco|precos|cotacao|cotacoes|bolsa|dolar|previsao do tempo|vai chover|quanto custa|onde (comprar|vender))\b/);
   o.financiamento = t(/\b(edita(l|is)|chamadas?|financiamento|financiar|fomento|bolsas? de|captar recursos|recursos para)\b/);
   o.patentes = t(/\b(patentes?|inpi|propriedade intelectual|depositantes?|pedidos? de patente)\b/);
+  o.autores = !!o.pessoa || t(/\b(autor(a|es|as)?|pesquisador(a|es|as)?|cientistas?|pessoas?)\b/);
   o.instituicoes = t(/\b(instituic|universidades|quem (mais )?(publica|pesquisa|estuda)|centros? de pesquisa|grupos? de pesquisa|unidades|parceir|com quem|junto com)/);
   o.recorteDaPagina = t(/\b(neste|nesse|deste|desse|no|do) (recorte|filtro)/);
   o.periodicos = t(/\b(periodicos?|revistas?|journals?|onde (se )?(publica|publicam))\b/);
@@ -145,9 +161,30 @@ export function interpretar(raw) {
   // grafia original das palavras, para mostrar na resposta
   o.orig = {};
   for (const w of raw.toLowerCase().split(/[^\p{L}\p{N}]+/u)) if (w) o.orig[norm(w)] = w;
-  o.numerica = o.contagem || o.comparar || o.evolucao || o.pico || o.instituicoes || o.periodicos || o.citados || o.internacional
+  o.numerica = o.autores || o.contagem || o.comparar || o.evolucao || o.pico || o.instituicoes || o.periodicos || o.citados || o.internacional
     || o.acesso || o.estados || o.rankProdutos || o.patentes || o.financiamento;
   return o;
+}
+
+// Sequências de palavras com inicial maiúscula (com "de", "da", "dos"... no meio), fora a palavra que abre a frase.
+const LIGA = new Set(["de", "da", "do", "das", "dos", "e"]);
+function nomesProprios(raw) {
+  const ws = raw.replace(/[?!.,;:()"“”]/g, " ").split(/\s+/).filter(Boolean);
+  const saida = [];
+  let atual = [];
+  const fecha = () => {
+    while (atual.length && LIGA.has(atual.at(-1).toLowerCase())) atual.pop();
+    if (atual.filter((w) => !LIGA.has(w.toLowerCase())).length >= 2) saida.push(atual.join(" "));
+    atual = [];
+  };
+  ws.forEach((w, i) => {
+    const maiuscula = /^\p{Lu}[\p{Ll}'’.-]+$|^\p{Lu}\.?$/u.test(w) && !(i === 0 && VAZIAS.has(norm(w)));
+    if (maiuscula && !VAZIAS.has(norm(w)) || maiuscula && atual.length) atual.push(w);
+    else if (atual.length && LIGA.has(w.toLowerCase())) atual.push(w);
+    else fecha();
+  });
+  fecha();
+  return saida.sort((a, b) => b.length - a.length);
 }
 
 // Divide o resto da pergunta em grupos de busca: cada grupo junta o termo em português e as traduções.
@@ -182,12 +219,13 @@ function termosDeAssunto(o) {
 
 // Recorte da resposta: o que a pergunta cita vale mais que os filtros da página.
 export function recorte(o) {
-  const [ini, fim] = o.anos || [filtro.anoIni, filtro.anoFim];
+  const [ini, fim] = o.anos || (o.semPagina ? [ANOS.ini, ANOS.fim] : [filtro.anoIni, filtro.anoFim]);
   return {
     ini: Math.max(ANOS.ini, ini), fim: Math.min(ANOS.fim, fim),
-    produto: o.produtos[0] || filtro.produto, categoria: o.produtos.length ? "" : filtro.categoria,
+    produto: o.produtos[0] || (o.semPagina || o.semProduto ? "" : filtro.produto),
+    categoria: o.produtos.length || o.semPagina || o.semProduto ? "" : filtro.categoria,
     ufs: o.ufs, regiao: o.regiao, bioma: o.bioma, papel: o.aplicacao ? "uf_aplicacao" : "uf_origem",
-    termos: o.termos.filter((g) => !g.produto), orig: o.orig, inst: o.inst,
+    termos: o.termos.filter((g) => !g.produto), orig: o.orig, inst: o.inst, pessoa: o.pessoa,
   };
 }
 
@@ -201,6 +239,7 @@ export function ondeRecorte(r, extra = {}) {
   if (r.bioma) w.push(`list_contains(biomas, '${esc(r.bioma)}')`);
   for (const g of r.termos || []) w.push(condTitulo(g));
   if (r.inst) w.push(`id in (select id from inst where ${condInst(r.inst)})`);
+  if (r.extra) w.push(r.extra);
   return "where " + w.join(" and ");
 }
 
@@ -273,8 +312,21 @@ const SIGLAS = {
   "Fundação Oswaldo Cruz": ["fiocruz"], "Universidade Federal do Oeste do Pará": ["ufopa"], "Instituto Federal Goiano": ["if goiano"],
 };
 const SUFIXOS = /\b(ltda|s ?a|eireli|me|epp|industria|comercio|e|de|do|da|dos|das|brasil|brazil|the)\b/g;
+const GENERICAS = new Set(`alta jorge antonio robert industrial industrias comissao instituto conselho fundacao amparo nucleo secretaria
+  centro maquinas fabrica implementos implement equipamentos equip pecas insumos quimica reunidas big ecoagricola mineracao america latin
+  vale latina costa agropecuarios agropecuaria canavieira fortaleza brasilia campinas curitiba recife salvador manaus belem goiania`.split(/\s+/));
 const COMUNS = new Set("universidade instituto fundacao empresa companhia centro associacao cooperativa servico secretaria agencia ministerio maquinas implementos industrias agricola agricolas agro".split(" "));
 export let INSTITUICOES = [];
+// Palavra que já tem outro sentido no Atlas (produto, apelido de produto, termo do glossário, UF, bioma, região) não vira
+// apelido de instituição: "café" é o produto, não a empresa Café Brasil. Nomes longos (3 palavras ou mais) passam.
+function reservada(c) {
+  if (c.split(" ").length > 2) return false;
+  if (APELIDOS[c] || GENERICAS.has(c) || TERMOS[c] || TERMOS[c.replace(/s$/, "")] || BIOMAS[c] || GENTILICOS[c] || VAZIAS.has(c)) return true;
+  if (c.includes(" ") ? produtosNaPergunta(c).some((p) => norm(nome(p)).replace(/-/g, " ") === c) : produtosNaPergunta(c).length) return true;
+  if (Object.values(UFS).some((n) => norm(n) === c || !c.includes(" ") && norm(n).split(" ").includes(c))) return true; // "paulo", "santa"
+  if (Object.keys(REGIOES).some((r) => norm(r) === c)) return true;
+  return false;
+}
 // Pelo nome: a OpenAlex dá o mesmo código à sede da Embrapa e a artigos que o Atlas atribuiu a cada unidade.
 const condInst = (e) => (e.nome === "Embrapa" ? "instituicao ilike 'embrapa%'" : e.ids.length ? `instituicao = '${esc(e.nome)}'` : "false");
 let instPreparadas;
@@ -285,9 +337,10 @@ export function prepararInstituicoes() {
   instPreparadas ||= (async () => {
     await abrirInstituicoes();
     const porNome = new Map();
-    const add = (nome, chaves, ids = [], deps = []) => {
+    const add = (nome, chaves, ids = [], deps = [], siglas = []) => {
       const e = porNome.get(nome) || { nome, chaves: new Set(), ids: new Set(), deps: new Set() };
-      chaves.forEach((c) => c && c.length >= 3 && e.chaves.add(c)); ids.forEach((i) => e.ids.add(i)); deps.forEach((d) => e.deps.add(d));
+      chaves.forEach((c) => c && c.length >= 3 && !reservada(c) && e.chaves.add(c));
+      siglas.forEach((c) => c && e.chaves.add(c)); ids.forEach((i) => e.ids.add(i)); deps.forEach((d) => e.deps.add(d));
       porNome.set(nome, e);
     };
     // instituições dos artigos com ao menos 20 artigos
@@ -298,23 +351,24 @@ export function prepararInstituicoes() {
       const n = r.instituicao, ids = r.ids?.toArray?.() ?? r.ids;
       const ch = [norm(n).replace(/-/g, " ").replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim()];
       const par = n.match(/\(([^)]{2,12})\)/); if (par && !/bra[sz]il/i.test(par[1]) && !/\s/.test(par[1])) ch.push(norm(par[1]));
-      (SIGLAS[n] || []).forEach((x) => ch.push(x));
       if (/^embrapa/i.test(n)) embrapa.push(...ids);
-      add(n, ch, ids);
+      add(n, ch, ids, [], SIGLAS[n] || []);
     }
     add("Embrapa", ["embrapa", "empresa brasileira de pesquisa agropecuaria"], embrapa);
     // depositantes de patente (pessoa jurídica com ao menos 3 pedidos), ligados às instituições dos artigos quando dá
     if (await abrirPatentes()) {
-      const ds = await linhas(`select chave, any_value(nome) nome, flatten(list(instituicao_ids)) ids from patdep where chave <> 'pf'
-        group by chave having count(distinct pedido) >= 3`);
+      const ds = await linhas(`select chave, any_value(nome) nome, flatten(list(instituicao_ids)) ids, count(distinct pedido)::int n
+        from patdep where chave <> 'pf' group by chave having count(distinct pedido) >= 3`);
       for (const d of ds) {
         const ids = (d.ids?.toArray?.() ?? d.ids ?? []).filter(Boolean);
         const dono = ids.length && [...porNome.values()].find((e) => ids.some((i) => e.ids.has(i)) && e.nome !== "Embrapa");
         if (d.chave === "00348003") { add("Embrapa", [], [], [d.chave]); continue; }
         if (dono) { add(dono.nome, [], [], [d.chave]); continue; }
         const limpo = norm(d.nome).replace(/[^a-z0-9 ]/g, " ").replace(SUFIXOS, " ").replace(/\s+/g, " ").trim();
-        const primeira = limpo.split(" ")[0];
-        const distinta = primeira && primeira.length >= 4 && !COMUNS.has(primeira) && !TERMOS[primeira] && !VAZIAS.has(primeira);
+        // apelido de uma palavra (a primeira que distingue) só para quem tem muitos pedidos (Semeato, Jacto, Stara)
+        const boa = (w) => w.length >= 4 && !COMUNS.has(w) && !TERMOS[w] && !VAZIAS.has(w) && !GENERICAS.has(w);
+        const primeira = d.n >= 10 ? limpo.split(" ").slice(0, 3).find(boa) : "";
+        const distinta = !!primeira;
         add(d.nome.replace(/\s+(LTDA|S\/?A|S\.A)\.?$/i, "").trim(), [limpo, distinta ? primeira : ""], [], [d.chave]);
       }
     }
@@ -457,6 +511,71 @@ async function respProdutos(o, r) {
     <ol>${rs.map((x) => `<li><b>${html(nome(x.p))}</b>: ${fmt.format(x.n)}</li>`).join("")}</ol>`;
 }
 
+// ---------- autores (só os com afiliação no Brasil; baixados na primeira pergunta sobre autores) ----------
+
+let autoresProntos;
+function abrirAutores() {
+  autoresProntos ||= (async () => {
+    const base = new URL("dados/brasil/", RAIZ).href;
+    await linhas(`create table aa as select * from read_parquet('${base}artigo_autor.parquet')`);
+    await linhas(`create table autores as select * from read_parquet('${base}autores.parquet')`);
+    return true;
+  })().catch((e) => { console.error(e); autoresProntos = null; return false; });
+  return autoresProntos;
+}
+
+const linkAutor = (id, nome) => `<a href="https://openalex.org/${html(id)}" target="_blank" rel="noopener">${html(nome)}</a>`;
+const condInstAutor = (e) => (e.nome === "Embrapa" ? "len(list_filter(instituicoes, x -> x ilike 'embrapa%')) > 0" : `list_contains(instituicoes, '${esc(e.nome)}')`);
+const AVISO_AUTOR = `<p class="nota">Conta por registro de autor da OpenAlex, só com afiliação no Brasil. A OpenAlex às vezes divide uma pessoa em dois registros ou junta homônimos: trate os números como aproximados.</p>`;
+
+// Acha a pessoa citada: nome igual (somando os registros com o mesmo nome) ou, sem isso, todas as palavras do nome.
+async function acharPessoa(p) {
+  const igual = await linhas(`select autor_id, autor, artigos from autores where strip_accents(lower(autor)) = '${esc(p.chave)}' order by artigos desc`);
+  if (igual.length) return { ids: igual.map((x) => x.autor_id), nome: igual[0].autor, registros: igual.length, outros: [] };
+  const ws = p.chave.split(" ").filter((w) => w.length > 2 && !LIGA.has(w));
+  const parecidos = await linhas(`select autor_id, autor, artigos from autores where ${ws.map((w) => `strip_accents(lower(autor)) like '%${esc(w)}%'`).join(" and ")}
+    order by artigos desc limit 4`);
+  if (!parecidos.length) return null;
+  return { ids: [parecidos[0].autor_id], nome: parecidos[0].autor, registros: 1, outros: parecidos.slice(1) };
+}
+
+async function respAutores(o, r) {
+  if (!(await abrirAutores())) return `<p>A lista de autores não carregou agora. Tente de novo em instantes.</p>`;
+  const where = ondeRecorte({ ...r, pessoa: null });
+  if (r.pessoa) {
+    const p = await acharPessoa(r.pessoa);
+    if (!p) return `<p>Não encontrei ${html(r.pessoa.texto)} entre os autores com afiliação no Brasil. Confira a grafia do nome, como aparece nos artigos.</p>`;
+    r.pessoaAchada = p;
+    const ids = p.ids.map((i) => `'${esc(i)}'`).join(",");
+    const sub = `select distinct id from aa where autor_id in (${ids})`;
+    const w = `${where} and id in (${sub})`;
+    const [k, anos, prods, insts] = await Promise.all([contar(w),
+      linhas(`select min(ano)::int i, max(ano)::int f from a ${w}`),
+      linhas(`select p, count(*)::int n from (select unnest(produtos) p from a ${w}) group by p order by n desc limit 3`),
+      linhas(`select i, count(*)::int n from (select unnest(instituicoes) i from aa where autor_id in (${ids}) and id in (select id from a ${w})) group by i order by n desc limit 2`)]);
+    if (!k.n) return `<p>${linkAutor(p.ids[0], p.nome)} não tem artigos ${html(descreve(r))} na base.</p>`;
+    let s = `<p><b>${linkAutor(p.ids[0], p.nome)}</b> assina <b>${fmt.format(k.n)}</b> ${k.n === 1 ? "artigo" : "artigos"} ${html(descreve(r))}`;
+    if (insts.length) s += `, com afiliação ${insts.map((x) => html(x.i)).join(" e ")}`;
+    s += ".";
+    if (anos[0].i !== anos[0].f && (anos[0].i !== r.ini || anos[0].f !== r.fim)) s += ` O primeiro é de ${anos[0].i} e o mais recente, de ${anos[0].f}.`;
+    if (k.inter) s += ` ${pct(k.inter)} têm coautoria estrangeira.`;
+    if (prods.length && !r.produto) s += ` Produtos mais frequentes nos títulos: ${prods.map((x) => `${html(nome(x.p).toLowerCase())} (${fmt.format(x.n)})`).join(", ")}.`;
+    s += `</p>`;
+    if (p.registros > 1) s += `<p class="nota">Somei ${p.registros} registros da OpenAlex com esse mesmo nome.</p>`;
+    if (p.outros.length) s += `<p class="nota">Nomes parecidos: ${p.outros.map((x) => `${linkAutor(x.autor_id, x.autor)} (${fmt.format(x.artigos)})`).join(", ")}.</p>`;
+    return s + await maisCitados({ ...r, extra: `id in (${sub})` }) + AVISO_AUTOR;
+  }
+  const cond = r.inst ? condInstAutor(r.inst) : "true";
+  const top = await linhas(`with s as (select autor_id, id, instituicoes from aa where id in (select id from a ${where}) and ${cond})
+    , t as (select autor_id, count(distinct id)::int n from s group by 1 order by n desc, autor_id limit 10)
+    select t.autor_id, au.autor, t.n, (select mode(i) from (select unnest(s.instituicoes) i from s where s.autor_id = t.autor_id)) inst
+    from t join autores au using (autor_id) order by t.n desc, au.autor`);
+  if (!top.length) return `<p>Não há artigos ${html(descreve(r))} na base.</p>`;
+  const quem = r.inst ? `Autores ${html(r.inst.de)} que mais publicaram` : "Autores com afiliação no Brasil que mais publicaram";
+  return `<p>${quem} ${html(descreve({ ...r, inst: null }))}:</p><ol>${top.map((x) =>
+    `<li><b>${linkAutor(x.autor_id, x.autor)}</b>: ${fmt.format(x.n)} ${x.n === 1 ? "artigo" : "artigos"}${x.inst ? ` <span class="meta">${html(x.inst)}</span>` : ""}</li>`).join("")}</ol>` + AVISO_AUTOR;
+}
+
 let patentesProntas;
 function abrirPatentes() {
   patentesProntas ||= (async () => {
@@ -563,31 +682,53 @@ async function maisCitados(r, n = 3) {
 }
 
 // Monta a resposta. Devolve { html, fonte, link }, ou null quando não entende a pergunta.
-// "Entendi: ..." no começo da resposta, para a pessoa ver na hora o que o assistente levou em conta.
-function entendi(o, r) {
-  const tipo = o.financiamento ? "editais" : o.patentes ? "patentes" : o.instituicoes ? (r.inst?.nome === "Embrapa" ? "unidades" : r.inst ? "parceiros" : "instituições")
+// Tipo de resposta, na mesma ordem de prioridade de responder().
+export function tipoDaPergunta(o) {
+  return o.fora ? "fora" : o.financiamento ? "editais" : o.patentes ? "patentes" : o.autores ? (o.pessoa ? "artigos da pessoa" : "autores")
+    : o.instituicoes ? (o.inst?.nome === "Embrapa" ? "unidades" : o.inst ? "parceiros" : "instituições")
     : o.periodicos ? "periódicos" : o.citados ? "mais citados" : o.internacional ? "coautoria estrangeira" : o.acesso ? "acesso aberto"
     : o.estados ? "estados" : o.rankProdutos ? "produtos" : o.evolucao ? "evolução" : o.pico ? "ano de pico" : o.comparar ? "comparação" : "artigos";
-  const itens = [tipo];
-  if (r.inst) itens.push(r.inst.nome);
-  if (r.produto) itens.push(nome(r.produto)); else if (r.categoria) itens.push(r.categoria);
-  if (r.ufs.length) itens.push(r.ufs.join(", ")); else if (r.regiao) itens.push(r.regiao);
-  if (r.bioma) itens.push(r.bioma);
-  if (r.termos?.length) itens.push(r.termos.map((g) => mostraTermo(g, r.orig)).join(" + "));
+}
+
+// "Entendi: ..." no começo da resposta, para a pessoa ver na hora o que o assistente levou em conta.
+function entendi(o, r) {
+  const tipo = tipoDaPergunta(o);
+  // cada item, menos o tipo, tem um "×" que refaz a pergunta sem ele (para desfazer uma leitura errada)
+  const itens = [[tipo]];
+  if (r.pessoa) itens.push([r.pessoaAchada?.nome || r.pessoa.texto, "pessoa"]);
+  if (r.inst) itens.push([r.inst.nome, "inst"]);
+  if (r.produto) itens.push([nome(r.produto), "produto"]); else if (r.categoria) itens.push([r.categoria, "produto"]);
+  if (r.ufs.length) itens.push([r.ufs.join(", "), "lugar"]); else if (r.regiao) itens.push([r.regiao, "lugar"]);
+  if (r.bioma) itens.push([r.bioma, "bioma"]);
+  for (const g of r.termos || []) itens.push([mostraTermo(g, r.orig), "termo:" + g.pt]);
   if (!o.financiamento) {
     const [a0, a1] = o.patentes && r.patAnos ? r.patAnos : [r.ini, r.fim];
-    itens.push(a0 === a1 ? String(a0) : `${a0} a ${a1}`);
+    itens.push([a0 === a1 ? String(a0) : `${a0} a ${a1}`, o.anos ? "anos" : null]);
   }
-  const daPagina = !o.produtos.length && (filtro.produto || filtro.categoria) || !o.anos && (filtro.anoIni !== ANOS.ini || filtro.anoFim !== ANOS.fim);
-  if (daPagina) itens.push("filtros da página");
-  return `<p class="entendi">Entendi: ${itens.map(html).join(" · ")}</p>`;
+  const daPagina = !o.semPagina && (!o.produtos.length && (filtro.produto || filtro.categoria) || !o.anos && (filtro.anoIni !== ANOS.ini || filtro.anoFim !== ANOS.fim));
+  if (daPagina) itens.push(["filtros da página", "pagina"]);
+  return `<p class="entendi">Entendi: ${itens.map(([t, k]) => `<span>${html(t)}${k ? `<button type="button" data-tirar="${html(k)}" title="Refazer sem ${html(t)}" aria-label="Refazer sem ${html(t)}">×</button>` : ""}</span>`).join(" · ")}</p>`;
+}
+
+// Mesma pergunta sem um dos itens do "Entendi" (o que a pessoa tirou com o "×").
+export function semItem(o, k) {
+  const n = { ...o, ufs: [...o.ufs], produtos: [...o.produtos], termos: [...o.termos] };
+  if (k === "pessoa") { n.pessoa = null; n.autores = /\b(autor|pesquisador|cientista|pessoa)/.test(o.q); }
+  else if (k === "inst") n.inst = null;
+  else if (k === "produto") { n.produtos = []; n.termos = n.termos.filter((g) => !g.produto); n.semProduto = true; }
+  else if (k === "lugar") { n.ufs = []; n.regiao = null; }
+  else if (k === "bioma") n.bioma = null;
+  else if (k === "anos") n.anos = null;
+  else if (k === "pagina") n.semPagina = true;
+  else if (k.startsWith("termo:")) n.termos = n.termos.filter((g) => g.pt !== k.slice(6));
+  return n;
 }
 
 export async function responder(o) {
   const r = recorte(o);
   if (o.fora) return { html: `<p>Esse dado não está no Atlas. ${AJUDA}</p>` };
-  if (o.financiamento) return { html: entendi(o, r) + await respFinanciamento(o, r), fonte: "monitor diário de editais do Atlas", link: [RAIZ + "financiamento.html", "Ver todas as chamadas"] };
-  if (o.patentes) return { html: await respPatentes(o, r).then((h) => entendi(o, r) + h), fonte: "INPI, microdados BADEPI", link: [linkPainel(r, {}, "#patentes"), "Ver patentes no painel"] };
+  if (o.financiamento) return { o, html: entendi(o, r) + await respFinanciamento(o, r), fonte: "monitor diário de editais do Atlas", link: [RAIZ + "financiamento.html", "Ver todas as chamadas"] };
+  if (o.patentes) return { o, html: await respPatentes(o, r).then((h) => entendi(o, r) + h), fonte: "INPI, microdados BADEPI", link: [linkPainel(r, {}, "#patentes"), "Ver patentes no painel"] };
   // Termos de assunto: se nenhum artigo tem todos no título, fica só com os que o glossário conhece.
   let aviso = "";
   if (r.termos.length) {
@@ -600,9 +741,10 @@ export async function responder(o) {
     }
     if (!n) return { html: `<p>Não encontrei artigos ${html(descreve(r))}. Tente outras palavras (procuro no título, em português e em inglês) ou amplie os filtros.</p>` };
   }
-  const tem = o.produtos.length || o.ufs.length || o.regiao || o.anos || o.bioma;
+  const tem = o.produtos.length || o.ufs.length || o.regiao || o.anos || o.bioma || o.inst;
   let corpo, lista = false;
-  if (o.instituicoes) corpo = await respInstituicoes(o, r);
+  if (o.autores) corpo = await respAutores(o, r);
+  else if (o.instituicoes) corpo = await respInstituicoes(o, r);
   else if (o.periodicos) corpo = await respPeriodicos(o, r);
   else if (o.citados) corpo = await respCitados(o, r);
   else if (o.internacional) corpo = await respInternacional(o, r);
@@ -616,7 +758,7 @@ export async function responder(o) {
   else return null;
   if (lista) corpo += await maisCitados(r);
   if (r.termos.length) corpo += `<p class="nota">Procuro as palavras no título dos artigos, em português e em inglês (${html(r.termos.map((g) => g.en.slice(0, 2).join(", ")).filter(Boolean).join("; ") || "sem tradução no glossário")}).</p>`;
-  return { html: entendi(o, r) + aviso + corpo, fonte: FONTE, link: [linkPainel(r, {}, o.citados || lista ? "#artigos" : ""), "Ver no painel de indicadores"], produto: r.produto };
+  return { o, html: entendi(o, r) + aviso + corpo, fonte: FONTE, link: [linkPainel(r, {}, o.citados || lista ? "#artigos" : ""), "Ver no painel de indicadores"], produto: r.produto };
 }
 
 // Perguntas que o assistente sabe responder, para ajudar quando não entende.

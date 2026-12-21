@@ -1,4 +1,8 @@
 {
+  "ano_ini": 2014,
+  "ano_fim": 2025,
+  "ano_parcial": null,
+  "atualizado_em": "2026-12-21",
   "artigos": 205577,
   "com_produto_no_titulo": 73625,
   "com_uf_origem": 203376,
@@ -11,5 +15,9 @@
     "cidade_varias_unidades": 402
   },
   "mb_artigos": 14.4,
+  "pares_artigo_autor_br": 931296,
+  "autores_br": 232842,
+  "mb_artigo_autor": 5.9,
+  "mb_autores": 4.3,
   "mb_artigo_instituicao": 3.0
 }
