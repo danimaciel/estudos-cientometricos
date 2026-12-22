@@ -189,6 +189,42 @@ def comissao_europeia():
     return itens
 
 
+MESES = {m: i for i, m in enumerate(["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto",
+                                      "setembro", "outubro", "novembro", "dezembro"], 1)}
+
+
+def prazo_no_texto(t):
+    """Procura o prazo num texto corrido: a data mais tarde que aparece logo depois de 'prazo', 'inscrições',
+    'submissão', 'candidaturas' ou 'até'. Aceita 15/12/2026 e 15 de dezembro de 2026."""
+    t = sem_acento(t)
+    datas = []
+    for m in re.finditer(r"(prazo|inscric|submiss|candidatura|deadline|ate )[^\n]{0,120}", t):
+        trecho = m.group(0)
+        for d in re.finditer(r"(\d{1,2})/(\d{1,2})/(\d{4})", trecho):
+            datas.append(f"{d.group(3)}-{int(d.group(2)):02d}-{int(d.group(1)):02d}")
+        for d in re.finditer(r"(\d{1,2})(?:o|º)? de (" + "|".join(MESES) + r") de (\d{4})", trecho):
+            datas.append(f"{d.group(3)}-{MESES[d.group(2)]:02d}-{int(d.group(1)):02d}")
+    return max(datas) if datas else ""
+
+
+def usp_internacional():
+    """Escritório internacional da USP (AUCANI): posts nas categorias 'Edital aberto' e 'Oportunidade aberta',
+    pela API do WordPress. Ali saem editais conjuntos com parceiros estrangeiros (INRAE, Lyon, Max Planck...)."""
+    url = ("https://internationaloffice.usp.br/new/wp-json/wp/v2/posts?categories=36,40&per_page=100"
+           "&_fields=date,link,title,content")
+    itens = []
+    for p in json.loads(baixar(url)):
+        corpo = texto((p.get("content") or {}).get("rendered", ""))
+        corpo = re.split(r"Compartilhe com um amigo", corpo)[0].strip()
+        titulo = texto(p["title"]["rendered"])
+        previsto = re.search(r"\bser[aá] lan[cç]ad|\blan[cç]ar[aã]o\b|\bem breve\b", f"{titulo} {corpo}", re.I)
+        itens.append({"titulo": titulo, "url": p["link"], "resumo": corpo[:1500],
+                      "abertura": p["date"][:10], "prazo": prazo_no_texto(corpo),
+                      "valor": (re.search(r"(?:€|R\$|US\$|EUR)\s?[\d.,]+(?: mil| milh[õo]es)?", corpo) or [""])[0],
+                      "situacao_fonte": "previsto" if previsto else ""})
+    return itens
+
+
 def manuais():
     """Chamadas incluídas à mão em comum/financiamento/manuais.csv (para fontes que o robô ainda não lê)."""
     if not MANUAIS.exists():
@@ -200,7 +236,7 @@ def manuais():
 
 # fonte -> (nome, financiador, âmbito, página de referência, coletor, regra)
 # regra: "amplo" = agência de fomento geral, o que não cita tema entra como amplo; "direto" = só guarda o que for
-# agrícola de perto; "" = só guarda o que citar algum termo.
+# agrícola de perto; "tema" = só guarda o que for direto ou indireto; "" = só guarda o que citar algum termo.
 FONTES = {
     "cnpq": ("CNPq: chamadas abertas", "CNPq", "nacional",
              "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao", cnpq, "amplo"),
@@ -209,6 +245,8 @@ FONTES = {
     "ue": ("Comissão Europeia: Funding & Tenders", "Comissão Europeia", "internacional",
            "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals",
            comissao_europeia, "direto"),
+    "usp": ("USP: escritório internacional (AUCANI)", "USP", "nacional",
+            "https://internationaloffice.usp.br/new/category/oportunidade-aberta/", usp_internacional, "tema"),
     "manual": ("Inclusões manuais", "", "", "comum/financiamento/manuais.csv", manuais, ""),
 }
 
@@ -240,6 +278,8 @@ def classificar(item, termos, produtos, regra):
             classe = next((c for c in ("indireto", "amplo") if achados.get(c)), "")
             if not classe and regra == "amplo":
                 classe = "amplo"
+    if regra == "tema" and classe == "amplo":  # fontes com muita coisa fora de pesquisa: só entra o que cita tema
+        classe = ""
     if regra == "direto" and classe != "direto":
         classe = item.get("piso_classe", "")
     elif not classe:
