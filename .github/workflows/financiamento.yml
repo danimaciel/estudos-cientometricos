@@ -4,7 +4,10 @@ name: Financiamento (monitor diário)
 # estudos/2026-observatorio-agro/dados/site/financiamento/ e republica o site se algo mudou.
 on:
   schedule:
-    - cron: "0 9 * * *"  # 6h em Brasília
+    # Duas vezes por dia: o GitHub costuma atrasar horas os agendamentos, e a segunda leitura cobre uma fonte
+    # que tenha falhado na primeira.
+    - cron: "0 9 * * *"   # 6h em Brasília
+    - cron: "0 21 * * *"  # 18h em Brasília
   workflow_dispatch:
 
 permissions:

@@ -5,7 +5,7 @@ Financiamento do Atlas (`site/financiamento.html`).
 
 - `monitor.py`: lê as fontes, classifica e atualiza o histórico em
   `estudos/2026-observatorio-agro/dados/site/financiamento/` (`editais.csv`, `eventos.csv`, `fontes.csv`).
-  Roda todo dia às 6h de Brasília pelo workflow `.github/workflows/financiamento.yml`, que grava o resultado no
+  Roda todo dia às 6h e às 18h de Brasília (o GitHub pode atrasar horas) pelo workflow `.github/workflows/financiamento.yml`, que grava o resultado no
   `main` e republica o site. Para rodar à mão: `python3 -I comum/financiamento/monitor.py` (só biblioteca padrão).
 - `termos.csv`: expressões regulares de cada classe (direto, indireto, amplo, fora). Editar aqui muda a
   classificação a partir da próxima verificação.
