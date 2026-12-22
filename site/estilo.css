@@ -382,6 +382,11 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .fin-fontes th { font-weight: 500; color: var(--text-secondary); font-size: 12px; }
 .fin-erro { color: #a3461f; }
 .fin-nota { font-size: 13px; color: var(--text-secondary); margin-top: 12px; }
+.fin-criterio { padding: 16px 18px; }
+.fin-criterio dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px 20px; margin: 0; }
+.fin-criterio dt { margin-bottom: 4px; }
+.fin-criterio dd { margin: 0; font-size: 14px; line-height: 1.5; }
+.fin-criterio .fin-nota { margin-bottom: 0; }
 
 /* Assistente do Pergunte ao Atlas (respostas com números, sem modelo de linguagem) */
 .hero-titulo { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--leaf); }

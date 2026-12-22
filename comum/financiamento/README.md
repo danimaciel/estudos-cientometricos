@@ -18,6 +18,7 @@ Financiamento do Atlas (`site/financiamento.html`).
 |---|---|
 | CNPq | página "Chamadas abertas para submissão" (gov.br) |
 | CAPES | lista "Editais Abertos" da página Editais e resultados (gov.br) |
+| USP (AUCANI) | API do WordPress do escritório internacional, categorias "Edital aberto" e "Oportunidade aberta"; só entra o que é direto ou indireto; prazo e valor procurados no texto |
 | Comissão Europeia | API pública de busca do portal Funding & Tenders (Horizonte Europa e outros); só entra o que é direto, e o Cluster 6 entra ao menos como indireto |
 
 Para incluir uma fonte, escreva uma função que devolva a lista de chamadas (titulo, url e, se houver, resumo,
