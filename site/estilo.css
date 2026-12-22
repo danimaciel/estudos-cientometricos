@@ -148,8 +148,6 @@ h3 { font-size: 14px; margin: 12px 0 6px; color: var(--text-secondary); }
 .sugestoes button:hover { background: #dcebc9; }
 
 .hero-config { margin: 18px 0 14px; max-width: 720px; background: #ffffff12; border: 1px solid #ffffff2e; border-radius: 14px; padding: 14px 16px; }
-.hero-config label { display: block; font-size: 13px; font-weight: 600; color: var(--leaf); margin-bottom: 6px; }
-.hero-config select { width: 100%; max-width: 560px; }
 .hero-config ul { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: #f3f1e6d9; }
 .hero-estado { margin: 10px 0 0; font-size: 13px; color: var(--leaf); }
 .hero-aviso { margin: 8px 0 0; font-size: 13px; color: #f6d48c; }
@@ -194,7 +192,7 @@ button.mais:hover { border-color: var(--green-700); color: var(--green-700); }
 .num-links { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .link-sec { font-size: 13px; color: var(--green-700); }
 
-/* Resposta rápida, resposta com IA e compartilhamento */
+/* Resposta, frases dos artigos e compartilhamento */
 .pergunta-eco { margin: 4px 0 14px auto; width: fit-content; max-width: 80%; padding: 10px 16px; border-radius: 16px 16px 4px 16px;
   background: var(--green-700); color: #fff; font-weight: 500; }
 .p-bloco-resposta { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; background: #f3f7ee; }
@@ -206,9 +204,6 @@ button.mais:hover { border-color: var(--green-700); color: var(--green-700); }
   font-size: 12px; font-weight: 600; text-align: center; text-decoration: none; }
 .p-bloco-resposta .p-resposta { background: var(--surface-1); margin: 12px 0 0; }
 .p-acoes { margin-top: 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.botao-ia { background: #c9821f; color: #fff; border-color: #c9821f; font-weight: 600; }
-.botao-ia:hover { background: #a96b14; }
-.botao-ia:disabled { opacity: .5; cursor: not-allowed; }
 .p-compartilhar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; margin-bottom: 18px;
   border: 1px solid var(--leaf); border-radius: 12px; }
 .p-compartilhar span { font-size: 13px; color: var(--text-secondary); margin-right: auto; }
@@ -325,12 +320,12 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .cab-dep h3 { margin: 0; }
 .busca-dep { position: relative; width: min(340px, 100%); }
 .busca-dep input { width: 100%; padding: 5px 10px; font-size: 13px; }
-.sugestoes { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+.busca-dep .sugestoes { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
   background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); font-size: 13px; }
-.sugestoes li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
-.sugestoes li small { color: var(--text-secondary); white-space: nowrap; }
-.sugestoes li[aria-selected="true"], .sugestoes li:hover { background: #e9f1e3; }
-.sugestoes li.vazio { cursor: default; color: var(--text-secondary); background: none; }
+.busca-dep .sugestoes li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.busca-dep .sugestoes li small { color: var(--text-secondary); white-space: nowrap; }
+.busca-dep .sugestoes li[aria-selected="true"], .sugestoes li:hover { background: #e9f1e3; }
+.busca-dep .sugestoes li.vazio { cursor: default; color: var(--text-secondary); background: none; }
 #pat-depositantes button.nome-dep { border: 0; background: none; padding: 0; color: var(--accent); text-align: left; font-size: 13px; }
 #pat-depositantes button.nome-dep:hover { text-decoration: underline; }
 #pat-depositantes tr.sel td { background: #e9f1e3; }
@@ -392,3 +387,98 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .fin-criterio dt { margin-bottom: 4px; }
 .fin-criterio dd { margin: 0; font-size: 14px; line-height: 1.5; }
 .fin-criterio .fin-nota { margin-bottom: 0; }
+
+/* Assistente do Pergunte ao Atlas (respostas com números, sem modelo de linguagem) */
+.hero-titulo { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--leaf); }
+.hero-config ul { margin-top: 4px; }
+.p-resposta-num { line-height: 1.6; }
+.p-resposta-num p { margin: 0 0 8px; }
+.p-resposta-num ol, .p-resposta-num ul { margin: 4px 0 10px; padding-left: 22px; }
+.p-resposta-num li { margin-bottom: 4px; }
+.p-resposta-num .meta { font-size: 12px; color: var(--text-secondary); }
+.p-resposta-num .carregando { color: var(--text-secondary); }
+.p-resposta-num .fonte-resp { font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
+.p-resposta-num .ir-painel { display: inline-block; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--green-700); }
+.p-resposta-num .exemplos { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.p-resposta-num .exemplos button { font-size: 13px; padding: 4px 10px; }
+#p-rapida-bloco { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--grid); }
+
+/* Conversa do Pergunte ao Atlas (mesmo desenho do assistente do Café em Números) */
+.convo { display: grid; gap: 14px; align-content: start; margin: 4px 0 16px; }
+.convo .msg { font-size: 15px; line-height: 1.6; max-width: 900px; }
+.convo .msg p { margin: 0 0 8px; }
+.convo .msg.q { justify-self: end; max-width: 80%; background: var(--green-700); color: #fff; border-radius: 16px 16px 4px 16px; padding: 9px 15px; font-weight: 500; }
+.convo .msg.q p { margin: 0; }
+.convo .msg.a { border-left: 3px solid #c9a227; padding: 2px 0 2px 14px; }
+.convo .msg.a.espera { color: var(--text-secondary); }
+.convo .msg.a ol, .convo .msg.a ul { margin: 4px 0 10px; padding-left: 22px; }
+.convo .msg.a li { margin-bottom: 4px; }
+.convo .msg.a .meta { font-size: 12px; color: var(--text-secondary); }
+.convo .msg.a .nota { font-size: 12px; color: var(--text-secondary); }
+.convo .msg.a .fonte-resp { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.convo .msg.a .sugestoes { margin-top: 8px; }
+.convo .acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+.convo .acoes .ir { border: 1px solid var(--border); border-radius: 8px; padding: 3px 10px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--green-700); background: var(--surface-1); }
+.convo .acoes .ir.sec { font-weight: 500; }
+.convo .acoes .copiar { padding: 3px 10px; font-size: 13px; }
+.conv-rodape { margin-top: 8px; }
+.link-botao { background: none; border: 0; padding: 0; color: var(--green-700); text-decoration: underline; cursor: pointer; font-size: inherit; }
+#pergunte .busca input { min-width: 0; }
+#pergunte .busca button { flex-shrink: 0; }
+
+/* Chat lateral do Pergunte ao Atlas, em todas as páginas (mesmo desenho do Café em Números) */
+.chat-fab { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  border: 0; border-radius: 99px; background: var(--green-700, #1f6b45); color: #fff; padding: 11px 18px; font: 600 15px Inter, system-ui, sans-serif;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.chat-fab i { width: 8px; height: 8px; border-radius: 50%; background: #c9a227; display: block; }
+.chat-fab:hover { background: #17573a; }
+.chat-gaveta { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); z-index: 50; background: var(--surface-1, #fff);
+  border-left: 1px solid var(--border, #ddd); box-shadow: -8px 0 30px rgba(0,0,0,.18); display: flex; flex-direction: column;
+  font-family: Inter, system-ui, sans-serif; color: var(--text-primary, #1d2a22);
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.chat-gaveta[hidden] { display: none; }
+.chat-gaveta header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border, #ddd);
+  background: var(--green-900, #0f3b26); color: #fff; }
+.chat-gaveta header h3 { margin: 0; font: 650 19px Fraunces, Georgia, serif; }
+.chat-x { border: 0; background: transparent; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.chat-convo { flex: 1; overflow-y: auto; padding: 14px 16px; margin: 0; }
+.chat-convo .msg { font-size: 14px; }
+.chat-convo .msg.q { max-width: 90%; }
+.chat-convo .sugestoes button { font-size: 12.5px; text-align: left; }
+.chat-dica { font-size: 12px; color: var(--text-secondary, #5a675f); padding: 0 16px 8px; margin: 0; }
+.chat-gaveta form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border, #ddd); }
+.chat-gaveta form input { flex: 1; min-width: 0; padding: 9px 11px; border: 1px solid var(--border, #ccc); border-radius: 8px; font: inherit; }
+.chat-gaveta form button { flex-shrink: 0; border: 0; border-radius: 8px; background: var(--green-700, #1f6b45); color: #fff; font-weight: 600; padding: 9px 14px; cursor: pointer; }
+.chat-gaveta form button:disabled { opacity: .5; }
+@media (min-width: 1100px) { body.chat-aberto { padding-right: 440px; } }
+@media print { .chat-fab, .chat-gaveta { display: none !important; } }
+.chat-gaveta, .chat-fab { --surface-1: #ffffff; --border: var(--line); --grid: #ebe9df; --text-primary: var(--ink); --text-secondary: var(--muted);
+  --accent: #1f6b45; --seq-1: #dcebc9; }
+.chat-gaveta header h3 { color: #fff; }
+.convo .msg.a .entendi { display: inline-block; font-size: 12px; color: var(--green-700); background: #e9f1e3; border-radius: 6px; padding: 2px 8px; margin-bottom: 8px; }
+.convo .msg.a .entendi span { white-space: nowrap; }
+.convo .msg.a .entendi button { border: 0; background: none; color: var(--green-700); opacity: .55; cursor: pointer; font: inherit; font-weight: 700; padding: 0 2px 0 3px; line-height: 1; }
+.convo .msg.a .entendi button:hover, .convo .msg.a .entendi button:focus-visible { opacity: 1; color: #a33; }
+
+/* Capa: apresentação, campo de pergunta e atalhos */
+.apresentacao { max-width: 760px; font-size: 18px; line-height: 1.55; margin-bottom: 18px; }
+.capa-pergunta { display: flex; gap: 8px; max-width: 760px; margin: 0 0 12px; }
+.capa-pergunta input { flex: 1; min-width: 0; font-size: 17px; padding: 14px 16px; border-radius: 12px; border: 1px solid #ffffff55; background: #fff; color: var(--ink); }
+.capa-pergunta button { flex-shrink: 0; font-size: 16px; font-weight: 600; padding: 0 22px; border-radius: 12px; border: 0; background: var(--leaf); color: #0d3b2a; cursor: pointer; }
+.capa-pergunta button:hover { filter: brightness(1.05); }
+.capa-sugestoes { display: flex; flex-wrap: wrap; gap: 8px; max-width: 760px; margin-bottom: 16px; }
+.capa-sugestoes button { font-size: 13px; background: #ffffff14; border: 1px solid #ffffff38; color: #f3f1e6; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.capa-sugestoes button:hover { background: #ffffff26; }
+.atalhos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 4px 0 24px; }
+.atalho { display: block; text-decoration: none; color: var(--text-primary); transition: box-shadow .15s; }
+.atalho:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.atalho .ico { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #e9f1e3; color: var(--green-700); font-weight: 700; }
+.atalho h2 { margin: 10px 0 4px; font-size: 20px; }
+.atalho p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+@media (max-width: 760px) { .atalhos { grid-template-columns: minmax(0, 1fr); } .apresentacao { font-size: 16px; } .capa-pergunta input { font-size: 15px; } }
+.chat-fab.chat-fab-oculto { opacity: 0; pointer-events: none; transform: translateY(10px); }
+.chat-fab { transition: opacity .2s, transform .2s; }
+/* "Quem mais publica" nas páginas em números: uma coluna só, nome com a instituição ao lado */
+.grade.grade-1 { grid-template-columns: 1fr; }
+ol.barras.pessoas li { grid-template-columns: minmax(200px, 2fr) 1fr auto; }
+ol.barras.pessoas .rot small { color: var(--text-secondary, #666); margin-left: 6px; }

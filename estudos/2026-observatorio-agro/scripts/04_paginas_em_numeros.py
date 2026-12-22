@@ -33,7 +33,11 @@ PRODUTO_CATEGORIA = RAIZ / "comum/produtos/produto_categoria.csv"
 FONTES = RAIZ / "comum/fontes"
 DESTAQUES = RAIZ / "site/destaques.csv"
 URL = "https://danimaciel.github.io/estudos-cientometricos/"
-ANO_INI, ANO_FIM = 2014, 2025
+# Período dos artigos lido da base (a atualização mensal pode acrescentar o ano corrente, ainda parcial);
+# o dos pedidos de patente, da base do INPI, que termina antes.
+ANO_INI, ANO_FIM = duckdb.connect().execute(f"select min(ano)::int, max(ano)::int from read_parquet('{BASE}/artigos.parquet')").fetchone()
+PAT_FIM = (duckdb.connect().execute(f"select max(ano)::int from read_parquet('{BASE}/patentes.parquet')").fetchone()[0]
+           if (BASE / "patentes.parquet").exists() else ANO_FIM)
 
 NOMES = {
     "soja": "Soja", "milho": "Milho", "cana-de-acucar": "Cana-de-açúcar", "algodao": "Algodão", "arroz": "Arroz",
@@ -101,12 +105,17 @@ def carregar():
         create table ai as select distinct id, instituicao, uf from read_parquet('{BASE}/artigo_instituicao.parquet')
         where instituicao is not null;
     """)
+    if (BASE / "artigo_autor.parquet").exists():
+        c.execute(f"""
+            create table aa as select id, autor_id, unnest(instituicoes) instituicao from read_parquet('{BASE}/artigo_autor.parquet');
+            create table autores as select autor_id, autor from read_parquet('{BASE}/autores.parquet');
+        """)
     if (BASE / "patentes.parquet").exists():
         c.execute(f"""
             create table pt as select pedido, ano, coalesce(produtos, []) produtos, coalesce(ufs, []) ufs, areas
-            from read_parquet('{BASE}/patentes.parquet') where ano between {ANO_INI} and {ANO_FIM};
+            from read_parquet('{BASE}/patentes.parquet') where ano between {ANO_INI} and {PAT_FIM};
             create table pd as select * from read_parquet('{BASE}/patente_depositante.parquet')
-            where ano between {ANO_INI} and {ANO_FIM};
+            where ano between {ANO_INI} and {PAT_FIM};
         """)
     return c
 
@@ -122,7 +131,7 @@ def patentes(c, onde, uf=None):
                          where {onde} {filtro_uf} group by 1 order by n desc, d.nome limit 8""").fetchall()
     areas = c.execute(f"""select a, count(*) n from (select unnest(areas) a from pt where {onde})
                           group by 1 order by n desc""").fetchall()
-    return {"n": n, "anos": [(a, anos.get(a, 0)) for a in range(ANO_INI, ANO_FIM + 1)], "dep": deps, "areas": areas}
+    return {"n": n, "anos": [(a, anos.get(a, 0)) for a in range(ANO_INI, PAT_FIM + 1)], "dep": deps, "areas": areas}
 
 
 def bloco_patentes(pt, assunto):
@@ -131,12 +140,12 @@ def bloco_patentes(pt, assunto):
         return ""
     if not pt["n"]:
         return f"""<section class="cartao"><h2>Patentes</h2>
-  <p class="nota">Nenhum pedido de patente agrícola com depositante no Brasil cita {assunto} no título entre {ANO_INI} e {ANO_FIM} (INPI).</p></section>"""
+  <p class="nota">Nenhum pedido de patente agrícola com depositante no Brasil cita {assunto} no título entre {ANO_INI} e {PAT_FIM} (INPI).</p></section>"""
     return f"""<section class="grade">
   <figure class="cartao"><figcaption>{num(pt['n'])} {'pedido' if pt['n'] == 1 else 'pedidos'} de patente agrícola</figcaption>
   {barras_ano(pt['anos'], f'Pedidos de patente por ano, {assunto}', 'pedidos')}
   <p class="nota">Pedidos ao INPI com depositante no Brasil e classe agrícola (IPC A01, A23K, A23N, C05), por ano de depósito.
-  Os pedidos ficam 18 meses em sigilo, por isso {ANO_FIM - 1} e {ANO_FIM} ainda estão incompletos.
+  Os pedidos ficam 18 meses em sigilo, por isso {PAT_FIM - 1} e {PAT_FIM} ainda estão incompletos.
   Fonte: INPI, BADEPI v12 (baixada em 16/12/2026); o Atlas não tem endosso do INPI.</p></figure>
   <figure class="cartao"><figcaption>Quem mais pede patente</figcaption>{lista_barras(pt['dep'])}
   <p class="nota">Um pedido pode ter mais de um depositante. Pessoas físicas e firmas individuais aparecem juntas, sem nome.
@@ -181,12 +190,20 @@ def resumo(c, onde, uf_inst=None):
     filtro_inst = f"and ai.uf = '{uf_inst}'" if uf_inst else ""
     inst = c.execute(f"""select ai.instituicao, count(distinct a.id) n from a join ai using (id)
                          where {onde} {filtro_inst} group by 1 order by n desc, 1 limit 10""").fetchall()
+    pessoas = []
+    if "aa" in {t[0] for t in c.execute("show tables").fetchall()}:
+        # autores com afiliação no Brasil que mais assinam o recorte; na página de UF, só com instituição da UF
+        filtro_uf = (f"and (aa.id, aa.instituicao) in (select id, instituicao from ai where uf = '{uf_inst}')" if uf_inst else "")
+        pessoas = c.execute(f"""select aa.autor_id, any_value(au.autor), count(distinct aa.id) n, mode(aa.instituicao)
+                                from aa join a using (id) join autores au using (autor_id)
+                                where {onde} {filtro_uf}
+                                group by aa.autor_id order by n desc, 2 limit 10""").fetchall()
     citados = c.execute(f"""select titulo, ano, fonte, doi, id, citacoes from a where {onde}
                             order by citacoes desc nulls last, ano desc limit 5""").fetchall()
     return {
         "n": t[0], "oa": t[1] or 0, "int": t[2] or 0, "cit": t[3] or 0, "aplic": t[4],
         "anos": [(y, anos.get(y, 0)) for y in range(ANO_INI, ANO_FIM + 1)],
-        "ufs": ufs, "inst": inst, "citados": citados,
+        "ufs": ufs, "inst": inst, "citados": citados, "pessoas": pessoas,
     }
 
 
@@ -245,6 +262,7 @@ document.querySelectorAll("[data-copiar]").forEach((b) => b.addEventListener("cl
   navigator.clipboard.writeText(b.dataset.copiar).then(() => {{ b.textContent = "Link copiado"; }});
 }}));
 </script>
+<script type="module" src="{raiz}chat.js"></script>
 </body>
 </html>
 """
@@ -301,6 +319,20 @@ def grade_ufs(por_uf, destaque=None, raiz=""):
         cel.append(f'<a{cls} href="{raiz}uf/{uf.lower()}/" style="grid-column:{col + 1};grid-row:{lin + 1};'
                    f'background:{SEQ[k]};color:{cor}" title="{uf}: {num(n)}">{uf}</a>')
     return '<div class="grade-ufs" role="img" aria-label="Mapa em grade das UFs">' + "".join(cel) + "</div>"
+
+
+def bloco_pessoas(pessoas, painel):
+    """Quem mais publica no recorte (autores da OpenAlex com afiliação no Brasil)."""
+    if not pessoas:
+        return ""
+    vmax = max(n for _, _, n, _ in pessoas) or 1
+    li = "".join(f'<li><span class="rot"><a href="https://openalex.org/{escape(aid)}">{escape(nm)}</a>'
+                 f'{f" <small>{escape(inst)}</small>" if inst else ""}</span>'
+                 f'<span class="barra"><i style="width:{100 * n / vmax:.1f}%"></i></span><b>{num(n)}</b></li>'
+                 for aid, nm, n, inst in pessoas)
+    return (f'<figure class="cartao"><figcaption>Quem mais publica</figcaption><ol class="barras pessoas">{li}</ol>'
+            f'<p class="nota">Autores com afiliação no Brasil, pelo registro da OpenAlex (a OpenAlex às vezes divide uma pessoa em dois '
+            f'registros ou junta homônimos). <a href="{painel}#pesquisadores">Ver a lista completa no painel</a>.</p></figure>')
 
 
 def citados(lista):
@@ -374,9 +406,11 @@ def pagina_produto(p, r, rank, total_prod, categoria, irmaos, prod_ibge, ufs_nom
   <figure class="cartao"><figcaption>Instituições que mais publicam</figcaption>{lista_barras(r['inst'])}</figure>
 </section>
 <section class="cartao"><h2>Artigos mais citados</h2>{citados(r['citados'])}</section>""")
+    if r.get("pessoas"):
+        corpo.append(f'<section class="grade grade-1">{bloco_pessoas(r["pessoas"], f"{raiz}indicadores.html?produto={p}")}</section>')
     corpo.append(bloco_patentes(r.get("patentes"), f"{nome(p).lower()}"))
     corpo.append(f"""<section class="cartao seguir">
-  <a class="botao-perguntar" href="{raiz}?produto={p}">Perguntar ao Atlas sobre {escape(nome(p).lower())} →</a>
+  <a class="botao-perguntar" href="{raiz}?produto={p}" data-pergunta="O que se pesquisou sobre {escape(nome(p).lower())}?">Perguntar ao Atlas sobre {escape(nome(p).lower())} →</a>
   <a class="link-sec" href="{raiz}indicadores.html?produto={p}">Ver no painel de indicadores</a>
   <p class="nota">Também em {escape(categoria)}: {' · '.join(f'<a href="{raiz}produto/{q}/">{escape(nome(q))}</a>' for q in irmaos) or '—'}</p>
 </section>""")
@@ -426,6 +460,8 @@ def pagina_uf(uf, r, total_br, prods, prod_uf, ufs_nome, hoje, rank):
   <figure class="cartao"><figcaption>Instituições da UF que mais publicam</figcaption>{lista_barras(r['inst'])}</figure>
   <figure class="cartao"><figcaption>Artigos mais citados</figcaption>{citados(r['citados'])}</figure>
 </section>""")
+    if r.get("pessoas"):
+        corpo.append(f'<section class="grade grade-1">{bloco_pessoas(r["pessoas"], f"{raiz}indicadores.html?uf={uf}")}</section>')
     corpo.append(bloco_patentes(r.get("patentes"), f"depositante {PREP_UF[uf]} {nm}"))
     corpo.append(f"""<section class="cartao seguir">
   <a class="botao-perguntar" href="{raiz}indicadores.html">Explorar no painel de indicadores →</a>

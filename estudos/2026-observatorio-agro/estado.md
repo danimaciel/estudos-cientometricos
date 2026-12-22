@@ -52,3 +52,11 @@
   firma sem marca de empresa ou instituição. A chave de PJ só usa CNPJ de 14 dígitos (antes, um CPF de PJ mal
   marcado podia virar chave). 2.171 depositantes PJ pelo nome. Citação "INPI, BADEPI v12, baixada em 16/12/2026" e
   aviso de que o Atlas não tem endosso do INPI no painel, nas páginas em números e no Sobre.
+
+## 2026-12-20
+
+- Atualização automática pela OpenAlex (pedido da Daniela: algo que rode uma ou duas vezes por mês). Workflow
+  `atualizacao-atlas.yml`, dia 5 de cada mês, descrito no README. Sondagem do dia: o recorte tem 26.102 registros
+  de 2026 (19.131 article/review) e os anos antigos cresceram desde a coleta de novembro (2014: 18.077 para 19.515).
+- O período do site deixou de ser fixo em 2014-2025: o painel, o Pergunte e as páginas em números leem o primeiro e o
+  último ano da base, e `resumo.json` marca o ano corrente como parcial. As patentes seguem com o período da BADEPI.

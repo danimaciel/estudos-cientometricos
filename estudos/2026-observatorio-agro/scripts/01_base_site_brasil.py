@@ -7,6 +7,7 @@ Produtos contam como foco só no título (mesma regra do estudo). Uso, da raiz d
     python -I estudos/2026-observatorio-agro/scripts/01_base_site_brasil.py
 """
 import csv
+import datetime as dt
 import json
 import re
 import unicodedata
@@ -114,10 +115,43 @@ where ai.pais = 'BR' and ai.id in (select id from artigos)
 order by ai.ano, ai.id;
 """)
 
+# artigo x autor: só autores com afiliação no Brasil; a instituição do autor usa os mesmos nomes da tabela inst
+# (Embrapa genérica vira a unidade achada para o artigo, quando há uma só). Sem a base de autores, não grava.
+TEM_AUTORES = any((ESTUDO / "base").glob("artigo_autor_*.csv.gz"))
+if TEM_AUTORES:
+    c.execute(f"""
+    create table aut as
+    with au as (
+      select id, autor_id, autor, orcid, unnest(string_split(coalesce(instituicoes_ids, ''), '|')) as instituicao_id
+      from read_csv('{ESTUDO}/base/artigo_autor_*.csv.gz', union_by_name = true, all_varchar = true, header = true, delim = ',', quote = '"', escape = '"')
+      where id in (select id from artigos)
+    ), nomes as (
+      select id, instituicao_id, case when count(distinct instituicao) = 1 then min(instituicao) else 'Embrapa' end as instituicao
+      from inst group by id, instituicao_id
+    )
+    select au.id, au.autor_id, any_value(au.autor) as autor, nullif(any_value(au.orcid), '') as orcid,
+           list(distinct n.instituicao order by n.instituicao) as instituicoes
+    from au join nomes n on n.id = au.id and n.instituicao_id = au.instituicao_id
+    group by au.id, au.autor_id
+    order by au.id;
+    """)
+
 c.execute(f"copy site to '{SAIDA}/artigos.parquet' (format parquet, compression zstd, row_group_size 20000)")
 c.execute(f"copy inst to '{SAIDA}/artigo_instituicao.parquet' (format parquet, compression zstd)")
+if TEM_AUTORES:
+    # nomes à parte (autores.parquet) para o par artigo x autor ficar leve; o site só baixa os dois numa pergunta sobre autores
+    c.execute(f"copy (select id, autor_id, instituicoes from aut order by id) to '{SAIDA}/artigo_autor.parquet' (format parquet, compression zstd)")
+    c.execute(f"""copy (select autor_id, any_value(autor) as autor, any_value(orcid) as orcid, count(*)::int as artigos
+                       from aut group by autor_id order by artigos desc, autor_id) to '{SAIDA}/autores.parquet' (format parquet, compression zstd)""")
 
+ano_ini, ano_fim = c.execute("select min(ano)::int, max(ano)::int from site").fetchone()
+hoje = dt.date.today()
 resumo = {
+    "ano_ini": ano_ini,
+    "ano_fim": ano_fim,
+    # o ano da atualização ainda recebe artigos na OpenAlex; o site o marca como parcial
+    "ano_parcial": ano_fim if ano_fim >= hoje.year else None,
+    "atualizado_em": hoje.isoformat(),
     "artigos": c.execute("select count(*) from site").fetchone()[0],
     "com_produto_no_titulo": c.execute("select count(*) from site where produtos is not null").fetchone()[0],
     "com_uf_origem": c.execute("select count(*) from site where uf_origem is not null").fetchone()[0],
@@ -125,6 +159,10 @@ resumo = {
     "pares_artigo_instituicao_br": c.execute("select count(*) from inst").fetchone()[0],
     "embrapa_generica_por_via": dict(c.execute("select via, count(*) from emb group by via order by 2 desc").fetchall()),
     "mb_artigos": round((SAIDA / "artigos.parquet").stat().st_size / 1e6, 1),
+    "pares_artigo_autor_br": c.execute("select count(*) from aut").fetchone()[0] if TEM_AUTORES else None,
+    "autores_br": c.execute("select count(distinct autor_id) from aut").fetchone()[0] if TEM_AUTORES else None,
+    "mb_artigo_autor": round((SAIDA / "artigo_autor.parquet").stat().st_size / 1e6, 1) if TEM_AUTORES else None,
+    "mb_autores": round((SAIDA / "autores.parquet").stat().st_size / 1e6, 1) if TEM_AUTORES else None,
     "mb_artigo_instituicao": round((SAIDA / "artigo_instituicao.parquet").stat().st_size / 1e6, 1),
 }
 (SAIDA / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2), encoding="utf-8")

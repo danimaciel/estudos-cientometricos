@@ -3,9 +3,11 @@
 Versão beta do Atlas da Ciência Agrícola, publicado no GitHub Pages pelo workflow `.github/workflows/site.yml`
 a cada push no `main` que mude o site ou a base.
 
-- Duas páginas: `index.html` (capa: Pergunte ao Atlas, `pergunte.js`, `numeros.js` e `llm-worker.js`) e `indicadores.html` (indicadores, `app.js`), com
+- Duas páginas: `index.html` (capa: Pergunte ao Atlas, `pergunte.js`, `assistente.js`, `glossario.js` e `numeros.js`) e `indicadores.html` (indicadores, `app.js`), com
   partes comuns em `base.js`. `pergunte.html` só redireciona para a capa. Os filtros passam de uma página para a outra pelo endereço (`?categoria=&produto=&de=&ate=`).
-  A página de indicadores não baixa nada da busca.
+  O Pergunte ao Atlas é um chat lateral (`chat.js`, botão fixo no canto de todas as páginas, inclusive as "em números"), como o do Café em Números:
+  `assistente.js` lê a pergunta por regras e sinônimos e responde com consultas na base; assuntos viram busca de
+  palavras no título (português e inglês, pelo glossário de `glossario.js`). Não chama nenhum serviço externo.
 - Página estática (HTML, CSS e JavaScript), sem servidor. As consultas rodam no navegador com DuckDB-WASM sobre
   `dados/brasil/artigos.parquet`, copiado de `estudos/2026-observatorio-agro/dados/site/brasil/` no build.
 - Gráficos com ECharts. Mapa em grade de UFs (sem arquivo geográfico).

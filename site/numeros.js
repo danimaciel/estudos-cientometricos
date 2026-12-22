@@ -1,8 +1,8 @@
-// Quadro "Em números" da página de perguntas: resultados imediatos da base, sem esperar o modelo escrever.
+// Quadro "Em números" da página de perguntas: resultados imediatos da base.
 // Se a pergunta cita um produto do dicionário, mostra a contagem exata desse produto (mesmo critério da página
-// de indicadores: produto no título). Se não cita, resume os artigos mais próximos que a busca encontrou.
+// de indicadores: produto no título). Se não cita, resume os artigos que a busca encontrou.
 
-import { $, html, esc, nome, linhas, filtro, GRADE, artigosPorLinha } from "./base.js";
+import { $, html, esc, nome, linhas, filtro, GRADE, artigosPorLinha, ANOS, RAIZ } from "./base.js";
 
 const fmt = new Intl.NumberFormat("pt-BR");
 const pct = (x) => (x * 100).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "%";
@@ -13,7 +13,7 @@ let padroes = [];
 let instPronta;
 
 export async function prepararNumeros() {
-  const texto = await fetch("dados/brasil/produtos.csv").then((r) => (r.ok ? r.text() : ""));
+  const texto = await fetch(new URL("dados/brasil/produtos.csv", RAIZ)).then((r) => (r.ok ? r.text() : ""));
   for (const linha of texto.split(/\r?\n/).slice(1)) {
     if (!linha.trim()) continue;
     const partes = linha.split(",");
@@ -23,9 +23,9 @@ export async function prepararNumeros() {
   }
 }
 
-function abrirInstituicoes() {
-  instPronta ||= linhas(`create view inst as select id, instituicao from
-    read_parquet('${new URL("dados/brasil/artigo_instituicao.parquet", location.href).href}')`).catch(() => null);
+export function abrirInstituicoes() {
+  instPronta ||= linhas(`create view inst as select id, instituicao, instituicao_id from
+    read_parquet('${new URL("dados/brasil/artigo_instituicao.parquet", RAIZ).href}')`).catch(() => null);
   return instPronta;
 }
 
@@ -110,28 +110,28 @@ async function porUf(where) {
   return [Object.fromEntries(r.map((d) => [d.uf, d.n])), r.slice(0, 5)];
 }
 
-async function porAno(where) {
+async function porAno(where, ini = filtro.anoIni, fim = filtro.anoFim) {
   const r = await linhas(`select ano::int ano, count(*)::int n from a ${where} group by ano order by ano`);
   const mapa = Object.fromEntries(r.map((d) => [d.ano, d.n]));
   const anos = [];
-  for (let y = filtro.anoIni; y <= filtro.anoFim; y++) anos.push({ ano: y, n: mapa[y] || 0 });
+  for (let y = ini; y <= fim; y++) anos.push({ ano: y, n: mapa[y] || 0 });
   return anos;
 }
 
-export async function quadroProduto(produto, outros) {
+export async function quadroProduto(produto, outros, ini = filtro.anoIni, fim = filtro.anoFim) {
   const el = $("p-numeros");
-  const periodo = `ano between ${filtro.anoIni} and ${filtro.anoFim}`;
+  const periodo = `ano between ${ini} and ${fim}`;
   const where = `where ${periodo} and list_contains(produtos, '${esc(produto)}')`;
   const [[k], [{ total }], anos, [mapa, ufs]] = await Promise.all([
     linhas(`select count(*)::int n, avg(is_oa::int) oa, avg(internacional::int) inter,
             avg((uf_aplicacao is not null)::int) aplic from a ${where}`),
     linhas(`select count(*)::int total from a where ${periodo}`),
-    porAno(where), porUf(where),
+    porAno(where, ini, fim), porUf(where),
   ]);
   const p = new URLSearchParams({ produto });
-  if (filtro.anoIni !== 2014) p.set("de", filtro.anoIni);
-  if (filtro.anoFim !== 2025) p.set("ate", filtro.anoFim);
-  const periodoTxt = filtro.anoIni === filtro.anoFim ? `em ${filtro.anoIni}` : `de ${filtro.anoIni} a ${filtro.anoFim}`;
+  if (ini !== ANOS.ini) p.set("de", ini);
+  if (fim !== ANOS.fim) p.set("ate", fim);
+  const periodoTxt = ini === fim ? `em ${ini}` : `de ${ini} a ${fim}`;
   const chips = outros.length
     ? `<p class="tambem">Também na pergunta: ${outros.map((o) => `<button type="button" data-produto="${html(o)}">${html(nome(o))}</button>`).join(" ")}</p>` : "";
   el.innerHTML = `
@@ -155,7 +155,7 @@ export async function quadroProduto(produto, outros) {
   el.hidden = false;
   desenharMapinhas(el);
   el.querySelectorAll(".tambem button").forEach((b) => (b.onclick = () =>
-    quadroProduto(b.dataset.produto, [produto, ...outros.filter((o) => o !== b.dataset.produto)])));
+    quadroProduto(b.dataset.produto, [produto, ...outros.filter((o) => o !== b.dataset.produto)], ini, fim)));
   instituicoes(`select id from a ${where}`);
 }
 
@@ -180,19 +180,19 @@ async function instituicoes(sub) {
     <p class="nota">Embrapa somada: sede e unidades, cada artigo conta uma vez.</p>`;
 }
 
-export async function quadroProximos(ls) {
+export async function quadroProximos(ls, ini = filtro.anoIni, fim = filtro.anoFim) {
   const el = $("p-numeros");
   const where = `where linha in (${ls.map(Number).join(",")})`;
   const [anos, [mapa, ufs], fontes, citados] = await Promise.all([
-    porAno(where), porUf(where),
+    porAno(where, ini, fim), porUf(where),
     linhas(`select fonte, count(*)::int n from a ${where} and fonte is not null group by fonte order by n desc limit 5`),
     linhas(`select linha::int linha, citacoes::int citacoes from a ${where} order by citacoes desc nulls last limit 3`),
   ]);
   const top = await artigosPorLinha(citados.map((c) => c.linha));
   const cit = Object.fromEntries(citados.map((c) => [c.linha, c.citacoes]));
   el.innerHTML = `
-    <div class="num-cab"><div><h3>Os ${fmt.format(ls.length)} artigos mais próximos da pergunta</h3>
-      <p class="nota">A pergunta não cita um produto do dicionário, então não há um total exato: o quadro resume os artigos que a busca achou mais parecidos.</p></div></div>
+    <div class="num-cab"><div><h3>Os ${fmt.format(ls.length)} artigos que a busca achou primeiro</h3>
+      <p class="nota">A pergunta não cita um produto do dicionário, então não há um total exato: o quadro resume os artigos mais relevantes que a busca encontrou.</p></div></div>
     <div class="num-grade">
       <figure><figcaption>Artigos por ano</figcaption>${linhaDoTempo(anos)}</figure>
       <figure><figcaption>Onde estão os autores (UF)</figcaption><div class="mapa-top">${mapinha(mapa)}${topLista(ufs, "uf")}</div></figure>

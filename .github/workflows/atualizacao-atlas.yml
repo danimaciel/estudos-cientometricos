@@ -1,0 +1,132 @@
+name: Atlas (atualização mensal da OpenAlex)
+
+# Recoleta na OpenAlex os artigos do recorte do Atlas (field 11, afiliação no Brasil), de 2014 até o ano corrente,
+# refaz produtos, território e a base do site, codifica no Pergunte só os artigos novos e republica o site.
+# A base de trabalho (CSV por ano, ~200 MB) fica na Release base-openalex, para o git não crescer a cada mês;
+# vão para o git só a base do site (Parquet) e os derivados.
+on:
+  schedule:
+    - cron: "0 7 5 * *"  # dia 5 de cada mês, 4h em Brasília
+  workflow_dispatch:
+    inputs:
+      anos:
+        description: "Anos a recoletar (ex.: 2025-2026). Vazio = de 2014 até o ano corrente."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: atualizacao-atlas
+  cancel-in-progress: false
+
+env:
+  EST: estudos/2026-producao-cientifica-agro
+  OBS: estudos/2026-observatorio-agro
+  FILTRO: primary_topic.field.id:11,authorships.institutions.country_code:BR
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ambiente Python
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet duckdb pandas numpy pyarrow
+          /tmp/venv/bin/pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          /tmp/venv/bin/pip install --quiet sentence-transformers
+
+      - name: Base de trabalho mais recente (Release base-openalex)
+        run: |
+          if gh release view base-openalex >/dev/null 2>&1; then
+            gh release download base-openalex -D "$EST/dados/base" --clobber
+          else
+            echo "Release base-openalex ainda não existe; parte da base do git."
+          fi
+          ls -la "$EST/dados/base"
+
+      - name: Coleta na OpenAlex
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          if [ -z "$OPENALEX_API_KEY" ]; then
+            echo "::error::Falta o segredo OPENALEX_API_KEY (Settings > Secrets and variables > Actions). A OpenAlex exige chave para paginar."
+            exit 1
+          fi
+          ANOS="${{ github.event.inputs.anos }}"
+          ANOS="${ANOS:-2014-$(date -u +%Y)}"
+          echo "Anos: $ANOS"
+          python3 -I comum/openalex/openalex.py coletar --filtro "$FILTRO" --anos "$ANOS" \
+            --nome agro_br --destino /tmp/bruto --comprimir --aceito-volume
+          python3 -I comum/openalex/openalex.py status --destino /tmp/bruto
+
+      - name: Base de trabalho (só os anos coletados) e conferência
+        run: |
+          python3 -I comum/openalex/base_trabalho.py --bruto /tmp/bruto --saida /tmp/base_nova
+          python3 -I "$OBS/scripts/00_juntar_base.py" /tmp/base_nova "$EST/dados/base"
+          rm -rf /tmp/bruto
+
+      - name: Produtos e território
+        run: |
+          python3 -I comum/produtos/identificar.py --base "$EST/dados/base" --saida "$EST/dados/derivados/artigo_produto.csv.gz"
+          python3 -I comum/territorio/localizar.py --base "$EST/dados/base" --saida "$EST/dados/derivados"
+
+      - name: Base do site
+        run: |
+          cp "$OBS/dados/site/brasil/artigos.parquet" /tmp/artigos_anterior.parquet
+          /tmp/venv/bin/python -I "$OBS/scripts/01_base_site_brasil.py"
+
+      - name: Vetores do Pergunte (só os artigos novos)
+        run: |
+          mkdir -p /tmp/pergunte_anterior
+          gh release download pergunte-vetores -p 'pergunte.tar.gz' -O - | tar -xz -C /tmp/pergunte_anterior
+          /tmp/venv/bin/python -I "$OBS/scripts/02_vetores_pergunte.py" \
+            --anterior /tmp/pergunte_anterior --artigos-anterior /tmp/artigos_anterior.parquet
+          tar -czf /tmp/pergunte.tar.gz -C "$OBS/dados/pergunte" info.json bits.bin vet
+
+      - name: Produção do IBGE (se o SIDRA responder)
+        continue-on-error: true
+        run: |
+          if /tmp/venv/bin/python "$EST/scripts/06_coleta_ibge.py" \
+             && /tmp/venv/bin/python "$EST/scripts/07_producao_produto_uf.py" \
+             && /tmp/venv/bin/python "$EST/scripts/08_conferencia_ibge.py"; then
+            echo "IBGE conferido."
+          else
+            echo "::warning::IBGE não atualizado; mantida a versão anterior."
+            git checkout -- "$EST/dados/ibge"
+          fi
+
+      - name: Publicar (Releases, git e site)
+        run: |
+          # 1) base de trabalho na Release (estar à frente do git não atrapalha: a próxima rodada parte dela)
+          gh release view base-openalex >/dev/null 2>&1 || gh release create base-openalex \
+            --title "Base de trabalho da OpenAlex (atualização mensal)" \
+            --notes "CSV por ano gerados por comum/openalex/base_trabalho.py, substituídos a cada atualização do Atlas."
+          gh release upload base-openalex "$EST"/dados/base/*.csv.gz "$EST/dados/base/resumo_base_trabalho.json" --clobber
+          git checkout -- "$EST/dados/base"
+          git clean -fdq -- "$EST/dados/base"
+
+          # 2) base do site e derivados no git; para aqui se o push falhar, antes de trocar os vetores
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$EST/dados/derivados" "$OBS/dados/site/brasil" "$EST/dados/ibge"
+          git commit -m "Atlas: atualização da OpenAlex de $(date -u +%Y-%m-%d)" || echo "Nada mudou no git."
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 15
+          done
+          git fetch origin main
+          git merge-base --is-ancestor HEAD origin/main
+
+          # 3) vetores do Pergunte, que acompanham o artigos.parquet que acabou de ir para o git
+          gh release upload pergunte-vetores /tmp/pergunte.tar.gz --clobber
+
+          # um push feito com o token do GitHub Actions não dispara outro workflow; o site é chamado à mão
+          gh workflow run site.yml --ref main
+          cat "$OBS/dados/site/brasil/resumo.json"

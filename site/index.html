@@ -7,12 +7,12 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Pergunte ao Atlas da Ciência Agrícola</title>
-<meta name="description" content="Pergunte o que a pesquisa agrícola brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com busca e mapas no navegador.">
+<meta name="description" content="Pergunte o que a pesquisa agrícola brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com respostas e mapas no navegador.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Atlas da Ciência Agrícola">
 <meta property="og:title" content="Pergunte ao Atlas da Ciência Agrícola">
-<meta property="og:description" content="Pergunte o que a pesquisa agrícola brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com busca e mapas no navegador.">
+<meta property="og:description" content="Pergunte o que a pesquisa agrícola brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com respostas e mapas no navegador.">
 <meta property="og:url" content="https://danimaciel.github.io/estudos-cientometricos/">
 <meta property="og:image" content="https://danimaciel.github.io/estudos-cientometricos/cartao.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Atlas da Ciência Agrícola: Pergunte ao Atlas, versão beta">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pergunte ao Atlas da Ciência Agrícola">
-<meta name="twitter:description" content="Pergunte o que a pesquisa agrícola brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com busca e mapas no navegador.">
+<meta name="twitter:description" content="Pergunte o que a pesquisa agrícola brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com respostas e mapas no navegador.">
 <meta name="twitter:image" content="https://danimaciel.github.io/estudos-cientometricos/cartao.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,23 +33,17 @@
   <div class="hero-wrap">
     <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="./" aria-current="page"><span aria-hidden="true">?</span> Pergunte ao Atlas</a><a href="indicadores.html" data-leva-filtros="indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="em-numeros.html"><span aria-hidden="true">#</span> Em números</a><a href="financiamento.html"><span aria-hidden="true">$</span> Financiamento</a><a href="sobre.html"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
     <h1>Atlas da <em>Ciência Agrícola</em></h1>
-    <p class="sub">Faça uma pergunta sobre o que a pesquisa agrícola com autoria brasileira estudou entre 2014 e 2025. Eu procuro os artigos mais próximos no recorte escolhido, e um modelo de linguagem que roda no seu navegador escreve a resposta citando os artigos.</p>
-    <div class="hero-config">
-      <label for="p-modelo">Modelo de linguagem que escreve a resposta</label>
-      <select id="p-modelo">
-        <option value="gemma-2-2b-it">Recomendado · Gemma 2 2B (cerca de 1,5 GB)</option>
-        <option value="Llama-3.2-1B-Instruct">Leve, para celular · Llama 3.2 1B (cerca de 900 MB)</option>
-        <option value="Qwen2.5-3B-Instruct">Mais cauteloso · Qwen 2.5 3B (cerca de 2 GB)</option>
-        <option value="Qwen2.5-7B-Instruct">Mais completo · Qwen 2.5 7B (cerca de 4,5 GB; precisa de placa de vídeo boa)</option>
-      </select>
-      <ul>
-        <li>O modelo roda no seu próprio navegador: é baixado na primeira pergunta e fica guardado para as próximas.</li>
-        <li>Toda pergunta recebe na hora uma resposta rápida, com as frases dos artigos. A IA escreve um texto só quando você pede, e cita cada artigo, como [1].</li>
-      </ul>
-      <p class="hero-estado" id="p-estado">Preparando a busca...</p>
-      <p class="hero-aviso" id="p-aviso-gpu" hidden>Este navegador não tem WebGPU: mostro os artigos mais próximos, sem a resposta escrita. Use Chrome ou Edge atualizados para ter a resposta.</p>
+    <p class="sub apresentacao">O que a pesquisa agrícola com autoria brasileira publicou desde 2014: <b id="c-artigos">205 mil</b> artigos e revisões, contados por produto, estado, instituição e periódico, ao lado dos pedidos de patente do INPI e das chamadas de financiamento abertas.</p>
+    <form id="capa-pergunta" class="capa-pergunta">
+      <input id="p-texto" type="text" placeholder="Pergunte ao Atlas. Ex.: quais instituições mais publicam sobre café em Minas Gerais?" aria-label="Pergunte ao Atlas" autocomplete="off">
+      <button id="p-enviar" type="submit">Perguntar</button>
+    </form>
+    <div class="capa-sugestoes" aria-label="Sugestões de pergunta">
+      <button type="button">Quantos artigos da Embrapa sobre soja?</button>
+      <button type="button">Como evoluiu a pesquisa sobre mandioca no Nordeste?</button>
+      <button type="button">O que se pesquisou sobre ferrugem do café?</button>
     </div>
-    <p class="fonte">Busca em 205 mil artigos e revisões da <a href="https://openalex.org">OpenAlex</a> (CC0). Nada do que você escreve sai do seu computador, exceto a consulta dos resumos dos artigos escolhidos na OpenAlex.</p>
+    <p class="fonte">Dados abertos da <a href="https://openalex.org">OpenAlex</a> (CC0), do INPI e do IBGE. A resposta abre ao lado, contada no seu navegador.</p>
   </div>
 </header>
 <div class="viz-root conversa">
@@ -57,62 +51,16 @@
   <img src="" alt="" width="1200" height="630">
   <div><span class="rotulo">Destaque do mês</span><h2></h2><p></p><span class="ir">Ver a página →</span></div>
 </a>
-<section class="cartao" id="pergunte">
-  <p class="nota" id="p-indisponivel" hidden>A busca por perguntas ainda está sendo preparada.</p>
-  <div class="p-corpo">
-    <section class="filtros p-filtros" aria-label="Recorte da busca">
-      <label>Categoria <select id="f-categoria"><option value="">Todas</option></select></label>
-      <label>Produto <select id="f-produto"><option value="">Todos</option></select></label>
-      <label>De <select id="f-ano-ini"></select></label>
-      <label>Até <select id="f-ano-fim"></select></label>
-      <span id="p-recorte" class="status">Carregando a base...</span>
-    </section>
-    <form id="p-form" class="busca">
-      <input id="p-texto" type="text" placeholder="Ex.: o que se pesquisou sobre ferrugem do café no Cerrado?" aria-label="Sua pergunta">
-      <button id="p-enviar" type="submit" disabled>Perguntar</button>
-    </form>
-    <div class="sugestoes" aria-label="Sugestões de pergunta">
-      <button type="button">Quais métodos foram usados para controlar a ferrugem do café?</button>
-      <button type="button">O que se estudou sobre integração lavoura-pecuária no Cerrado?</button>
-      <button type="button">Como a seca afeta a produtividade da soja?</button>
-      <button type="button">Que pesquisas tratam de bem-estar de bovinos leiteiros?</button>
-    </div>
-    <div id="p-saida" hidden>
-      <p class="pergunta-eco" id="p-pergunta-eco"></p>
-      <section id="p-numeros" class="p-numeros" aria-label="Em números" hidden></section>
-      <section class="p-bloco-resposta" aria-live="polite">
-        <p class="rotulo-rapida">Resposta rápida · frases dos artigos mais próximos da sua pergunta</p>
-        <ul id="p-rapida" class="p-rapida"></ul>
-        <div id="p-resposta" class="p-resposta" hidden></div>
-        <div class="p-acoes">
-          <button type="button" id="p-ia-botao" class="botao-ia" hidden>Escrever resposta com IA</button>
-          <span id="p-ia-aviso" class="nota" hidden>A resposta escrita precisa de WebGPU (Chrome ou Edge atualizados).</span>
-        </div>
-      </section>
-      <div id="p-compartilhar" class="p-compartilhar" hidden>
-        <span>Compartilhar esta resposta</span>
-        <button type="button" id="p-copiar">Copiar</button>
-        <button type="button" id="p-email">E-mail</button>
-        <button type="button" id="p-whatsapp">WhatsApp</button>
-        <button type="button" id="p-nova" class="nova">Nova pergunta</button>
-      </div>
-      <h3>Artigos usados</h3>
-      <ol id="p-fontes" class="p-fontes"></ol>
-      <div id="p-mais-bloco" hidden>
-        <h3 id="p-mais-titulo" hidden>Outros artigos próximos da pergunta</h3>
-        <ol id="p-mais" class="p-fontes p-mais"></ol>
-        <button type="button" id="p-mais-botao" class="mais">Mostrar mais 20 artigos próximos</button>
-      </div>
-      <p class="nota">A resposta rápida reúne frases dos títulos e resumos dos artigos, sem reescrever. A resposta com IA é escrita por um modelo de linguagem a partir desses mesmos artigos e pode conter erros: confira sempre nos artigos.</p>
-    </div>
-  </div>
-</section>
+<nav class="atalhos" aria-label="Partes do Atlas">
+  <a class="cartao atalho" href="indicadores.html"><span class="ico" aria-hidden="true">▦</span><h2>Indicadores e mapa</h2><p>Painel com filtros por produto, período, UF, periódico e depositante de patente.</p></a>
+  <a class="cartao atalho" href="em-numeros.html"><span class="ico" aria-hidden="true">#</span><h2>Em números</h2><p>Uma página por produto e por estado, pronta para compartilhar.</p></a>
+  <a class="cartao atalho" href="financiamento.html"><span class="ico" aria-hidden="true">$</span><h2>Financiamento</h2><p>Chamadas abertas para pesquisa agrícola, verificadas todo dia.</p></a>
+</nav>
 
 <footer>
   <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex e do IBGE. <a href="sobre.html">Sobre o Atlas</a></p>
 </footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script type="module" src="pergunte.js"></script>
 <script type="module" src="destaque.js"></script>
 </body>
