@@ -34,7 +34,9 @@ import html
 import json
 import re
 import sys
+import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -60,10 +62,21 @@ AGENTE = "Mozilla/5.0 (compatible; AtlasCienciaAgricola-financiamento/1.0; +http
 
 # ---------------------------------------------------------------- utilidades
 
-def baixar(url, dados=None, cabecalhos=None, tempo=60):
-    req = urllib.request.Request(url, data=dados, headers={"User-Agent": AGENTE, **(cabecalhos or {})})
-    with urllib.request.urlopen(req, timeout=tempo) as r:
-        return r.read().decode(r.headers.get_content_charset() or "utf-8", errors="replace")
+def baixar(url, dados=None, cabecalhos=None, tempo=60, tentativas=4):
+    """Baixa com novas tentativas (30 s, 60 s, 120 s): falhas de rede passageiras não deixam a fonte sem leitura."""
+    for n in range(tentativas):
+        req = urllib.request.Request(url, data=dados, headers={"User-Agent": AGENTE, **(cabecalhos or {})})
+        try:
+            with urllib.request.urlopen(req, timeout=tempo) as r:
+                return r.read().decode(r.headers.get_content_charset() or "utf-8", errors="replace")
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or n == tentativas - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
+            if n == tentativas - 1:
+                raise
+        print(f"  nova tentativa em {30 * 2 ** n} s: {url[:80]}", file=sys.stderr)
+        time.sleep(30 * 2 ** n)
 
 
 def texto(fragmento):
