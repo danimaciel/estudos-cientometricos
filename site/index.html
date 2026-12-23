@@ -27,38 +27,44 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
+<body class="capa">
 <header class="hero">
   <svg class="relevo" id="relevo" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <div class="hero-wrap">
-    <div class="marca"><nav class="abas" aria-label="Páginas do site"><a href="./" aria-current="page"><span aria-hidden="true">?</span> Pergunte</a><a href="indicadores.html" data-leva-filtros="indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="em-numeros.html"><span aria-hidden="true">#</span> Em números</a><a href="financiamento.html"><span aria-hidden="true">$</span> Financiamento</a><a href="sobre.html"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
-    <div class="logo"><img src="logo-folha.svg" alt="" width="108" height="108"><div><h1>Agrociência Brasil</h1><p>Observatório da Pesquisa Agropecuária</p></div></div>
-    <p class="sub apresentacao">O que a pesquisa agropecuária com autoria brasileira publicou desde 2014: <b id="c-artigos">205 mil</b> artigos e revisões, contados por produto, estado, instituição e periódico, ao lado dos pedidos de patente do INPI e das chamadas de financiamento abertas.</p>
+    <div class="marca"><a class="nome" href="./"><img src="logo-folha.svg" alt="" width="34" height="34">Agrociência Brasil</a><nav class="abas" aria-label="Páginas do site"><a href="./" aria-current="page">Pergunte</a><a href="indicadores.html" data-leva-filtros="indicadores.html">Indicadores e mapa</a><a href="em-numeros.html">Em números</a><a href="financiamento.html">Financiamento</a><a href="sobre.html">Sobre</a></nav></div>
+    <img class="ilustracao" id="ilustracao" alt="" hidden>
+    <h1>Observatório da <em>Pesquisa Agropecuária</em></h1>
+    <p class="sub apresentacao">Explore <span id="c-artigos">205 mil</span> artigos e revisões da pesquisa agropecuária brasileira desde 2014, além de patentes e editais abertos.</p>
     <form id="capa-pergunta" class="capa-pergunta">
       <input id="p-texto" type="text" placeholder="Ex.: quais instituições mais publicam sobre café em Minas Gerais?" aria-label="Faça uma pergunta" autocomplete="off">
       <button id="p-enviar" type="submit">Perguntar</button>
     </form>
     <div class="capa-sugestoes" aria-label="Sugestões de pergunta">
-      <button type="button">Quantos artigos da Embrapa sobre soja?</button>
-      <button type="button">Como evoluiu a pesquisa sobre mandioca no Nordeste?</button>
-      <button type="button">O que se pesquisou sobre ferrugem do café?</button>
+      <button type="button" data-pergunta="Quantos artigos da Embrapa sobre soja?">Soja na Embrapa</button>
+      <button type="button" data-pergunta="Como evoluiu a pesquisa sobre mandioca no Nordeste?">Mandioca no Nordeste</button>
+      <button type="button" data-pergunta="O que se pesquisou sobre ferrugem do café?">Ferrugem do café</button>
     </div>
-    <p class="fonte">Dados abertos da <a href="https://openalex.org">OpenAlex</a> (CC0), do INPI e do IBGE. A resposta abre ao lado, contada no seu navegador.</p>
+    <p class="fonte">Versão beta. Dados abertos da <a href="https://openalex.org">OpenAlex</a>, do INPI e do IBGE.</p>
   </div>
 </header>
 <div class="viz-root conversa">
-<a class="cartao destaque" id="destaque" href="em-numeros.html" hidden>
-  <img src="" alt="" width="1200" height="630">
-  <div><span class="rotulo">Destaque do mês</span><h2></h2><p></p><span class="ir">Ver a página →</span></div>
-</a>
+<section class="destaque" id="destaque" aria-labelledby="destaque-titulo" hidden>
+  <div>
+    <p class="rotulo">Destaque do mês</p>
+    <h2 id="destaque-titulo"></h2>
+    <p class="frase"></p>
+    <a class="ir" href="em-numeros.html">Explorar os números →</a>
+  </div>
+  <dl class="destaque-numeros"></dl>
+</section>
 <nav class="atalhos" aria-label="Partes do site">
-  <a class="cartao atalho" href="indicadores.html"><span class="ico" aria-hidden="true">▦</span><h2>Indicadores e mapa</h2><p>Painel com filtros por produto, período, UF, periódico e depositante de patente.</p></a>
-  <a class="cartao atalho" href="em-numeros.html"><span class="ico" aria-hidden="true">#</span><h2>Em números</h2><p>Uma página por produto e por estado, pronta para compartilhar.</p></a>
-  <a class="cartao atalho" href="financiamento.html"><span class="ico" aria-hidden="true">$</span><h2>Financiamento</h2><p>Chamadas abertas para pesquisa agropecuária, verificadas todo dia.</p></a>
+  <a href="indicadores.html">Indicadores e mapa <span aria-hidden="true">↗</span></a>
+  <a href="em-numeros.html">Em números <span aria-hidden="true">↗</span></a>
+  <a href="financiamento.html">Financiamento <span aria-hidden="true">↗</span></a>
 </nav>
 
 <footer>
-  <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex e do IBGE. <a href="sobre.html">Sobre o projeto</a></p>
+  <p class="pessoal">Versão beta. Projeto independente, feito com dados abertos da OpenAlex e do IBGE. <a href="sobre.html">Sobre o projeto</a></p>
 </footer>
 </div>
 <script type="module" src="pergunte.js"></script>

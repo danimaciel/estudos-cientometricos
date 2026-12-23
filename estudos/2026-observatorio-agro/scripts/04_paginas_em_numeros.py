@@ -242,8 +242,8 @@ CABECA = """<!DOCTYPE html>
 <body>
 <header class="hero">
   <div class="hero-wrap">
-    <div class="marca"><nav class="abas" aria-label="Páginas do site"><a href="{raiz}"><span aria-hidden="true">?</span> Pergunte</a><a href="{raiz}indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="{raiz}em-numeros.html" aria-current="page"><span aria-hidden="true">#</span> Em números</a><a href="{raiz}financiamento.html"><span aria-hidden="true">$</span> Financiamento</a><a href="{raiz}sobre.html"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
-    <p class="trilha"><a href="{raiz}">Agrociência Brasil</a> · <a href="{raiz}em-numeros.html">Em números</a> · {trilha}</p>
+    <div class="marca"><a class="nome" href="{raiz}"><img src="{raiz}logo-folha.svg" alt="" width="34" height="34">Agrociência Brasil</a><nav class="abas" aria-label="Páginas do site"><a href="{raiz}">Pergunte</a><a href="{raiz}indicadores.html">Indicadores e mapa</a><a href="{raiz}em-numeros.html" aria-current="page">Em números</a><a href="{raiz}financiamento.html">Financiamento</a><a href="{raiz}sobre.html">Sobre</a></nav></div>
+    <p class="trilha"><a href="{raiz}em-numeros.html">Em números</a> · {trilha}</p>
     {h1}
     <p class="sub">{sub}</p>
     <p class="fonte">Dados: <a href="https://openalex.org">OpenAlex</a> (CC0), artigos e revisões do campo Agricultural and Biological Sciences com ao menos uma afiliação no Brasil, {ano_ini} a {ano_fim}. Atualizado em {atualizado}.</p>
@@ -254,7 +254,7 @@ CABECA = """<!DOCTYPE html>
 
 RODAPE = """
 <footer>
-  <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex e do IBGE. <a href="{raiz}sobre.html">Sobre o projeto</a></p>
+  <p class="pessoal">Versão beta. Projeto independente, feito com dados abertos da OpenAlex e do IBGE. <a href="{raiz}sobre.html">Sobre o projeto</a></p>
 </footer>
 </div>
 <script>
@@ -477,9 +477,9 @@ def pagina_indice(produtos, por_cat, ufs, ufs_nome, hoje):
         titulo="Em números", url=URL + "em-numeros.html", imagem=URL + "cartao.jpg",
         descricao="Uma página por produto e por UF com os números da pesquisa agropecuária brasileira de 2014 a 2025, prontas para compartilhar.",
         alt="Agrociência Brasil", raiz=raiz, trilha="todas as páginas",
-        h1='<div class="logo"><img src="logo-folha.svg" alt="" width="108" height="108"><div><h1>Agrociência Brasil</h1><p>Observatório da Pesquisa Agropecuária</p></div></div>',
+        h1='<h1>Em números</h1>',
         sub="Uma página para cada produto e cada UF, com os principais números e um link próprio para compartilhar.",
-        ano_ini=ANO_INI, ano_fim=ANO_FIM, atualizado=hoje).replace('<p class="trilha"><a href="">Agrociência Brasil</a> · <a href="em-numeros.html">Em números</a> · todas as páginas</p>', "")
+        ano_ini=ANO_INI, ano_fim=ANO_FIM, atualizado=hoje).replace('<p class="trilha"><a href="em-numeros.html">Em números</a> · todas as páginas</p>', "")
     blocos = []
     for cat in sorted(por_cat, key=lambda c: c.lower()):
         itens = sorted(por_cat[cat], key=lambda p: -produtos[p])
@@ -627,7 +627,11 @@ def main():
         cartao(pasta / "cartao.jpg", f"{nome(p)} em números", num(r["n"]),
                f"artigos com autoria brasileira, {ANO_INI} a {ANO_FIM}", info, r["anos"],
                f"{ordinal(rank)} produto mais estudado")
-        itens[f"produto/{p}"] = {"titulo": f"{nome(p)} em números", "texto": descricao}
+        itens[f"produto/{p}"] = {
+            "titulo": f"{nome(p)} em números", "texto": descricao,
+            "frase": (f"{ufs_nome[lider]} lidera a pesquisa brasileira sobre {nome(p).lower()}, com {pct(r['ufs'][0][1] / r['n'])} dos artigos."
+                      if lider else ""),
+            "numeros": [[num(r["n"]), "artigos"], [pct(r["oa"]), "em acesso aberto"]]}
 
     por_uf = dict(c.execute("select u, count(*) from (select unnest(uf_origem) u from a) group by 1").fetchall())
     ordem_uf = sorted(por_uf, key=lambda u: -por_uf[u])
@@ -649,7 +653,10 @@ def main():
             info.append(f"Mais estudados: {', '.join(nome(p).lower() for p, _ in prods[:3])}")
         cartao(pasta / "cartao.jpg", f"{ufs_nome[uf]} em números", num(r["n"]),
                f"artigos de pesquisa agropecuária, {ANO_INI} a {ANO_FIM}", info, r["anos"], f"{ordinal(rank, True)} UF em artigos")
-        itens[f"uf/{uf.lower()}"] = {"titulo": f"{ufs_nome[uf]} em números", "texto": descricao}
+        itens[f"uf/{uf.lower()}"] = {
+            "titulo": f"{ufs_nome[uf]} em números", "texto": descricao,
+            "frase": f"Produtos mais estudados: {', '.join(nome(p).lower() for p, _ in prods[:3])}." if prods else "",
+            "numeros": [[num(r["n"]), "artigos"], [pct(r["oa"]), "em acesso aberto"]]}
 
     (site / "em-numeros.html").write_text(pagina_indice(contagem, por_cat, por_uf, ufs_nome, hoje), encoding="utf-8")
     destaques(itens, site / "dados" / "destaques.json")

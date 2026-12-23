@@ -6,7 +6,7 @@ import { perguntar } from "./chat.js";
 
 relevo();
 $("capa-pergunta").onsubmit = (e) => { e.preventDefault(); const q = $("p-texto").value; $("p-texto").value = ""; perguntar(q); };
-document.querySelectorAll(".capa-sugestoes button").forEach((b) => (b.onclick = () => perguntar(b.textContent)));
+// as sugestões têm data-pergunta: o chat.js abre a conversa com a pergunta inteira
 // número de artigos da base, arredondado em milhares
 fetch(new URL("dados/brasil/resumo.json", RAIZ)).then((r) => (r.ok ? r.json() : null)).then((j) => {
   if (j?.artigos) $("c-artigos").textContent = `${Math.floor(j.artigos / 1000).toLocaleString("pt-BR")} mil`;
