@@ -119,6 +119,7 @@ async function iniciar() {
   $("mais-artigos").onclick = () => buscar(true);
   $("busca-pes").onsubmit = (e) => { e.preventDefault(); listarPesquisadores(); };
   $("mais-pes").onclick = () => listarPesquisadores(true);
+  vigiarPesquisadores();
 
   await carregarMalha();
   await carregarProducao();
@@ -143,7 +144,7 @@ async function iniciar() {
   await lerUrl();
   await atualizar();
   if (cruz.dep) abrirGaveta(cruz.dep.chave);
-  if (location.hash === "#artigos") { await buscar(); $("artigos").scrollIntoView(); }
+  if (location.hash === "#artigos") $("artigos").scrollIntoView();
   if (location.hash === "#pesquisadores") { await listarPesquisadores(); $("pesquisadores").scrollIntoView(); }
 }
 
@@ -187,8 +188,8 @@ async function atualizar() {
   await desenharMapa();
   if (temPatentes) await atualizarPatentes(anos);
   $("status").textContent = DICA;
-  if (!$("resultados").hidden || $("q").value.trim()) await buscar();
-  if (!$("pes-tabela").hidden) await listarPesquisadores();
+  pesquisadoresMudaram();
+  await buscar();
 }
 
 function eixoBase() {
@@ -414,17 +415,24 @@ function dica(ev, conteudo) {
   t.style.left = ev.clientX + 14 + "px"; t.style.top = ev.clientY + 14 + "px";
 }
 
-let pagina = 0;
+// As duas listas se preenchem sozinhas a cada mudança de filtro: começam curtas e crescem no botão "Mostrar mais".
+// "vez" descarta a resposta de um recorte que já mudou enquanto a consulta rodava.
+const PRIMEIROS = 20;
+
+let vezArt = 0;
 async function buscar(mais = false) {
+  const minha = ++vezArt;
   const q = $("q").value.trim();
-  const tab = $("resultados");
-  pagina = mais ? pagina + 1 : 0;
+  const tab = $("resultados"), tbody = tab.querySelector("tbody");
+  const pula = mais ? tbody.rows.length : 0;
+  if (!mais) $("mais-artigos").hidden = true;
   const termos = q.split(/\s+/).filter(Boolean).map((t) => `and titulo ilike '%${esc(t)}%'`).join(" ");
   const w = `${ondeA()} ${termos}`;
   const [{ n }] = await linhas(`select count(*)::int n from a ${w}`);
   const res = await linhas(`select ano::int ano, titulo, doi, id, produtos, uf_origem, citacoes::int citacoes
-                            from a ${w} order by citacoes desc nulls last, ano desc limit 100 offset ${pagina * 100}`);
-  const mostrados = Math.min(n, (pagina + 1) * 100);
+                            from a ${w} order by citacoes desc nulls last, ano desc, id limit ${mais ? 100 : PRIMEIROS} offset ${pula}`);
+  if (minha !== vezArt) return;
+  const mostrados = pula + res.length;
   $("busca-info").textContent = `${fmt.format(n)} artigos${q ? ` com "${q}" no título` : " no recorte"}; mostrando ${fmt.format(mostrados)}, os mais citados primeiro.`;
   const corpo = res.map((r) => {
     const link = r.doi ? `https://doi.org/${r.doi}` : `https://openalex.org/${r.id}`;
@@ -433,20 +441,40 @@ async function buscar(mais = false) {
     return `<tr><td>${r.ano}</td><td><a href="${html(link)}" target="_blank" rel="noopener">${html(r.titulo)}</a></td>
             <td>${html(prods)}</td><td>${html(ufs)}</td><td class="num">${fmt.format(r.citacoes ?? 0)}</td></tr>`;
   }).join("");
-  const tbody = tab.querySelector("tbody");
   tbody.innerHTML = mais ? tbody.innerHTML + corpo : corpo;
   tab.hidden = n === 0;
   $("mais-artigos").hidden = mostrados >= n;
 }
 
 
-// Pesquisadores do recorte: autores com afiliação no Brasil (OpenAlex), baixados só quando a pessoa pede a lista.
-let paginaPes = 0;
+// Pesquisadores do recorte: autores com afiliação no Brasil (OpenAlex), cerca de 10 MB
+// baixados só quando a pessoa chega perto da seção, para não pesar na abertura do painel.
+let pesPerto = false, pesPendente = false;
+
+function vigiarPesquisadores() {
+  new IntersectionObserver(([e]) => {
+    pesPerto = e.isIntersecting;
+    if (pesPerto && pesPendente) listarPesquisadores();
+  }, { rootMargin: "1000px 0px" }).observe($("pesquisadores"));
+}
+
+function pesquisadoresMudaram() {
+  vezPes++;
+  pesPendente = true;
+  $("pes-info").textContent = "Carregando os pesquisadores do recorte...";
+  $("pes-tabela").hidden = $("mais-pes").hidden = true;
+  if (pesPerto) listarPesquisadores();
+}
+
+let vezPes = 0;
 async function listarPesquisadores(mais = false) {
-  const info = $("pes-info"), tab = $("pes-tabela");
-  if (!(await abrirAutores())) { info.textContent = "A lista de pesquisadores não carregou agora. Tente de novo em instantes."; return; }
-  paginaPes = mais ? paginaPes + 1 : 0;
-  if (!mais) info.textContent = "Contando...";
+  const minha = ++vezPes;
+  const info = $("pes-info"), tab = $("pes-tabela"), tbody = tab.querySelector("tbody");
+  const pula = mais ? tbody.rows.length : 0;
+  if (!mais) { pesPendente = false; info.textContent = "Carregando os pesquisadores do recorte..."; $("mais-pes").hidden = true; }
+  const abriu = await abrirAutores();
+  if (minha !== vezPes) return;
+  if (!abriu) { pesPendente = true; info.textContent = "A lista de pesquisadores não carregou agora. Tente de novo em instantes."; return; }
   const q = $("q-pes").value.trim();
   const filtroQ = q ? `where strip_accents(lower(au.autor)) like strip_accents(lower('%${esc(q)}%'))
       or strip_accents(lower(s.inst)) like strip_accents(lower('%${esc(q)}%'))` : "";
@@ -458,14 +486,14 @@ async function listarPesquisadores(mais = false) {
     select s.*, au.autor, au.orcid, coalesce(h.c, 1) > 1 homonimo from s join autores au using (autor_id)
     left join homo h on h.k = lower(au.autor) ${filtroQ}`;
   const [{ n }] = await linhas(`select count(*)::int n from (${base})`);
-  const rs = await linhas(`${base} order by n desc, cit desc, autor limit 50 offset ${paginaPes * 50}`);
-  const mostrados = Math.min(n, (paginaPes + 1) * 50);
+  const rs = await linhas(`${base} order by n desc, cit desc, autor, autor_id limit ${mais ? 50 : PRIMEIROS} offset ${pula}`);
+  if (minha !== vezPes) return;
+  const mostrados = pula + rs.length;
   info.textContent = `${fmt.format(n)} pesquisadores${q ? ` com "${q}" no nome ou na instituição` : " no recorte"}; mostrando ${fmt.format(mostrados)}, de quem mais publicou para quem menos.`;
   const corpo = rs.map((r) => `<tr><td><a href="https://openalex.org/${html(r.autor_id)}" target="_blank" rel="noopener">${html(r.autor)}</a>${r.homonimo ? " *" : ""}</td>
       <td>${html(r.inst ?? "")}</td><td class="num">${fmt.format(r.n)}</td><td class="num">${fmt.format(r.cit ?? 0)}</td>
       <td>${r.a0 === r.a1 ? r.a0 : `${r.a0} a ${r.a1}`}</td>
       <td>${r.orcid ? `<a href="https://orcid.org/${html(r.orcid)}" target="_blank" rel="noopener">${html(r.orcid)}</a>` : ""}</td></tr>`).join("");
-  const tbody = tab.querySelector("tbody");
   tbody.innerHTML = mais ? tbody.innerHTML + corpo : corpo;
   tab.hidden = n === 0;
   $("mais-pes").hidden = mostrados >= n;
