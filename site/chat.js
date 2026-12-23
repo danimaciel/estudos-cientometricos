@@ -145,3 +145,7 @@ if (campoCapa && "IntersectionObserver" in window) {
   fab.classList.add("chat-fab-oculto");
   new IntersectionObserver(([e]) => fab.classList.toggle("chat-fab-oculto", e.isIntersecting)).observe(campoCapa);
 }
+
+// No celular o menu rola para o lado: deixa a página atual à vista.
+const abaAtual = document.querySelector('.abas [aria-current="page"]');
+if (abaAtual) abaAtual.parentElement.scrollLeft = abaAtual.offsetLeft - abaAtual.parentElement.offsetLeft - 60;

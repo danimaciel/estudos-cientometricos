@@ -47,17 +47,15 @@ a { color: var(--accent); }
   background: radial-gradient(120% 90% at 85% 0%, #2a7a4f 0%, #0d3b2a 55%, #082619 100%); }
 .relevo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .22; }
 .hero-wrap { position: relative; max-width: 1320px; margin: 0 auto; padding: 20px 20px 34px; }
-.marca { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+/* Menu: nome com a folha à esquerda, páginas à direita, a atual sublinhada, linha fina embaixo */
+.marca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 28px; padding-bottom: 12px; margin-bottom: 28px; border-bottom: 1px solid #f3f1e666; }
+.marca .nome { display: inline-flex; align-items: center; gap: 12px; font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: 21px; line-height: 1; color: var(--hero-ink); text-decoration: none; white-space: nowrap; }
+.beta { margin: 0 0 12px; }
 .selo { font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: 18px; }
 .etiqueta { font-size: 12px; color: var(--leaf); border: 1px solid #a9cf6e66; border-radius: 999px; padding: 3px 10px; }
 h1 { font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: clamp(32px, 5vw, 52px); line-height: 1.05;
      margin: 0 0 12px; letter-spacing: -0.01em; }
 h1 em { font-style: normal; color: var(--leaf); }
-/* Logo: folha com nervuras em rede (logo-folha.svg, a mesma do favicon), nome e subtítulo */
-.logo { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 20px); margin: 0 0 18px; }
-.logo img { width: clamp(70px, 8.5vw, 108px); height: auto; flex-shrink: 0; }
-.logo h1 { font-size: clamp(33px, 5.4vw, 66px); line-height: 1; margin: 0 0 6px; }
-.logo p { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(17px, 2vw, 25px); line-height: 1.2; color: var(--leaf); margin: 0; }
 h2 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 20px; margin: 0 0 12px; }
 .sub { margin: 0 0 6px; max-width: 640px; font-size: 16px; }
 .fonte { margin: 0; color: #f3f1e6b3; font-size: 13px; max-width: 640px; }
@@ -137,11 +135,10 @@ h3 { font-size: 14px; margin: 12px 0 6px; color: var(--text-secondary); }
 .p-fontes .n { grid-row: span 2; font-weight: 600; color: var(--green-700); }
 .p-fontes .meta { font-size: 12px; color: var(--text-secondary); }
 
-.abas { display: flex; gap: 6px; background: #00000033; border: 1px solid #ffffff33; border-radius: 999px; padding: 4px; }
-.abas a { color: var(--hero-ink); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 18px; border-radius: 999px; }
-.abas a span { display: inline-block; width: 1.1em; text-align: center; opacity: .8; }
-.abas a:hover { background: #ffffff1f; }
-.abas a[aria-current="page"] { background: var(--leaf); color: var(--green-900); font-weight: 600; }
+.abas { display: flex; gap: 28px; }
+.abas a { color: var(--hero-ink); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 0 5px; border-bottom: 2px solid transparent; white-space: nowrap; }
+.abas a:hover { border-bottom-color: #f3f1e680; }
+.abas a[aria-current="page"] { border-bottom-color: var(--hero-ink); }
 .botao-perguntar { margin-left: auto; align-self: flex-end; background: var(--green-700); color: #fff; text-decoration: none;
   border-radius: 8px; padding: 8px 14px; font-size: 14px; }
 .botao-perguntar:hover { background: var(--green-900); }
@@ -237,13 +234,10 @@ ol.top li.embrapa ul li { border-bottom: 0; padding: 2px 0; color: var(--text-se
 .sobre .autoria { font-weight: 600; margin-bottom: 0; }
 
 /* Abas no celular */
-.marca { flex-wrap: wrap; gap: 10px; }
-.abas a { white-space: nowrap; }
 @media (max-width: 600px) {
-  .abas { gap: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .abas { gap: 20px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .abas::-webkit-scrollbar { display: none; }
-  .abas a { font-size: 13px; padding: 7px 10px; }
-  .abas a span { display: none; }
+  .abas a { font-size: 14px; }
 }
 
 /* Páginas "em números" (produto/<p>/, uf/<uf>/, em-numeros.html) e destaque do mês da capa */
