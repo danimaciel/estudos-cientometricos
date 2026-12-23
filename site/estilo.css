@@ -465,14 +465,26 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .convo .msg.a .entendi button { border: 0; background: none; color: var(--green-700); opacity: .55; cursor: pointer; font: inherit; font-weight: 700; padding: 0 2px 0 3px; line-height: 1; }
 .convo .msg.a .entendi button:hover, .convo .msg.a .entendi button:focus-visible { opacity: 1; color: #a33; }
 
-/* Capa: apresentação, campo de pergunta, ilustração e atalhos */
+/* Capa: apresentação, campo de pergunta, mapa e atalhos */
 .capa .relevo { opacity: .1; }
 .capa .hero-wrap { padding-bottom: 44px; z-index: 0; }
 .capa .marca { margin-bottom: 56px; }
 .capa h1 { max-width: 780px; margin-bottom: 18px; }
 .capa h1 em { display: inline-block; }
-.ilustracao { position: absolute; right: 20px; top: 92px; height: calc(100% - 112px); width: 400px; object-fit: contain; object-position: right center; opacity: .5; pointer-events: none; z-index: -1; }
-.ilustracao[hidden] { display: none; }
+.mapa-capa { position: absolute; right: 20px; top: 84px; width: 400px; margin: 0; text-align: center; }
+.mapa-capa[hidden] { display: none; }
+.mapa-capa svg { display: block; width: 100%; height: auto; }
+.mapa-capa .agua path { stroke: #b9d3b4; }
+.mapa-capa .estados path { fill: #0f3d2c; stroke: #b9d3b4; stroke-width: .8; }
+.mapa-capa .contorno { stroke: #cfe3c6; stroke-width: 1.5; }
+.mapa-capa .traco { fill: none; stroke: #b5d48c; }
+.mapa-capa .hachura { opacity: 0; transition: opacity 1.4s ease; }
+.mapa-capa .hachura.visivel { opacity: 1; }
+.mapa-capa figcaption { margin: 2px 0 4px; font: 500 14px Inter, system-ui, sans-serif; color: #f3f1e6d9; }
+.mapa-nomes { display: flex; justify-content: center; gap: 18px; }
+.mapa-nomes button { border-radius: 0; font-size: 14px; background: none; border: 0; border-bottom: 1px solid transparent; padding: 2px 0; color: #f3f1e6b3; cursor: pointer; }
+.mapa-nomes button:hover { color: var(--hero-ink); }
+.mapa-nomes button[aria-pressed="true"] { color: var(--leaf); border-bottom-color: var(--leaf); font-weight: 600; }
 .apresentacao { max-width: 640px; font-size: 20px; line-height: 1.5; margin-bottom: 28px; }
 .capa-pergunta { display: flex; max-width: 780px; margin: 0 0 20px; }
 .capa-pergunta input { flex: 1; min-width: 0; font-size: 17px; padding: 17px 18px; border-radius: 4px 0 0 4px; border: 0; background: #fff; color: var(--ink); }
@@ -483,9 +495,9 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .capa-sugestoes button:hover { color: var(--leaf); }
 .atalhos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 32px; padding: 34px 0 20px; }
 .atalhos a { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 25px; color: var(--green-900); text-decoration-thickness: 1px; text-underline-offset: 8px; }
-/* com o chat aberto sobra menos largura: a ilustração sai para não ficar atrás do texto */
-@media (max-width: 1539px) { body.chat-aberto .ilustracao { display: none; } }
-@media (max-width: 1239px) { .ilustracao { opacity: .22; } }
+/* o mapa só cabe ao lado do campo de pergunta em tela larga; com o chat aberto sobra menos largura */
+@media (max-width: 1239px) { .mapa-capa { display: none; } }
+@media (max-width: 1679px) { body.chat-aberto .mapa-capa { display: none; } }
 @media (max-width: 760px) {
   .capa .marca { margin-bottom: 32px; }
   .apresentacao { font-size: 17px; margin-bottom: 22px; }

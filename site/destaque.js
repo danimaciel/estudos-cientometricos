@@ -1,14 +1,7 @@
 // Destaque do mês na capa. Lê dados/destaques.json (gerado por 04_paginas_em_numeros.py): usa a página marcada
 // para o mês em site/destaques.csv; sem marcação, gira entre os produtos mais estudados conforme o mês.
-// A ilustração do cabeçalho acompanha o destaque: produtos com desenho próprio entram em DESENHOS; os demais usam a de
-// várias culturas (desenhos gerados por 07_ilustracoes_capa.py). No celular ela não aparece nem é baixada.
-const DESENHOS = { "produto/cafe": "cafe" };
-const ilustrar = (pagina) => {
-  const img = document.getElementById("ilustracao");
-  if (!img || !matchMedia("(min-width: 1000px)").matches) return;
-  img.src = `ilustracao-${DESENHOS[pagina] || "culturas"}.svg`;
-  img.hidden = false;
-};
+import { mapaCapa } from "./mapa-capa.js";
+
 const caixa = document.getElementById("destaque");
 if (caixa) {
   fetch("dados/destaques.json").then((r) => (r.ok ? r.json() : null)).then((d) => {
@@ -18,7 +11,7 @@ if (caixa) {
     const manual = d.manual?.[mes];
     const pagina = manual && d.paginas[manual.pagina] ? manual.pagina : d.rotacao[hoje.getMonth() % d.rotacao.length];
     const item = d.paginas[pagina];
-    ilustrar(pagina);
+    mapaCapa(d, pagina).catch(() => {});
     if (!item) return;
     const nomeMes = hoje.toLocaleDateString("pt-BR", { month: "long" });
     caixa.querySelector(".ir").href = pagina + "/";
@@ -33,5 +26,5 @@ if (caixa) {
       return div;
     }));
     caixa.hidden = false;
-  }).catch(() => ilustrar());
+  }).catch(() => {});
 }
