@@ -1,5 +1,5 @@
-// Chat lateral "Pergunte ao Atlas", como o do Café em Números: botão fixo no canto e janela lateral, em todas as
-// páginas do Atlas. Mesma lógica do assistente (assistente.js), sem modelo de linguagem e sem serviço externo:
+// Chat lateral de perguntas, como o do Café em Números: botão fixo no canto e janela lateral, em todas as
+// páginas do site. Mesma lógica do assistente (assistente.js), sem modelo de linguagem e sem serviço externo:
 // a base é aberta no navegador na primeira pergunta (ou reaproveitada, se a página já abriu).
 
 import { html, abrirBase, nome, RAIZ } from "./base.js";
@@ -13,18 +13,18 @@ const SUGESTOES = [
   "Como evoluiu a pesquisa sobre mandioca no Nordeste?",
   "O que se pesquisou sobre ferrugem do café?",
   "Quantas patentes de café foram pedidas desde 2015?",
-  "Tem edital aberto para pesquisa agrícola?",
+  "Tem edital aberto para pesquisa agropecuária?",
 ];
 
 document.body.insertAdjacentHTML("beforeend", `
-<button class="chat-fab" id="chat-fab" type="button" aria-controls="chat-gaveta"><i aria-hidden="true"></i>Pergunte ao Atlas</button>
-<aside class="chat-gaveta" id="chat-gaveta" hidden aria-label="Pergunte ao Atlas">
-  <header><h3>Pergunte ao Atlas</h3><button class="chat-x" id="chat-x" type="button" aria-label="Fechar">×</button></header>
+<button class="chat-fab" id="chat-fab" type="button" aria-controls="chat-gaveta"><i aria-hidden="true"></i>Faça uma pergunta</button>
+<aside class="chat-gaveta" id="chat-gaveta" hidden aria-label="Faça uma pergunta">
+  <header><h3>Faça uma pergunta</h3><button class="chat-x" id="chat-x" type="button" aria-label="Fechar">×</button></header>
   <div class="convo chat-convo" id="chat-convo" aria-live="polite">
-    <div class="msg a"><p>Pergunte sobre a pesquisa agrícola brasileira: artigos, produtos, estados, instituições, autores, periódicos, citações, patentes ou editais. As respostas saem direto da base do Atlas, com a fonte de cada número.</p>
+    <div class="msg a"><p>Pergunte sobre a pesquisa agropecuária brasileira: artigos, produtos, estados, instituições, autores, periódicos, citações, patentes ou editais. As respostas saem direto da base do site, com a fonte de cada número.</p>
       <div class="sugestoes">${SUGESTOES.map((s) => `<button type="button">${html(s)}</button>`).join("")}</div></div>
   </div>
-  <p class="chat-dica">Assistente próprio do Atlas, sem inteligência artificial: entende a pergunta por palavras-chave e sinônimos. Se entender errado, clique no × do item no “Entendi” para refazer sem ele. <button type="button" class="link-botao" id="chat-limpar">Limpar</button></p>
+  <p class="chat-dica">Assistente próprio do site, sem inteligência artificial: entende a pergunta por palavras-chave e sinônimos. Se entender errado, clique no × do item no “Entendi” para refazer sem ele. <button type="button" class="link-botao" id="chat-limpar">Limpar</button></p>
   <form id="chat-form"><input id="chat-q" type="text" placeholder="Sua pergunta" autocomplete="off" aria-label="Sua pergunta"><button type="submit" id="chat-enviar">Enviar</button></form>
 </aside>`);
 
@@ -69,7 +69,7 @@ function acoes(q, r, el) {
   el.insertAdjacentHTML("beforeend", `<div class="acoes">${bs.join("")}</div>`);
   el.querySelector(".copiar").onclick = (e) => {
     const c = el.cloneNode(true); c.querySelectorAll(".acoes").forEach((x) => x.remove());
-    const t = `Pergunta: ${q}\n\n${c.innerText.trim()}\n\nAtlas da Ciência Agrícola: ${RAIZ}`;
+    const t = `Pergunta: ${q}\n\n${c.innerText.trim()}\n\nAgrociência Brasil: ${RAIZ}`;
     navigator.clipboard.writeText(t).then(() => { e.target.textContent = "Copiado!"; setTimeout(() => (e.target.textContent = "Copiar"), 1500); });
   };
 }
@@ -86,7 +86,7 @@ export async function perguntar(q, oPronto = null, rotulo = null) {
   try {
     await preparar();
     a.innerHTML = "<p>Contando na base...</p>";
-    const r = q.length < 3 ? { html: "<p>Escreva uma pergunta sobre a pesquisa agrícola.</p>" } : await responder(oPronto || interpretar(q));
+    const r = q.length < 3 ? { html: "<p>Escreva uma pergunta sobre a pesquisa agropecuária.</p>" } : await responder(oPronto || interpretar(q));
     a.classList.remove("espera");
     if (!r) {
       a.innerHTML = `<p>Não entendi a pergunta. ${html(AJUDA)} Tente, por exemplo:</p>

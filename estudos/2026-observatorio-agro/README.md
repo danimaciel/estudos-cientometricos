@@ -1,4 +1,6 @@
-# Atlas da Ciência Agrícola
+# Agrociência Brasil, Observatório da Pesquisa Agropecuária
+
+Antes chamado Atlas da Ciência Agrícola (nome trocado em 23/12/2026).
 
 Ambiente simples de consulta à produção científica agrícola do Brasil, com o mundo como referência, feito só com
 dados abertos da OpenAlex (CC0) e publicado no GitHub Pages. Reaproveita `comum/` (coleta OpenAlex, dicionário

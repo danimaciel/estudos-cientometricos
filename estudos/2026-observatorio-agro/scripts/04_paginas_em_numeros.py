@@ -1,4 +1,4 @@
-"""Páginas "em números" do Atlas: uma por produto e uma por UF, cada uma com endereço próprio e imagem para redes sociais.
+"""Páginas "em números" do Agrociência Brasil: uma por produto e uma por UF, cada uma com endereço próprio e imagem para redes sociais.
 
 Gera, dentro da pasta do site montada pelo workflow:
   produto/<produto>/index.html e cartao.jpg   (ex.: produto/cafe/)
@@ -146,7 +146,7 @@ def bloco_patentes(pt, assunto):
   {barras_ano(pt['anos'], f'Pedidos de patente por ano, {assunto}', 'pedidos')}
   <p class="nota">Pedidos ao INPI com depositante no Brasil e classe agrícola (IPC A01, A23K, A23N, C05), por ano de depósito.
   Os pedidos ficam 18 meses em sigilo, por isso {PAT_FIM - 1} e {PAT_FIM} ainda estão incompletos.
-  Fonte: INPI, BADEPI v12 (baixada em 16/12/2026); o Atlas não tem endosso do INPI.</p></figure>
+  Fonte: INPI, BADEPI v12 (baixada em 16/12/2026); o Agrociência Brasil não tem endosso do INPI.</p></figure>
   <figure class="cartao"><figcaption>Quem mais pede patente</figcaption>{lista_barras(pt['dep'])}
   <p class="nota">Um pedido pode ter mais de um depositante. Pessoas físicas e firmas individuais aparecem juntas, sem nome.
   Áreas: {' · '.join(f'{escape(a.lower())} ({num(n)})' for a, n in pt['areas'][:4])}.</p></figure>
@@ -214,12 +214,12 @@ CABECA = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{titulo} · Atlas da Ciência Agrícola</title>
+<title>{titulo} · Agrociência Brasil</title>
 <meta name="description" content="{descricao}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Atlas da Ciência Agrícola">
+<meta property="og:site_name" content="Agrociência Brasil">
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{url}">
@@ -242,9 +242,9 @@ CABECA = """<!DOCTYPE html>
 <body>
 <header class="hero">
   <div class="hero-wrap">
-    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="{raiz}"><span aria-hidden="true">?</span> Pergunte ao Atlas</a><a href="{raiz}indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="{raiz}em-numeros.html" aria-current="page"><span aria-hidden="true">#</span> Em números</a><a href="{raiz}financiamento.html"><span aria-hidden="true">$</span> Financiamento</a><a href="{raiz}sobre.html"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
-    <p class="trilha"><a href="{raiz}em-numeros.html">Em números</a> · {trilha}</p>
-    <h1>{h1}</h1>
+    <div class="marca"><nav class="abas" aria-label="Páginas do site"><a href="{raiz}"><span aria-hidden="true">?</span> Pergunte</a><a href="{raiz}indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="{raiz}em-numeros.html" aria-current="page"><span aria-hidden="true">#</span> Em números</a><a href="{raiz}financiamento.html"><span aria-hidden="true">$</span> Financiamento</a><a href="{raiz}sobre.html"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
+    <p class="trilha"><a href="{raiz}">Agrociência Brasil</a> · <a href="{raiz}em-numeros.html">Em números</a> · {trilha}</p>
+    {h1}
     <p class="sub">{sub}</p>
     <p class="fonte">Dados: <a href="https://openalex.org">OpenAlex</a> (CC0), artigos e revisões do campo Agricultural and Biological Sciences com ao menos uma afiliação no Brasil, {ano_ini} a {ano_fim}. Atualizado em {atualizado}.</p>
   </div>
@@ -254,7 +254,7 @@ CABECA = """<!DOCTYPE html>
 
 RODAPE = """
 <footer>
-  <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex e do IBGE. <a href="{raiz}sobre.html">Sobre o Atlas</a></p>
+  <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex e do IBGE. <a href="{raiz}sobre.html">Sobre o projeto</a></p>
 </footer>
 </div>
 <script>
@@ -373,8 +373,8 @@ def pagina_produto(p, r, rank, total_prod, categoria, irmaos, prod_ibge, ufs_nom
     cab = CABECA.format(
         titulo=titulo, descricao=escape(descricao), url=url, imagem=url + "cartao.jpg",
         alt=escape(f"{titulo}: {num(r['n'])} artigos"), raiz=raiz, trilha=escape(categoria),
-        h1=f"{escape(nome(p))} <em>em números</em>",
-        sub=f"O que a pesquisa agrícola com autoria brasileira publicou sobre {escape(nome(p).lower())} de {ANO_INI} a {ANO_FIM}.",
+        h1=f"<h1>{escape(nome(p))} <em>em números</em></h1>",
+        sub=f"O que a pesquisa agropecuária com autoria brasileira publicou sobre {escape(nome(p).lower())} de {ANO_INI} a {ANO_FIM}.",
         ano_ini=ANO_INI, ano_fim=ANO_FIM, atualizado=hoje)
     corpo = [tiles([
         (num(r["n"]), "artigos com o produto no título"),
@@ -410,7 +410,7 @@ def pagina_produto(p, r, rank, total_prod, categoria, irmaos, prod_ibge, ufs_nom
         corpo.append(f'<section class="grade grade-1">{bloco_pessoas(r["pessoas"], f"{raiz}indicadores.html?produto={p}")}</section>')
     corpo.append(bloco_patentes(r.get("patentes"), f"{nome(p).lower()}"))
     corpo.append(f"""<section class="cartao seguir">
-  <a class="botao-perguntar" href="{raiz}?produto={p}" data-pergunta="O que se pesquisou sobre {escape(nome(p).lower())}?">Perguntar ao Atlas sobre {escape(nome(p).lower())} →</a>
+  <a class="botao-perguntar" href="{raiz}?produto={p}" data-pergunta="O que se pesquisou sobre {escape(nome(p).lower())}?">Perguntar sobre {escape(nome(p).lower())} →</a>
   <a class="link-sec" href="{raiz}indicadores.html?produto={p}">Ver no painel de indicadores</a>
   <p class="nota">Também em {escape(categoria)}: {' · '.join(f'<a href="{raiz}produto/{q}/">{escape(nome(q))}</a>' for q in irmaos) or '—'}</p>
 </section>""")
@@ -424,13 +424,13 @@ def pagina_uf(uf, r, total_br, prods, prod_uf, ufs_nome, hoje, rank):
     nm = ufs_nome[uf]
     titulo = f"{nm} em números"
     lider = prods[0][0] if prods else None
-    descricao = (f"{num(r['n'])} artigos de pesquisa agrícola com instituições {PREP_UF[uf]} {nm} de {ANO_INI} a {ANO_FIM}, "
+    descricao = (f"{num(r['n'])} artigos de pesquisa agropecuária com instituições {PREP_UF[uf]} {nm} de {ANO_INI} a {ANO_FIM}, "
                  f"{pct(r['n'] / total_br)} do Brasil." + (f" Produto mais estudado: {nome(lider).lower()}." if lider else ""))
     cab = CABECA.format(
         titulo=titulo, descricao=escape(descricao), url=url, imagem=url + "cartao.jpg",
         alt=escape(f"{titulo}: {num(r['n'])} artigos"), raiz=raiz, trilha="Unidades da Federação",
-        h1=f"{escape(nm)} <em>em números</em>",
-        sub=f"O que a pesquisa agrícola com instituições {PREP_UF[uf]} {escape(nm)} publicou de {ANO_INI} a {ANO_FIM}.",
+        h1=f"<h1>{escape(nm)} <em>em números</em></h1>",
+        sub=f"O que a pesquisa agropecuária com instituições {PREP_UF[uf]} {escape(nm)} publicou de {ANO_INI} a {ANO_FIM}.",
         ano_ini=ANO_INI, ano_fim=ANO_FIM, atualizado=hoje)
     corpo = [tiles([
         (num(r["n"]), "artigos com instituição da UF"),
@@ -475,11 +475,11 @@ def pagina_indice(produtos, por_cat, ufs, ufs_nome, hoje):
     raiz = ""
     cab = CABECA.format(
         titulo="Em números", url=URL + "em-numeros.html", imagem=URL + "cartao.jpg",
-        descricao="Uma página por produto e por UF com os números da pesquisa agrícola brasileira de 2014 a 2025, prontas para compartilhar.",
-        alt="Atlas da Ciência Agrícola", raiz=raiz, trilha="todas as páginas",
-        h1="Atlas da <em>Ciência Agrícola</em> em números",
+        descricao="Uma página por produto e por UF com os números da pesquisa agropecuária brasileira de 2014 a 2025, prontas para compartilhar.",
+        alt="Agrociência Brasil", raiz=raiz, trilha="todas as páginas",
+        h1='<div class="logo"><img src="logo-folha.svg" alt="" width="108" height="108"><div><h1>Agrociência Brasil</h1><p>Observatório da Pesquisa Agropecuária</p></div></div>',
         sub="Uma página para cada produto e cada UF, com os principais números e um link próprio para compartilhar.",
-        ano_ini=ANO_INI, ano_fim=ANO_FIM, atualizado=hoje).replace('<p class="trilha"><a href="em-numeros.html">Em números</a> · todas as páginas</p>', "")
+        ano_ini=ANO_INI, ano_fim=ANO_FIM, atualizado=hoje).replace('<p class="trilha"><a href="">Agrociência Brasil</a> · <a href="em-numeros.html">Em números</a> · todas as páginas</p>', "")
     blocos = []
     for cat in sorted(por_cat, key=lambda c: c.lower()):
         itens = sorted(por_cat[cat], key=lambda p: -produtos[p])
@@ -536,7 +536,7 @@ def cartao(caminho, titulo, numero, rotulo_numero, linhas_info, anos, selo):
     img = _FUNDO.copy()
     d = ImageDraw.Draw(img, "RGBA")
     creme, folha = (243, 241, 230), (169, 207, 110)
-    d.text((72, 64), "Atlas da Ciência Agrícola", font=serifa(30), fill=creme)
+    d.text((72, 64), "Agrociência Brasil", font=serifa(30), fill=creme)
     st = sans(22, 450)
     w = d.textlength(selo, font=st)
     d.rounded_rectangle((1128 - w - 44, 58, 1128, 102), radius=22, outline=folha + (120,), width=2)
@@ -648,7 +648,7 @@ def main():
         if prods:
             info.append(f"Mais estudados: {', '.join(nome(p).lower() for p, _ in prods[:3])}")
         cartao(pasta / "cartao.jpg", f"{ufs_nome[uf]} em números", num(r["n"]),
-               f"artigos de pesquisa agrícola, {ANO_INI} a {ANO_FIM}", info, r["anos"], f"{ordinal(rank, True)} UF em artigos")
+               f"artigos de pesquisa agropecuária, {ANO_INI} a {ANO_FIM}", info, r["anos"], f"{ordinal(rank, True)} UF em artigos")
         itens[f"uf/{uf.lower()}"] = {"titulo": f"{ufs_nome[uf]} em números", "texto": descricao}
 
     (site / "em-numeros.html").write_text(pagina_indice(contagem, por_cat, por_uf, ufs_nome, hoje), encoding="utf-8")

@@ -1,4 +1,4 @@
-// Assistente do Pergunte ao Atlas, sem modelo de linguagem: entende a pergunta por palavras-chave e sinônimos
+// Assistente de perguntas do site, sem modelo de linguagem: entende a pergunta por palavras-chave e sinônimos
 // (produto, UF, região, bioma, período e o tipo de pergunta) e responde com números da própria base, com a fonte.
 // Para perguntas de assunto, procura as palavras no título dos artigos, em português e em inglês (glossario.js).
 
@@ -45,7 +45,7 @@ const PAIS = { US: "Estados Unidos", PT: "Portugal", ES: "Espanha", FR: "França
   NO: "Noruega", FI: "Finlândia", AT: "Áustria", IE: "Irlanda", PL: "Polônia", CZ: "Tchéquia", IL: "Israel", EG: "Egito",
   SA: "Arábia Saudita", PK: "Paquistão", NG: "Nigéria", KE: "Quênia", ET: "Etiópia", CU: "Cuba" };
 
-// Palavras que não ajudam a achar artigos (perguntas, verbos genéricos e as próprias palavras do Atlas).
+// Palavras que não ajudam a achar artigos (perguntas, verbos genéricos e as próprias palavras do site).
 const VAZIAS = new Set(`a o as os um uma uns umas de da do das dos em no na nos nas ao aos à às e ou que qual quais quanto quanta
   quantos quantas como onde quando quem por para pra pelo pela pelos pelas com sem sobre entre ate desde ja mais menos muito muitos muita
   muitas mesmo tambem nao sim se seu sua seus suas meu minha este esta estes estas esse essa esses essas isso isto aquilo ha tem teve
@@ -56,7 +56,7 @@ const VAZIAS = new Set(`a o as os um uma uns umas de da do das dos em no na nos 
   pesquisado pesquisada pesquisados pesquisadas pesquisar estudo estudos estudou estudaram estudado estudada estudados estudadas
   artigo artigos trabalho trabalhos publicacao publicacoes publicou publicaram publicado publicados ciencia cientifica cientificas
   cientifico cientificos producao literatura tema temas assunto assuntos area areas mostre mostra liste lista diga fale sabe saber
-  quero gostaria queria me voce voces eu nos dados atlas trata tratam tratando falam fala falando abordam aborda dizem diz efeito
+  quero gostaria queria me voce voces eu nos dados atlas agrociencia observatorio trata tratam tratando falam fala falando abordam aborda dizem diz efeito
   efeitos impacto impactos relacao influencia afeta afetam respeito acerca sei cerca total numero quantidade evolucao cresceu
   crescimento cresce aumentou caiu queda tendencia instituicao instituicoes universidade universidades periodico periodicos revista
   revistas citado citados citacoes acesso aberto coautoria estrangeira internacional parceria parcerias colaboracao estado estados
@@ -317,7 +317,7 @@ const GENERICAS = new Set(`alta jorge antonio robert industrial industrias comis
   vale latina costa agropecuarios agropecuaria canavieira fortaleza brasilia campinas curitiba recife salvador manaus belem goiania`.split(/\s+/));
 const COMUNS = new Set("universidade instituto fundacao empresa companhia centro associacao cooperativa servico secretaria agencia ministerio maquinas implementos industrias agricola agricolas agro".split(" "));
 export let INSTITUICOES = [];
-// Palavra que já tem outro sentido no Atlas (produto, apelido de produto, termo do glossário, UF, bioma, região) não vira
+// Palavra que já tem outro sentido no site (produto, apelido de produto, termo do glossário, UF, bioma, região) não vira
 // apelido de instituição: "café" é o produto, não a empresa Café Brasil. Nomes longos (3 palavras ou mais) passam.
 function reservada(c) {
   if (c.split(" ").length > 2) return false;
@@ -327,7 +327,7 @@ function reservada(c) {
   if (Object.keys(REGIOES).some((r) => norm(r) === c)) return true;
   return false;
 }
-// Pelo nome: a OpenAlex dá o mesmo código à sede da Embrapa e a artigos que o Atlas atribuiu a cada unidade.
+// Pelo nome: a OpenAlex dá o mesmo código à sede da Embrapa e a artigos que o site atribuiu a cada unidade.
 const condInst = (e) => (e.nome === "Embrapa" ? "instituicao ilike 'embrapa%'" : e.ids.length ? `instituicao = '${esc(e.nome)}'` : "false");
 let instPreparadas;
 
@@ -657,7 +657,7 @@ async function respFinanciamento(o, r) {
     <ul>${lista.map((e) => `<li><a href="${html(e.url)}" target="_blank" rel="noopener">${html(e.titulo)}</a> <span class="meta">${html(e.financiador)} · prazo ${data(e.prazo)}</span></li>`).join("")}</ul>`;
 }
 
-const AJUDA = `O Atlas cobre artigos científicos agrícolas com autoria brasileira (OpenAlex, ${ANOS.ini} em diante), por produto, UF, instituição e periódico, pedidos de patente do INPI e chamadas de financiamento.`;
+const AJUDA = `O Agrociência Brasil cobre artigos científicos agrícolas com autoria brasileira (OpenAlex, ${ANOS.ini} em diante), por produto, UF, instituição e periódico, pedidos de patente do INPI e chamadas de financiamento.`;
 
 async function respAssunto(o, r) {
   const where = ondeRecorte(r);
@@ -726,8 +726,8 @@ export function semItem(o, k) {
 
 export async function responder(o) {
   const r = recorte(o);
-  if (o.fora) return { html: `<p>Esse dado não está no Atlas. ${AJUDA}</p>` };
-  if (o.financiamento) return { o, html: entendi(o, r) + await respFinanciamento(o, r), fonte: "monitor diário de editais do Atlas", link: [RAIZ + "financiamento.html", "Ver todas as chamadas"] };
+  if (o.fora) return { html: `<p>Esse dado não está na base. ${AJUDA}</p>` };
+  if (o.financiamento) return { o, html: entendi(o, r) + await respFinanciamento(o, r), fonte: "monitor diário de editais do Agrociência Brasil", link: [RAIZ + "financiamento.html", "Ver todas as chamadas"] };
   if (o.patentes) return { o, html: await respPatentes(o, r).then((h) => entendi(o, r) + h), fonte: "INPI, microdados BADEPI", link: [linkPainel(r, {}, "#patentes"), "Ver patentes no painel"] };
   // Termos de assunto: se nenhum artigo tem todos no título, fica só com os que o glossário conhece.
   let aviso = "";
