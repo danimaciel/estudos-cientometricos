@@ -627,7 +627,11 @@ def main():
         cartao(pasta / "cartao.jpg", f"{nome(p)} em números", num(r["n"]),
                f"artigos com autoria brasileira, {ANO_INI} a {ANO_FIM}", info, r["anos"],
                f"{ordinal(rank)} produto mais estudado")
-        itens[f"produto/{p}"] = {"titulo": f"{nome(p)} em números", "texto": descricao}
+        itens[f"produto/{p}"] = {
+            "titulo": f"{nome(p)} em números", "texto": descricao,
+            "frase": (f"{ufs_nome[lider]} lidera a pesquisa brasileira sobre {nome(p).lower()}, com {pct(r['ufs'][0][1] / r['n'])} dos artigos."
+                      if lider else ""),
+            "numeros": [[num(r["n"]), "artigos"], [pct(r["oa"]), "em acesso aberto"]]}
 
     por_uf = dict(c.execute("select u, count(*) from (select unnest(uf_origem) u from a) group by 1").fetchall())
     ordem_uf = sorted(por_uf, key=lambda u: -por_uf[u])
@@ -649,7 +653,10 @@ def main():
             info.append(f"Mais estudados: {', '.join(nome(p).lower() for p, _ in prods[:3])}")
         cartao(pasta / "cartao.jpg", f"{ufs_nome[uf]} em números", num(r["n"]),
                f"artigos de pesquisa agropecuária, {ANO_INI} a {ANO_FIM}", info, r["anos"], f"{ordinal(rank, True)} UF em artigos")
-        itens[f"uf/{uf.lower()}"] = {"titulo": f"{ufs_nome[uf]} em números", "texto": descricao}
+        itens[f"uf/{uf.lower()}"] = {
+            "titulo": f"{ufs_nome[uf]} em números", "texto": descricao,
+            "frase": f"Produtos mais estudados: {', '.join(nome(p).lower() for p, _ in prods[:3])}." if prods else "",
+            "numeros": [[num(r["n"]), "artigos"], [pct(r["oa"]), "em acesso aberto"]]}
 
     (site / "em-numeros.html").write_text(pagina_indice(contagem, por_cat, por_uf, ufs_nome, hoje), encoding="utf-8")
     destaques(itens, site / "dados" / "destaques.json")

@@ -50,9 +50,7 @@ a { color: var(--accent); }
 /* Menu: nome com a folha à esquerda, páginas à direita, a atual sublinhada, linha fina embaixo */
 .marca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 28px; padding-bottom: 12px; margin-bottom: 28px; border-bottom: 1px solid #f3f1e666; }
 .marca .nome { display: inline-flex; align-items: center; gap: 12px; font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: 21px; line-height: 1; color: var(--hero-ink); text-decoration: none; white-space: nowrap; }
-.beta { margin: 0 0 12px; }
 .selo { font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: 18px; }
-.etiqueta { font-size: 12px; color: var(--leaf); border: 1px solid #a9cf6e66; border-radius: 999px; padding: 3px 10px; }
 h1 { font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: clamp(32px, 5vw, 52px); line-height: 1.05;
      margin: 0 0 12px; letter-spacing: -0.01em; }
 h1 em { font-style: normal; color: var(--leaf); }
@@ -284,15 +282,23 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .cats li, .lista-ufs li { padding: 2px 0; }
 .cats small, .lista-ufs small { color: var(--text-secondary); }
 .lista-ufs { columns: 3 180px; }
-.destaque { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 20px; align-items: center;
-  padding: 14px 16px; margin-bottom: 16px; text-decoration: none; color: inherit; }
-.destaque img { width: 100%; height: auto; border-radius: 10px; display: block; }
-.destaque .rotulo { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--green-700); font-weight: 600; }
-.destaque h2 { margin: 4px 0 6px; font-size: 26px; }
-.destaque p { margin: 0 0 8px; }
-.destaque .ir { color: var(--accent); font-weight: 600; }
-.destaque:hover h2 { text-decoration: underline; }
-@media (max-width: 640px) { .destaque { grid-template-columns: 1fr; } }
+.destaque { display: flex; justify-content: space-between; align-items: center; gap: 28px 56px; padding: 20px 0 40px; border-bottom: 1px solid #0d3b2a80; }
+.destaque .rotulo { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--green-700); font-weight: 600; }
+.destaque h2 { margin: 0 0 8px; font-weight: 650; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.05; color: var(--green-900); }
+.destaque .frase { margin: 0 0 16px; font-size: 18px; max-width: 680px; }
+.destaque .ir { color: var(--green-900); font-weight: 600; font-size: 17px; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.destaque .ir:hover, .atalhos a:hover { color: var(--green-700); text-decoration-thickness: 2px; }
+.destaque-numeros { display: flex; margin: 0; flex-shrink: 0; }
+.destaque-numeros div { display: flex; flex-direction: column-reverse; align-items: center; padding: 4px 40px; }
+.destaque-numeros div + div { border-left: 1px solid #0d3b2a80; }
+.destaque-numeros div:last-child { padding-right: 0; }
+.destaque-numeros dt { font-size: 17px; }
+.destaque-numeros dd { margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: clamp(44px, 5.4vw, 68px); line-height: 1.1; color: var(--green-900); }
+@media (max-width: 860px) {
+  .destaque { flex-direction: column; align-items: flex-start; padding: 8px 0 28px; }
+  .destaque-numeros div { align-items: flex-start; padding: 0 28px; }
+  .destaque-numeros div:first-child { padding-left: 0; }
+}
 .destaque[hidden] { display: none; }
 
 /* Patentes (indicadores) */
@@ -459,22 +465,35 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .convo .msg.a .entendi button { border: 0; background: none; color: var(--green-700); opacity: .55; cursor: pointer; font: inherit; font-weight: 700; padding: 0 2px 0 3px; line-height: 1; }
 .convo .msg.a .entendi button:hover, .convo .msg.a .entendi button:focus-visible { opacity: 1; color: #a33; }
 
-/* Capa: apresentação, campo de pergunta e atalhos */
-.apresentacao { max-width: 760px; font-size: 18px; line-height: 1.55; margin-bottom: 18px; }
-.capa-pergunta { display: flex; gap: 8px; max-width: 760px; margin: 0 0 12px; }
-.capa-pergunta input { flex: 1; min-width: 0; font-size: 17px; padding: 14px 16px; border-radius: 12px; border: 1px solid #ffffff55; background: #fff; color: var(--ink); }
-.capa-pergunta button { flex-shrink: 0; font-size: 16px; font-weight: 600; padding: 0 22px; border-radius: 12px; border: 0; background: var(--leaf); color: #0d3b2a; cursor: pointer; }
-.capa-pergunta button:hover { filter: brightness(1.05); }
-.capa-sugestoes { display: flex; flex-wrap: wrap; gap: 8px; max-width: 760px; margin-bottom: 16px; }
-.capa-sugestoes button { font-size: 13px; background: #ffffff14; border: 1px solid #ffffff38; color: #f3f1e6; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
-.capa-sugestoes button:hover { background: #ffffff26; }
-.atalhos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 4px 0 24px; }
-.atalho { display: block; text-decoration: none; color: var(--text-primary); transition: box-shadow .15s; }
-.atalho:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
-.atalho .ico { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #e9f1e3; color: var(--green-700); font-weight: 700; }
-.atalho h2 { margin: 10px 0 4px; font-size: 20px; }
-.atalho p { margin: 0; color: var(--text-secondary); font-size: 14px; }
-@media (max-width: 760px) { .atalhos { grid-template-columns: minmax(0, 1fr); } .apresentacao { font-size: 16px; } .capa-pergunta input { font-size: 15px; } }
+/* Capa: apresentação, campo de pergunta, ilustração e atalhos */
+.capa .relevo { opacity: .1; }
+.capa .hero-wrap { padding-bottom: 44px; z-index: 0; }
+.capa .marca { margin-bottom: 56px; }
+.capa h1 { max-width: 780px; margin-bottom: 18px; }
+.capa h1 em { display: inline-block; }
+.ilustracao { position: absolute; right: 20px; top: 92px; height: calc(100% - 112px); width: 400px; object-fit: contain; object-position: right center; opacity: .5; pointer-events: none; z-index: -1; }
+.ilustracao[hidden] { display: none; }
+.apresentacao { max-width: 640px; font-size: 20px; line-height: 1.5; margin-bottom: 28px; }
+.capa-pergunta { display: flex; max-width: 780px; margin: 0 0 20px; }
+.capa-pergunta input { flex: 1; min-width: 0; font-size: 17px; padding: 17px 18px; border-radius: 4px 0 0 4px; border: 0; background: #fff; color: var(--ink); }
+.capa-pergunta button { flex-shrink: 0; font-size: 17px; font-weight: 600; padding: 0 30px; border-radius: 0 4px 4px 0; border: 0; background: var(--green-700); color: #fff; cursor: pointer; }
+.capa-pergunta button:hover { filter: brightness(1.12); }
+.capa-sugestoes { display: flex; flex-wrap: wrap; gap: 10px 40px; margin-bottom: 36px; }
+.capa-sugestoes button { font-size: 16px; background: none; border: 0; padding: 4px 0; color: var(--hero-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; cursor: pointer; }
+.capa-sugestoes button:hover { color: var(--leaf); }
+.atalhos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 32px; padding: 34px 0 20px; }
+.atalhos a { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 25px; color: var(--green-900); text-decoration-thickness: 1px; text-underline-offset: 8px; }
+/* com o chat aberto sobra menos largura: a ilustração sai para não ficar atrás do texto */
+@media (max-width: 1539px) { body.chat-aberto .ilustracao { display: none; } }
+@media (max-width: 1239px) { .ilustracao { opacity: .22; } }
+@media (max-width: 760px) {
+  .capa .marca { margin-bottom: 32px; }
+  .apresentacao { font-size: 17px; margin-bottom: 22px; }
+  .capa-pergunta input { font-size: 15px; padding: 15px 14px; }
+  .capa-pergunta button { font-size: 15px; padding: 0 18px; }
+  .capa-sugestoes { gap: 6px 26px; margin-bottom: 26px; }
+  .atalhos { flex-direction: column; padding-top: 28px; }
+}
 .chat-fab.chat-fab-oculto { opacity: 0; pointer-events: none; transform: translateY(10px); }
 .chat-fab { transition: opacity .2s, transform .2s; }
 /* "Quem mais publica" nas páginas em números: uma coluna só, nome com a instituição ao lado */
