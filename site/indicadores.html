@@ -141,9 +141,9 @@
   <h2>Artigos</h2>
   <form id="busca" class="busca">
     <input id="q" type="search" placeholder="Palavra no título (opcional), por exemplo: ferrugem, irrigação, Meloidogyne" aria-label="Buscar no título">
-    <button type="submit">Listar artigos</button>
+    <button type="submit">Buscar</button>
   </form>
-  <p class="nota" id="busca-info">Lista os artigos do recorte escolhido nos filtros acima, os mais citados primeiro. Deixe o campo vazio para ver todos, ou escreva uma palavra para buscar no título.</p>
+  <p class="nota" id="busca-info">Carregando os artigos do recorte...</p>
   <div class="tabela-wrap"><table id="resultados" hidden>
     <thead><tr><th>Ano</th><th>Título</th><th>Produtos</th><th>UF de origem</th><th class="num">Citações</th></tr></thead>
     <tbody></tbody>
@@ -155,15 +155,15 @@
   <h2>Pesquisadores</h2>
   <form id="busca-pes" class="busca">
     <input id="q-pes" type="search" placeholder="Nome ou instituição (opcional), por exemplo: Embrapa Soja, UFV, Hungria" aria-label="Filtrar por nome ou instituição">
-    <button type="submit">Listar pesquisadores</button>
+    <button type="submit">Buscar</button>
   </form>
-  <p class="nota" id="pes-info">Lista quem assina os artigos do recorte escolhido nos filtros acima, com afiliação no Brasil, de quem mais publicou para quem menos. Os nomes são os que a OpenAlex registra nos artigos, que são públicos.</p>
+  <p class="nota" id="pes-info">Carregando os pesquisadores do recorte...</p>
   <div class="tabela-wrap"><table id="pes-tabela" hidden>
     <thead><tr><th>Nome</th><th>Instituição no recorte</th><th class="num">Artigos</th><th class="num">Citações</th><th>Período</th><th>ORCID</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <button type="button" id="mais-pes" class="mais" hidden>Mostrar mais 50</button>
-  <p class="nota">Conta por registro de autor da OpenAlex. A OpenAlex às vezes divide uma pessoa em dois registros ou junta homônimos; nomes com <b>*</b> aparecem em mais de um registro, então a contagem pode estar dividida ou incluir um homônimo.</p>
+  <p class="nota">Quem assina os artigos do recorte com afiliação no Brasil, com o nome que a OpenAlex registra. Conta por registro de autor da OpenAlex. A OpenAlex às vezes divide uma pessoa em dois registros ou junta homônimos; nomes com <b>*</b> aparecem em mais de um registro, então a contagem pode estar dividida ou incluir um homônimo.</p>
 </section>
 
 <footer>
