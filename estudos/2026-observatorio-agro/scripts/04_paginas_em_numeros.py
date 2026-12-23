@@ -382,14 +382,13 @@ def pagina_produto(p, r, rank, total_prod, categoria, irmaos, prod_ibge, ufs_nom
         (pct(r["int"]), "com coautoria estrangeira"),
         (pct(r["oa"]), "em acesso aberto"),
     ])]
-    tot_ufs = sum(n for _, n in r["ufs"]) or 1
     corpo.append(f"""<section class="grade">
   <figure class="cartao"><figcaption>Artigos por ano</figcaption>{barras_ano(r['anos'], f'Artigos sobre {nome(p)} por ano')}
   <p class="nota">{ANO_FIM}: a OpenAlex ainda pode receber artigos publicados no ano.</p></figure>
   <figure class="cartao"><figcaption>Onde se pesquisa (UF das instituições)</figcaption>
   <div class="mapa-lado">{grade_ufs(dict(r['ufs']), raiz=raiz)}
-  {lista_barras([(ufs_nome[u], n) for u, n in r['ufs'][:8]], total=tot_ufs, formato=lambda v: '')}</div>
-  <p class="nota">Participação de cada UF nas afiliações dos artigos (um artigo conta em cada UF das suas instituições).</p></figure>
+  {lista_barras([(ufs_nome[u], n) for u, n in r['ufs'][:8]], total=r["n"], formato=lambda v: '')}</div>
+  <p class="nota">Percentual dos artigos com ao menos uma instituição da UF. Um artigo pode contar em mais de uma UF, por isso a soma passa de 100%.</p></figure>
 </section>""")
     pi = prod_ibge.get(p)
     bloco_ibge = ""
@@ -631,7 +630,10 @@ def main():
             "titulo": f"{nome(p)} em números", "texto": descricao,
             "frase": (f"{ufs_nome[lider]} lidera a pesquisa brasileira sobre {nome(p).lower()}, com {pct(r['ufs'][0][1] / r['n'])} dos artigos."
                       if lider else ""),
-            "numeros": [[num(r["n"]), "artigos"], [pct(r["oa"]), "em acesso aberto"]]}
+            "numeros": [[num(r["n"]), "artigos"], [pct(r["oa"]), "em acesso aberto"]],
+            # mapa da capa: artigos por UF das instituições
+            "ufs": dict(r["ufs"]),
+            "legenda": f"{ufs_nome[lider]}: {pct(r['ufs'][0][1] / r['n'])} dos artigos sobre {nome(p).lower()}" if lider else ""}
 
     por_uf = dict(c.execute("select u, count(*) from (select unnest(uf_origem) u from a) group by 1").fetchall())
     ordem_uf = sorted(por_uf, key=lambda u: -por_uf[u])
