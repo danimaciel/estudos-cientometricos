@@ -1,4 +1,4 @@
-// Partes comuns às duas páginas do Atlas: base no navegador (DuckDB-WASM), filtros e cabeçalho.
+// Partes comuns às páginas do site: base no navegador (DuckDB-WASM), filtros e cabeçalho.
 import * as duckdb from "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm";
 
 export const NOMES = {

@@ -53,6 +53,11 @@ a { color: var(--accent); }
 h1 { font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: clamp(32px, 5vw, 52px); line-height: 1.05;
      margin: 0 0 12px; letter-spacing: -0.01em; }
 h1 em { font-style: normal; color: var(--leaf); }
+/* Logo: folha com nervuras em rede (logo-folha.svg, a mesma do favicon), nome e subtítulo */
+.logo { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 20px); margin: 0 0 18px; }
+.logo img { width: clamp(70px, 8.5vw, 108px); height: auto; flex-shrink: 0; }
+.logo h1 { font-size: clamp(33px, 5.4vw, 66px); line-height: 1; margin: 0 0 6px; }
+.logo p { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(17px, 2vw, 25px); line-height: 1.2; color: var(--leaf); margin: 0; }
 h2 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 20px; margin: 0 0 12px; }
 .sub { margin: 0 0 6px; max-width: 640px; font-size: 16px; }
 .fonte { margin: 0; color: #f3f1e6b3; font-size: 13px; max-width: 640px; }
@@ -388,7 +393,7 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .fin-criterio dd { margin: 0; font-size: 14px; line-height: 1.5; }
 .fin-criterio .fin-nota { margin-bottom: 0; }
 
-/* Assistente do Pergunte ao Atlas (respostas com números, sem modelo de linguagem) */
+/* Assistente de perguntas (respostas com números, sem modelo de linguagem) */
 .hero-titulo { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--leaf); }
 .hero-config ul { margin-top: 4px; }
 .p-resposta-num { line-height: 1.6; }
@@ -403,7 +408,7 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 .p-resposta-num .exemplos button { font-size: 13px; padding: 4px 10px; }
 #p-rapida-bloco { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--grid); }
 
-/* Conversa do Pergunte ao Atlas (mesmo desenho do assistente do Café em Números) */
+/* Conversa do assistente de perguntas (mesmo desenho do assistente do Café em Números) */
 .convo { display: grid; gap: 14px; align-content: start; margin: 4px 0 16px; }
 .convo .msg { font-size: 15px; line-height: 1.6; max-width: 900px; }
 .convo .msg p { margin: 0 0 8px; }
@@ -426,7 +431,7 @@ ol.citados .meta { display: block; font-size: 12px; color: var(--text-secondary)
 #pergunte .busca input { min-width: 0; }
 #pergunte .busca button { flex-shrink: 0; }
 
-/* Chat lateral do Pergunte ao Atlas, em todas as páginas (mesmo desenho do Café em Números) */
+/* Chat lateral de perguntas, em todas as páginas (mesmo desenho do Café em Números) */
 .chat-fab { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
   border: 0; border-radius: 99px; background: var(--green-700, #1f6b45); color: #fff; padding: 11px 18px; font: 600 15px Inter, system-ui, sans-serif;
   box-shadow: 0 6px 20px rgba(0,0,0,.25); cursor: pointer; display: flex; gap: 8px; align-items: center; }

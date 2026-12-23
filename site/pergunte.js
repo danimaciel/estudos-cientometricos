@@ -1,4 +1,4 @@
-// Capa do Atlas: apresentação, um campo de pergunta e atalhos. A resposta abre no chat lateral (chat.js), o mesmo
+// Capa do site: apresentação, um campo de pergunta e atalhos. A resposta abre no chat lateral (chat.js), o mesmo
 // de todas as páginas. A base só é aberta na primeira pergunta, então a capa carrega rápido.
 
 import { $, relevo, RAIZ } from "./base.js";

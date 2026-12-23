@@ -6,21 +6,21 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Pergunte ao Atlas da Ciência Agrícola</title>
-<meta name="description" content="Pergunte o que a pesquisa agrícola brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com respostas e mapas no navegador.">
+<title>Agrociência Brasil · Observatório da Pesquisa Agropecuária</title>
+<meta name="description" content="Pergunte o que a pesquisa agropecuária brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com respostas e mapas no navegador.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Atlas da Ciência Agrícola">
-<meta property="og:title" content="Pergunte ao Atlas da Ciência Agrícola">
-<meta property="og:description" content="Pergunte o que a pesquisa agrícola brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com respostas e mapas no navegador.">
+<meta property="og:site_name" content="Agrociência Brasil">
+<meta property="og:title" content="Agrociência Brasil: Observatório da Pesquisa Agropecuária">
+<meta property="og:description" content="Pergunte o que a pesquisa agropecuária brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com respostas e mapas no navegador.">
 <meta property="og:url" content="https://danimaciel.github.io/estudos-cientometricos/">
 <meta property="og:image" content="https://danimaciel.github.io/estudos-cientometricos/cartao.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Atlas da Ciência Agrícola: Pergunte ao Atlas, versão beta">
+<meta property="og:image:alt" content="Agrociência Brasil: Observatório da Pesquisa Agropecuária, versão beta">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pergunte ao Atlas da Ciência Agrícola">
-<meta name="twitter:description" content="Pergunte o que a pesquisa agrícola brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com respostas e mapas no navegador.">
+<meta name="twitter:title" content="Agrociência Brasil: Observatório da Pesquisa Agropecuária">
+<meta name="twitter:description" content="Pergunte o que a pesquisa agropecuária brasileira estudou de 2014 a 2025: mais de 200 mil artigos da OpenAlex, por produto, UF e instituição, com respostas e mapas no navegador.">
 <meta name="twitter:image" content="https://danimaciel.github.io/estudos-cientometricos/cartao.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,11 +31,11 @@
 <header class="hero">
   <svg class="relevo" id="relevo" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <div class="hero-wrap">
-    <div class="marca"><nav class="abas" aria-label="Páginas do Atlas"><a href="./" aria-current="page"><span aria-hidden="true">?</span> Pergunte ao Atlas</a><a href="indicadores.html" data-leva-filtros="indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="em-numeros.html"><span aria-hidden="true">#</span> Em números</a><a href="financiamento.html"><span aria-hidden="true">$</span> Financiamento</a><a href="sobre.html"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
-    <h1>Atlas da <em>Ciência Agrícola</em></h1>
-    <p class="sub apresentacao">O que a pesquisa agrícola com autoria brasileira publicou desde 2014: <b id="c-artigos">205 mil</b> artigos e revisões, contados por produto, estado, instituição e periódico, ao lado dos pedidos de patente do INPI e das chamadas de financiamento abertas.</p>
+    <div class="marca"><nav class="abas" aria-label="Páginas do site"><a href="./" aria-current="page"><span aria-hidden="true">?</span> Pergunte</a><a href="indicadores.html" data-leva-filtros="indicadores.html"><span aria-hidden="true">▦</span> Indicadores e mapa</a><a href="em-numeros.html"><span aria-hidden="true">#</span> Em números</a><a href="financiamento.html"><span aria-hidden="true">$</span> Financiamento</a><a href="sobre.html"><span aria-hidden="true">i</span> Sobre</a></nav><span class="etiqueta">versão beta · dados abertos</span></div>
+    <div class="logo"><img src="logo-folha.svg" alt="" width="108" height="108"><div><h1>Agrociência Brasil</h1><p>Observatório da Pesquisa Agropecuária</p></div></div>
+    <p class="sub apresentacao">O que a pesquisa agropecuária com autoria brasileira publicou desde 2014: <b id="c-artigos">205 mil</b> artigos e revisões, contados por produto, estado, instituição e periódico, ao lado dos pedidos de patente do INPI e das chamadas de financiamento abertas.</p>
     <form id="capa-pergunta" class="capa-pergunta">
-      <input id="p-texto" type="text" placeholder="Pergunte ao Atlas. Ex.: quais instituições mais publicam sobre café em Minas Gerais?" aria-label="Pergunte ao Atlas" autocomplete="off">
+      <input id="p-texto" type="text" placeholder="Ex.: quais instituições mais publicam sobre café em Minas Gerais?" aria-label="Faça uma pergunta" autocomplete="off">
       <button id="p-enviar" type="submit">Perguntar</button>
     </form>
     <div class="capa-sugestoes" aria-label="Sugestões de pergunta">
@@ -51,14 +51,14 @@
   <img src="" alt="" width="1200" height="630">
   <div><span class="rotulo">Destaque do mês</span><h2></h2><p></p><span class="ir">Ver a página →</span></div>
 </a>
-<nav class="atalhos" aria-label="Partes do Atlas">
+<nav class="atalhos" aria-label="Partes do site">
   <a class="cartao atalho" href="indicadores.html"><span class="ico" aria-hidden="true">▦</span><h2>Indicadores e mapa</h2><p>Painel com filtros por produto, período, UF, periódico e depositante de patente.</p></a>
   <a class="cartao atalho" href="em-numeros.html"><span class="ico" aria-hidden="true">#</span><h2>Em números</h2><p>Uma página por produto e por estado, pronta para compartilhar.</p></a>
-  <a class="cartao atalho" href="financiamento.html"><span class="ico" aria-hidden="true">$</span><h2>Financiamento</h2><p>Chamadas abertas para pesquisa agrícola, verificadas todo dia.</p></a>
+  <a class="cartao atalho" href="financiamento.html"><span class="ico" aria-hidden="true">$</span><h2>Financiamento</h2><p>Chamadas abertas para pesquisa agropecuária, verificadas todo dia.</p></a>
 </nav>
 
 <footer>
-  <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex e do IBGE. <a href="sobre.html">Sobre o Atlas</a></p>
+  <p class="pessoal">Projeto independente, feito com dados abertos da OpenAlex e do IBGE. <a href="sobre.html">Sobre o projeto</a></p>
 </footer>
 </div>
 <script type="module" src="pergunte.js"></script>

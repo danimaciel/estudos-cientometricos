@@ -1,4 +1,4 @@
-// Página Financiamento do Atlas: lê os CSV gravados pelo monitor diário (comum/financiamento/monitor.py).
+// Página Financiamento: lê os CSV gravados pelo monitor diário (comum/financiamento/monitor.py).
 (() => {
   const BASE = "dados/financiamento/";
   const POR_PAGINA = 30;
@@ -48,7 +48,7 @@
     const urgente = e.situacao !== "encerrado" && e.prazo && dias(e.prazo) <= 30 && dias(e.prazo) >= 0;
     const novo = dias(e.primeira_vez) >= -7;
     const meta = [e.financiador, e.ambito === "internacional" ? "internacional" : "nacional", e.valor].filter(Boolean).map(esc).join(" · ");
-    const extra = [e.produtos && `Produtos do Atlas: ${esc(e.produtos.replaceAll("; ", ", "))}`,
+    const extra = [e.produtos && `Produtos citados: ${esc(e.produtos.replaceAll("; ", ", "))}`,
                    e.termos && `Termos: ${esc(e.termos.replaceAll("; ", ", "))}`].filter(Boolean).join(" · ");
     return `<article class="cartao fin-item">
       <div class="fin-selos">
