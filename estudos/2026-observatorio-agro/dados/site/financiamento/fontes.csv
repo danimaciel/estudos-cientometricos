@@ -1,6 +1,6 @@
 fonte,nome,url,ultima_tentativa,ultima_ok,itens,erro
-capes,CAPES: editais abertos,https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes,2026-12-23,2026-12-23,37,
-cnpq,CNPq: chamadas abertas,https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao,2026-12-23,2026-12-23,12,
-manual,Inclusões manuais,comum/financiamento/manuais.csv,2026-12-23,2026-12-23,0,
-ue,Comissão Europeia: Funding & Tenders,https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals,2026-12-23,2026-12-23,1259,
-usp,USP: escritório internacional (AUCANI),https://internationaloffice.usp.br/new/category/oportunidade-aberta/,2026-12-23,2026-12-23,21,
+capes,CAPES: editais abertos,https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes,2026-12-24,2026-12-24,37,
+cnpq,CNPq: chamadas abertas,https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao,2026-12-24,2026-12-24,12,
+manual,Inclusões manuais,comum/financiamento/manuais.csv,2026-12-24,2026-12-24,0,
+ue,Comissão Europeia: Funding & Tenders,https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals,2026-12-24,2026-12-23,1259,TimeoutError: The read operation timed out
+usp,USP: escritório internacional (AUCANI),https://internationaloffice.usp.br/new/category/oportunidade-aberta/,2026-12-24,2026-12-24,21,
