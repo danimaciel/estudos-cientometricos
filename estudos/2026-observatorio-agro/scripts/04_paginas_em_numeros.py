@@ -471,14 +471,14 @@ def pagina_uf(uf, r, total_br, prods, prod_uf, ufs_nome, hoje, rank):
 
 
 def pagina_indice(produtos, por_cat, ufs, ufs_nome, hoje):
-    raiz = ""
+    raiz = "./"  # não pode ser vazio: href="" recarrega a própria página
     cab = CABECA.format(
         titulo="Em números", url=URL + "em-numeros.html", imagem=URL + "cartao.jpg",
         descricao="Uma página por produto e por UF com os números da pesquisa agropecuária brasileira de 2014 a 2025, prontas para compartilhar.",
         alt="Agrociência Brasil", raiz=raiz, trilha="todas as páginas",
         h1='<h1>Em números</h1>',
         sub="Uma página para cada produto e cada UF, com os principais números e um link próprio para compartilhar.",
-        ano_ini=ANO_INI, ano_fim=ANO_FIM, atualizado=hoje).replace('<p class="trilha"><a href="em-numeros.html">Em números</a> · todas as páginas</p>', "")
+        ano_ini=ANO_INI, ano_fim=ANO_FIM, atualizado=hoje).replace('<p class="trilha"><a href="./em-numeros.html">Em números</a> · todas as páginas</p>', "")
     blocos = []
     for cat in sorted(por_cat, key=lambda c: c.lower()):
         itens = sorted(por_cat[cat], key=lambda p: -produtos[p])
