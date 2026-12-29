@@ -242,7 +242,7 @@ CABECA = """<!DOCTYPE html>
 <body>
 <header class="hero">
   <div class="hero-wrap">
-    <div class="marca"><a class="nome" href="{raiz}"><img src="{raiz}logo-folha.svg" alt="" width="34" height="34">Agrociência Brasil</a><nav class="abas" aria-label="Páginas do site"><a href="{raiz}">Pergunte</a><a href="{raiz}indicadores.html">Indicadores e mapa</a><a href="{raiz}em-numeros.html" aria-current="page">Em números</a><a href="{raiz}financiamento.html">Financiamento</a><a href="{raiz}sobre.html">Sobre</a></nav></div>
+    <div class="marca"><a class="nome" href="{raiz}"><img src="{raiz}logo.svg" alt="" width="40" height="40">Agrociência Brasil</a><nav class="abas" aria-label="Páginas do site"><a href="{raiz}">Pergunte</a><a href="{raiz}indicadores.html">Indicadores e mapa</a><a href="{raiz}em-numeros.html" aria-current="page">Em números</a><a href="{raiz}financiamento.html">Financiamento</a><a href="{raiz}sobre.html">Sobre</a></nav></div>
     <p class="trilha"><a href="{raiz}em-numeros.html">Em números</a> · {trilha}</p>
     {h1}
     <p class="sub">{sub}</p>
